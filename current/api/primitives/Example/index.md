@@ -86,7 +86,7 @@ True
 
 See Also
 
-[`dspy.Evaluate`](https://dspy.ai/current/api/evaluation/Evaluate/index.md#dspy.Evaluate "              dspy.Evaluate(*, devset: list[dspy.Example], metric: Callable | None = None, num_threads: int | None = None, display_progress: bool = False, display_table: bool | int = False, max_errors: int | None = None, provide_traceback: bool | None = None, failure_score: float = 0.0, save_as_csv: str | None = None, save_as_json: str | None = None, **kwargs)"): Evaluate a program on a list of `Example`s. [`Metrics`](https://dspy.ai/current/getting-started/metrics/index.md): Write metric functions that compare an `Example` with a prediction.
+[`dspy.Evaluate`](https://dspy.ai/current/api/evaluation/Evaluate/index.md#dspy.Evaluate "              dspy.Evaluate(*, devset: list[dspy.Example], metric: Callable | None = None, num_threads: int | None = None, display_progress: bool = False, display_table: bool | int = False, max_errors: int | None = None, provide_traceback: bool | None = None, failure_score: float = 0.0, timeout: float = 120, straggler_limit: int = 3, save_as_csv: str | None = None, save_as_json: str | None = None, **kwargs)"): Evaluate a program on a list of `Example`s. [`Metrics`](https://dspy.ai/current/getting-started/metrics/index.md): Write metric functions that compare an `Example` with a prediction.
 
 Create an `Example` from fields or from an existing record.
 

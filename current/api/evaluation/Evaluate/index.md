@@ -1,6 +1,6 @@
 # dspy.Evaluate
 
-## `dspy.Evaluate(*, devset: list[dspy.Example], metric: Callable | None = None, num_threads: int | None = None, display_progress: bool = False, display_table: bool | int = False, max_errors: int | None = None, provide_traceback: bool | None = None, failure_score: float = 0.0, save_as_csv: str | None = None, save_as_json: str | None = None, **kwargs)`
+## `dspy.Evaluate(*, devset: list[dspy.Example], metric: Callable | None = None, num_threads: int | None = None, display_progress: bool = False, display_table: bool | int = False, max_errors: int | None = None, provide_traceback: bool | None = None, failure_score: float = 0.0, timeout: float = 120, straggler_limit: int = 3, save_as_csv: str | None = None, save_as_json: str | None = None, **kwargs)`
 
 DSPy Evaluate class.
 
@@ -8,18 +8,20 @@ This class is used to evaluate the performance of a DSPy program. Users need to 
 
 Parameters:
 
-| Name                | Type               | Description                                                                                                                                            | Default    |
-| ------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| `devset`            | `list[Example]`    | the evaluation dataset.                                                                                                                                | *required* |
-| `metric`            | `Callable`         | The metric function to use for evaluation.                                                                                                             | `None`     |
-| `num_threads`       | `Optional[int]`    | The number of threads to use for parallel evaluation.                                                                                                  | `None`     |
-| `display_progress`  | `bool`             | Whether to display progress during evaluation.                                                                                                         | `False`    |
-| `display_table`     | `Union[bool, int]` | Whether to display the evaluation results in a table. If a number is passed, the evaluation results will be truncated to that number before displayed. | `False`    |
-| `max_errors`        | `Optional[int]`    | The maximum number of errors to allow before stopping evaluation. If None, inherits from dspy.settings.max_errors.                                     | `None`     |
-| `provide_traceback` | `Optional[bool]`   | Whether to provide traceback information during evaluation.                                                                                            | `None`     |
-| `failure_score`     | `float`            | The default score to use if evaluation fails due to an exception.                                                                                      | `0.0`      |
-| `save_as_csv`       | `Optional[str]`    | The file name where the csv will be saved.                                                                                                             | `None`     |
-| `save_as_json`      | `Optional[str]`    | The file name where the json will be saved.                                                                                                            | `None`     |
+| Name                | Type               | Description                                                                                                                                                                                                                                                                                                                                                                              | Default    |
+| ------------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `devset`            | `list[Example]`    | the evaluation dataset.                                                                                                                                                                                                                                                                                                                                                                  | *required* |
+| `metric`            | `Callable`         | The metric function to use for evaluation.                                                                                                                                                                                                                                                                                                                                               | `None`     |
+| `num_threads`       | `Optional[int]`    | The number of threads to use for parallel evaluation.                                                                                                                                                                                                                                                                                                                                    | `None`     |
+| `display_progress`  | `bool`             | Whether to display progress during evaluation.                                                                                                                                                                                                                                                                                                                                           | `False`    |
+| `display_table`     | `Union[bool, int]` | Whether to display the evaluation results in a table. If a number is passed, the evaluation results will be truncated to that number before displayed.                                                                                                                                                                                                                                   | `False`    |
+| `max_errors`        | `Optional[int]`    | The maximum number of errors to allow before stopping evaluation. If None, inherits from dspy.settings.max_errors.                                                                                                                                                                                                                                                                       | `None`     |
+| `provide_traceback` | `Optional[bool]`   | Whether to provide traceback information during evaluation.                                                                                                                                                                                                                                                                                                                              | `None`     |
+| `failure_score`     | `float`            | The default score to use if evaluation fails due to an exception.                                                                                                                                                                                                                                                                                                                        | `0.0`      |
+| `timeout`           | `float`            | Per-example straggler timeout, in seconds, passed to the underlying parallel executor. When fewer than straggler_limit examples remain, any that have been running for longer than timeout are resubmitted once. Set to 0 to disable straggler resubmission entirely, which is useful for long-running evaluations whose examples legitimately exceed the default 120s. Defaults to 120. | `120`      |
+| `straggler_limit`   | `int`              | The maximum number of remaining examples for which straggler resubmission is considered. Defaults to 3.                                                                                                                                                                                                                                                                                  | `3`        |
+| `save_as_csv`       | `Optional[str]`    | The file name where the csv will be saved.                                                                                                                                                                                                                                                                                                                                               | `None`     |
+| `save_as_json`      | `Optional[str]`    | The file name where the json will be saved.                                                                                                                                                                                                                                                                                                                                              | `None`     |
 
 Source code in `dspy/evaluate/evaluate.py`
 
@@ -35,6 +37,8 @@ def __init__(
     max_errors: int | None = None,
     provide_traceback: bool | None = None,
     failure_score: float = 0.0,
+    timeout: float = 120,
+    straggler_limit: int = 3,
     save_as_csv: str | None = None,
     save_as_json: str | None = None,
     **kwargs,
@@ -51,6 +55,13 @@ def __init__(
             stopping evaluation. If ``None``, inherits from ``dspy.settings.max_errors``.
         provide_traceback (Optional[bool]): Whether to provide traceback information during evaluation.
         failure_score (float): The default score to use if evaluation fails due to an exception.
+        timeout (float): Per-example straggler timeout, in seconds, passed to the underlying
+            parallel executor. When fewer than ``straggler_limit`` examples remain, any that
+            have been running for longer than ``timeout`` are resubmitted once. Set to ``0``
+            to disable straggler resubmission entirely, which is useful for long-running
+            evaluations whose examples legitimately exceed the default 120s. Defaults to 120.
+        straggler_limit (int): The maximum number of remaining examples for which straggler
+            resubmission is considered. Defaults to 3.
         save_as_csv (Optional[str]): The file name where the csv will be saved.
         save_as_json (Optional[str]): The file name where the json will be saved.
 
@@ -63,6 +74,8 @@ def __init__(
     self.max_errors = max_errors
     self.provide_traceback = provide_traceback
     self.failure_score = failure_score
+    self.timeout = timeout
+    self.straggler_limit = straggler_limit
     self.save_as_csv = save_as_csv
     self.save_as_json = save_as_json
 
@@ -152,6 +165,8 @@ def __call__(
         max_errors=(self.max_errors if self.max_errors is not None else dspy.settings.max_errors),
         provide_traceback=self.provide_traceback,
         compare_results=True,
+        timeout=self.timeout,
+        straggler_limit=self.straggler_limit,
     )
 
     def process_item(example):
