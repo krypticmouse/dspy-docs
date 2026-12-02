@@ -40,11 +40,11 @@ date="Thursday, June 5"
 
 )
 
-6.6M+
+7.5M+
 
 monthly downloads
 
-484+
+485+
 
 contributors
 
@@ -350,7 +350,7 @@ See all companies using DSPy in production
 
 Community
 
-484+
+485+
 
 contributors
 
