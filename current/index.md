@@ -40,7 +40,7 @@ date="Thursday, June 5"
 
 )
 
-7.2M+
+7.3M+
 
 monthly downloads
 
