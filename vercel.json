@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "installCommand": "",
   "buildCommand": "true",
   "outputDirectory": ".",
   "redirects": [
