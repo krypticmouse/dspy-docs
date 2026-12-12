@@ -24,6 +24,7 @@ def __init__(
 Source code in `dspy/dsp/colbertv2.py`
 
 ```
+@with_callbacks
 def __call__(
     self,
     query: str,

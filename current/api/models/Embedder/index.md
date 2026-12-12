@@ -70,7 +70,7 @@ result = retrieve("What is the capital of France?")
 
 Keep a separate document-mode embedder if you also index new documents after this switch; do not toggle shared defaults while serving concurrent requests. Preserve the original model, dimensions, normalization and input modes when using an existing index. The callable can instead use Cohere’s SDK; DSPy does not install or automatically select either dependency. DSPy still handles batching and embedding caching, including `input_type` in callable kwargs.
 
-## `dspy.Embedder(model: str | Callable, batch_size: int = 200, caching: bool = True, **kwargs: dict[str, Any])`
+## `dspy.Embedder(model: str | Callable, batch_size: int = 200, caching: bool = True, callbacks: list[BaseCallback] | None = None, **kwargs: dict[str, Any])`
 
 DSPy embedding class.
 
@@ -85,12 +85,13 @@ For custom embedding models, pass a callable function that: - Takes a list of st
 
 Parameters:
 
-| Name         | Type             | Description                                                                          | Default                                                                                                            |
-| ------------ | ---------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `model`      | \`str            | Callable\`                                                                           | A bare OpenAI model name, an “openai/” or “azure/” string, or a callable that represents a custom embedding model. |
-| `batch_size` | `int`            | The default batch size for processing inputs in batches. Defaults to 200.            | `200`                                                                                                              |
-| `caching`    | `bool`           | Whether to cache the embedding response when using a hosted model. Defaults to True. | `True`                                                                                                             |
-| `**kwargs`   | `dict[str, Any]` | Additional default keyword arguments to pass to the embedding model.                 | `{}`                                                                                                               |
+| Name         | Type                 | Description                                                                          | Default                                                                                                            |
+| ------------ | -------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `model`      | \`str                | Callable\`                                                                           | A bare OpenAI model name, an “openai/” or “azure/” string, or a callable that represents a custom embedding model. |
+| `batch_size` | `int`                | The default batch size for processing inputs in batches. Defaults to 200.            | `200`                                                                                                              |
+| `caching`    | `bool`               | Whether to cache the embedding response when using a hosted model. Defaults to True. | `True`                                                                                                             |
+| `callbacks`  | `list[BaseCallback]` | Callbacks to run before and after each embedding call.                               | `None`                                                                                                             |
+| `**kwargs`   | `dict[str, Any]`     | Additional default keyword arguments to pass to the embedding model.                 | `{}`                                                                                                               |
 
 Examples:
 
@@ -139,10 +140,18 @@ assert embeddings.shape == (2, 10)
 Source code in `dspy/clients/embedding.py`
 
 ```
-def __init__(self, model: str | Callable, batch_size: int = 200, caching: bool = True, **kwargs: dict[str, Any]):
+def __init__(
+    self,
+    model: str | Callable,
+    batch_size: int = 200,
+    caching: bool = True,
+    callbacks: list[BaseCallback] | None = None,
+    **kwargs: dict[str, Any],
+):
     self.model = model
     self.batch_size = batch_size
     self.caching = caching
+    self.callbacks = callbacks or []
     self.default_kwargs = kwargs
 ```
 
@@ -171,6 +180,7 @@ Returns:
 Source code in `dspy/clients/embedding.py`
 
 ```
+@with_callbacks
 def __call__(
     self,
     inputs: str | list[str],
@@ -209,6 +219,7 @@ def __call__(
 Source code in `dspy/clients/embedding.py`
 
 ```
+@with_callbacks
 async def acall(self, inputs, batch_size=None, caching=None, **kwargs):
     input_batches, caching, kwargs, is_single_input = self._preprocess(inputs, batch_size, caching, **kwargs)
 

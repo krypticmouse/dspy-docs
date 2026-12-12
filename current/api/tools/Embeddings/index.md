@@ -26,6 +26,7 @@ def __init__(
     assert cache is False, "Caching is not supported for embeddings-based retrievers"
 
     self.embedder = embedder
+    self.callbacks = callbacks or []
     self.k = k
     self.corpus = corpus
     self.normalize = normalize
@@ -44,6 +45,7 @@ def __init__(
 Source code in `dspy/retrievers/embeddings.py`
 
 ```
+@with_callbacks
 def __call__(self, query: str):
     return self.forward(query)
 ```
