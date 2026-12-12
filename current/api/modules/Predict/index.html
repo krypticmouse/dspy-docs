@@ -128,10 +128,7 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <a id=__codelineno-0-285 name=__codelineno-0-285></a>            <span class=n>completions</span> <span class=o>=</span> <span class=k>await</span> <span class=n>adapter</span><span class=o>.</span><span class=n>acall</span><span class=p>(</span><span class=n>lm</span><span class=p>,</span> <span class=n>lm_kwargs</span><span class=o>=</span><span class=n>config</span><span class=p>,</span> <span class=n>signature</span><span class=o>=</span><span class=n>signature</span><span class=p>,</span> <span class=n>demos</span><span class=o>=</span><span class=n>demos</span><span class=p>,</span> <span class=n>inputs</span><span class=o>=</span><span class=n>kwargs</span><span class=p>)</span>
 <a id=__codelineno-0-286 name=__codelineno-0-286></a>
 <a id=__codelineno-0-287 name=__codelineno-0-287></a>    <span class=k>return</span> <span class=bp>self</span><span class=o>.</span><span class=n>_forward_postprocess</span><span class=p>(</span><span class=n>completions</span><span class=p>,</span> <span class=n>signature</span><span class=p>,</span> <span class=o>**</span><span class=n>kwargs</span><span class=p>)</span>
-</code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.batch class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>batch</span><span class=p>(</span><span class=n>examples</span><span class=p>:</span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=n>num_threads</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span> <span class=n>max_errors</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span> <span class=n>return_failed_examples</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span> <span class=n>provide_traceback</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span> <span class=n>disable_progress_bar</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span> <span class=n>timeout</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>120</span><span class=p>,</span> <span class=n>straggler_limit</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>3</span><span class=p>)</span> <span class=o>-></span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>]</span> <span class=o>|</span> <span class=nb>tuple</span><span class=p>[</span><span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=ne>Exception</span><span class=p>]]</span></code> <a href=#dspy.Predict.batch class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Processes a list of dspy.Example instances in parallel using the Parallel module.</p> <p><span class=doc-section-title>Parameters:</span></p> <table> <thead> <tr> <th>Name</th> <th>Type</th> <th>Description</th> <th>Default</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code>examples</code> </td> <td> <code><span title=list>list</span>[<a class="autorefs autorefs-internal" title="              dspy.Example(base=None, **kwargs) (dspy.primitives.example.Example)" href=../../primitives/Example/#dspy.Example>Example</a>]</code> </td> <td> <div class=doc-md-description> <p>List of dspy.Example instances to process.</p> </div> </td> <td> <em>required</em> </td> </tr> <tr class=doc-section-item> <td> <code>num_threads</code> </td> <td> <code><span title=int>int</span> | None</code> </td> <td> <div class=doc-md-description> <p>Number of threads to use for parallel processing.</p> </div> </td> <td> <code>None</code> </td> </tr> <tr class=doc-section-item> <td> <code>max_errors</code> </td> <td> <code><span title=int>int</span> | None</code> </td> <td> <div class=doc-md-description> <p>Maximum number of errors allowed before stopping execution. If <code>None</code>, inherits from <code>dspy.settings.max_errors</code>.</p> </div> </td> <td> <code>None</code> </td> </tr> <tr class=doc-section-item> <td> <code>return_failed_examples</code> </td> <td> <code><span title=bool>bool</span></code> </td> <td> <div class=doc-md-description> <p>Whether to return failed examples and exceptions.</p> </div> </td> <td> <code>False</code> </td> </tr> <tr class=doc-section-item> <td> <code>provide_traceback</code> </td> <td> <code><span title=bool>bool</span> | None</code> </td> <td> <div class=doc-md-description> <p>Whether to include traceback information in error logs.</p> </div> </td> <td> <code>None</code> </td> </tr> <tr class=doc-section-item> <td> <code>disable_progress_bar</code> </td> <td> <code><span title=bool>bool</span></code> </td> <td> <div class=doc-md-description> <p>Whether to display the progress bar.</p> </div> </td> <td> <code>False</code> </td> </tr> <tr class=doc-section-item> <td> <code>timeout</code> </td> <td> <code><span title=int>int</span></code> </td> <td> <div class=doc-md-description> <p>Seconds before a straggler task is resubmitted. Set to 0 to disable.</p> </div> </td> <td> <code>120</code> </td> </tr> <tr class=doc-section-item> <td> <code>straggler_limit</code> </td> <td> <code><span title=int>int</span></code> </td> <td> <div class=doc-md-description> <p>Only check for stragglers when this many or fewer tasks remain.</p> </div> </td> <td> <code>3</code> </td> </tr> </tbody> </table> <p><span class=doc-section-title>Returns:</span></p> <table> <thead> <tr> <th>Type</th> <th>Description</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code><span title=list>list</span>[<a class="autorefs autorefs-internal" title="              dspy.Example(base=None, **kwargs) (dspy.primitives.example.Example)" href=../../primitives/Example/#dspy.Example>Example</a>] | <span title=tuple>tuple</span>[<span title=list>list</span>[<a class="autorefs autorefs-internal" title="              dspy.Example(base=None, **kwargs) (dspy.primitives.example.Example)" href=../../primitives/Example/#dspy.Example>Example</a>], <span title=list>list</span>[<a class="autorefs autorefs-internal" title="              dspy.Example(base=None, **kwargs) (dspy.primitives.example.Example)" href=../../primitives/Example/#dspy.Example>Example</a>], <span title=list>list</span>[<span title=Exception>Exception</span>]]</code> </td> <td> <div class=doc-md-description> <p>List of results, and optionally failed examples and exceptions.</p> </div> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-270>270</a></span>
-<span class=normal><a href=#__codelineno-0-271>271</a></span>
-<span class=normal><a href=#__codelineno-0-272>272</a></span>
-<span class=normal><a href=#__codelineno-0-273>273</a></span>
+</code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.batch class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>batch</span><span class=p>(</span><span class=n>examples</span><span class=p>:</span> <span class=n>Sequence</span><span class=p>[</span><span class=n>_BatchInput</span><span class=p>],</span> <span class=n>num_threads</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span> <span class=n>max_errors</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span> <span class=n>return_failed_examples</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span> <span class=n>provide_traceback</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span> <span class=n>disable_progress_bar</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span> <span class=n>timeout</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>120</span><span class=p>,</span> <span class=n>straggler_limit</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>3</span><span class=p>)</span> <span class=o>-></span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>]</span> <span class=o>|</span> <span class=nb>tuple</span><span class=p>[</span><span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=n>_BatchInput</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=ne>Exception</span><span class=p>]]</span></code> <a href=#dspy.Predict.batch class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Run the module in parallel and return results in input order.</p> <p><span class=doc-section-title>Parameters:</span></p> <table> <thead> <tr> <th>Name</th> <th>Type</th> <th>Description</th> <th>Default</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code>examples</code> </td> <td> <code><span title=collections.abc.Sequence>Sequence</span>[<span title=dspy.primitives.module._BatchInput>_BatchInput</span>]</code> </td> <td> <div class=doc-md-description> <p>Each dict supplies keyword arguments. For a <code>dspy.Example</code>, only fields selected by <code>with_inputs()</code> are passed.</p> </div> </td> <td> <em>required</em> </td> </tr> <tr class=doc-section-item> <td> <code>num_threads</code> </td> <td> <code><span title=int>int</span> | None</code> </td> <td> <div class=doc-md-description> <p>Number of threads to use for parallel processing.</p> </div> </td> <td> <code>None</code> </td> </tr> <tr class=doc-section-item> <td> <code>max_errors</code> </td> <td> <code><span title=int>int</span> | None</code> </td> <td> <div class=doc-md-description> <p>Maximum number of errors allowed before stopping execution. If <code>None</code>, inherits from <code>dspy.settings.max_errors</code>.</p> </div> </td> <td> <code>None</code> </td> </tr> <tr class=doc-section-item> <td> <code>return_failed_examples</code> </td> <td> <code><span title=bool>bool</span></code> </td> <td> <div class=doc-md-description> <p>Whether to return failed examples and exceptions.</p> </div> </td> <td> <code>False</code> </td> </tr> <tr class=doc-section-item> <td> <code>provide_traceback</code> </td> <td> <code><span title=bool>bool</span> | None</code> </td> <td> <div class=doc-md-description> <p>Whether to include traceback information in error logs.</p> </div> </td> <td> <code>None</code> </td> </tr> <tr class=doc-section-item> <td> <code>disable_progress_bar</code> </td> <td> <code><span title=bool>bool</span></code> </td> <td> <div class=doc-md-description> <p>Whether to display the progress bar.</p> </div> </td> <td> <code>False</code> </td> </tr> <tr class=doc-section-item> <td> <code>timeout</code> </td> <td> <code><span title=int>int</span></code> </td> <td> <div class=doc-md-description> <p>Seconds before a straggler task is resubmitted. Set to 0 to disable.</p> </div> </td> <td> <code>120</code> </td> </tr> <tr class=doc-section-item> <td> <code>straggler_limit</code> </td> <td> <code><span title=int>int</span></code> </td> <td> <div class=doc-md-description> <p>Only check for stragglers when this many or fewer tasks remain.</p> </div> </td> <td> <code>3</code> </td> </tr> </tbody> </table> <p><span class=doc-section-title>Returns:</span></p> <table> <thead> <tr> <th>Type</th> <th>Description</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code><span title=list>list</span>[<a class="autorefs autorefs-internal" title="              dspy.Example(base=None, **kwargs) (dspy.primitives.example.Example)" href=../../primitives/Example/#dspy.Example>Example</a>] | <span title=tuple>tuple</span>[<span title=list>list</span>[<a class="autorefs autorefs-internal" title="              dspy.Example(base=None, **kwargs) (dspy.primitives.example.Example)" href=../../primitives/Example/#dspy.Example>Example</a>], <span title=list>list</span>[<span title=dspy.primitives.module._BatchInput>_BatchInput</span>], <span title=list>list</span>[<span title=Exception>Exception</span>]]</code> </td> <td> <div class=doc-md-description> <p>List of results, and optionally failed examples and exceptions.</p> </div> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-273>273</a></span>
 <span class=normal><a href=#__codelineno-0-274>274</a></span>
 <span class=normal><a href=#__codelineno-0-275>275</a></span>
 <span class=normal><a href=#__codelineno-0-276>276</a></span>
@@ -170,61 +167,46 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-309>309</a></span>
 <span class=normal><a href=#__codelineno-0-310>310</a></span>
 <span class=normal><a href=#__codelineno-0-311>311</a></span>
-<span class=normal><a href=#__codelineno-0-312>312</a></span>
-<span class=normal><a href=#__codelineno-0-313>313</a></span>
-<span class=normal><a href=#__codelineno-0-314>314</a></span>
-<span class=normal><a href=#__codelineno-0-315>315</a></span>
-<span class=normal><a href=#__codelineno-0-316>316</a></span>
-<span class=normal><a href=#__codelineno-0-317>317</a></span>
-<span class=normal><a href=#__codelineno-0-318>318</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-270 name=__codelineno-0-270></a><span class=k>def</span><span class=w> </span><span class=nf>batch</span><span class=p>(</span>
-<a id=__codelineno-0-271 name=__codelineno-0-271></a>    <span class=bp>self</span><span class=p>,</span>
-<a id=__codelineno-0-272 name=__codelineno-0-272></a>    <span class=n>examples</span><span class=p>:</span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span>
-<a id=__codelineno-0-273 name=__codelineno-0-273></a>    <span class=n>num_threads</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span>
-<a id=__codelineno-0-274 name=__codelineno-0-274></a>    <span class=n>max_errors</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span>
-<a id=__codelineno-0-275 name=__codelineno-0-275></a>    <span class=n>return_failed_examples</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span>
-<a id=__codelineno-0-276 name=__codelineno-0-276></a>    <span class=n>provide_traceback</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span>
-<a id=__codelineno-0-277 name=__codelineno-0-277></a>    <span class=n>disable_progress_bar</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span>
-<a id=__codelineno-0-278 name=__codelineno-0-278></a>    <span class=n>timeout</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>120</span><span class=p>,</span>
-<a id=__codelineno-0-279 name=__codelineno-0-279></a>    <span class=n>straggler_limit</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>3</span><span class=p>,</span>
-<a id=__codelineno-0-280 name=__codelineno-0-280></a><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>]</span> <span class=o>|</span> <span class=nb>tuple</span><span class=p>[</span><span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=ne>Exception</span><span class=p>]]:</span>
-<a id=__codelineno-0-281 name=__codelineno-0-281></a><span class=w>    </span><span class=sd>"""</span>
-<a id=__codelineno-0-282 name=__codelineno-0-282></a><span class=sd>    Processes a list of dspy.Example instances in parallel using the Parallel module.</span>
-<a id=__codelineno-0-283 name=__codelineno-0-283></a>
-<a id=__codelineno-0-284 name=__codelineno-0-284></a><span class=sd>    Args:</span>
-<a id=__codelineno-0-285 name=__codelineno-0-285></a><span class=sd>        examples: List of dspy.Example instances to process.</span>
-<a id=__codelineno-0-286 name=__codelineno-0-286></a><span class=sd>        num_threads: Number of threads to use for parallel processing.</span>
-<a id=__codelineno-0-287 name=__codelineno-0-287></a><span class=sd>        max_errors: Maximum number of errors allowed before stopping execution.</span>
-<a id=__codelineno-0-288 name=__codelineno-0-288></a><span class=sd>            If ``None``, inherits from ``dspy.settings.max_errors``.</span>
-<a id=__codelineno-0-289 name=__codelineno-0-289></a><span class=sd>        return_failed_examples: Whether to return failed examples and exceptions.</span>
-<a id=__codelineno-0-290 name=__codelineno-0-290></a><span class=sd>        provide_traceback: Whether to include traceback information in error logs.</span>
-<a id=__codelineno-0-291 name=__codelineno-0-291></a><span class=sd>        disable_progress_bar: Whether to display the progress bar.</span>
-<a id=__codelineno-0-292 name=__codelineno-0-292></a><span class=sd>        timeout: Seconds before a straggler task is resubmitted. Set to 0 to disable.</span>
-<a id=__codelineno-0-293 name=__codelineno-0-293></a><span class=sd>        straggler_limit: Only check for stragglers when this many or fewer tasks remain.</span>
-<a id=__codelineno-0-294 name=__codelineno-0-294></a>
-<a id=__codelineno-0-295 name=__codelineno-0-295></a><span class=sd>    Returns:</span>
-<a id=__codelineno-0-296 name=__codelineno-0-296></a><span class=sd>        List of results, and optionally failed examples and exceptions.</span>
-<a id=__codelineno-0-297 name=__codelineno-0-297></a><span class=sd>    """</span>
-<a id=__codelineno-0-298 name=__codelineno-0-298></a>    <span class=c1># Create a list of execution pairs (self, example)</span>
-<a id=__codelineno-0-299 name=__codelineno-0-299></a>    <span class=n>exec_pairs</span> <span class=o>=</span> <span class=p>[(</span><span class=bp>self</span><span class=p>,</span> <span class=n>example</span><span class=o>.</span><span class=n>inputs</span><span class=p>())</span> <span class=k>for</span> <span class=n>example</span> <span class=ow>in</span> <span class=n>examples</span><span class=p>]</span>
-<a id=__codelineno-0-300 name=__codelineno-0-300></a>
-<a id=__codelineno-0-301 name=__codelineno-0-301></a>    <span class=c1># Create an instance of Parallel</span>
-<a id=__codelineno-0-302 name=__codelineno-0-302></a>    <span class=n>parallel_executor</span> <span class=o>=</span> <span class=n>Parallel</span><span class=p>(</span>
-<a id=__codelineno-0-303 name=__codelineno-0-303></a>        <span class=n>num_threads</span><span class=o>=</span><span class=n>num_threads</span><span class=p>,</span>
-<a id=__codelineno-0-304 name=__codelineno-0-304></a>        <span class=n>max_errors</span><span class=o>=</span><span class=n>max_errors</span><span class=p>,</span>
-<a id=__codelineno-0-305 name=__codelineno-0-305></a>        <span class=n>return_failed_examples</span><span class=o>=</span><span class=n>return_failed_examples</span><span class=p>,</span>
-<a id=__codelineno-0-306 name=__codelineno-0-306></a>        <span class=n>provide_traceback</span><span class=o>=</span><span class=n>provide_traceback</span><span class=p>,</span>
-<a id=__codelineno-0-307 name=__codelineno-0-307></a>        <span class=n>disable_progress_bar</span><span class=o>=</span><span class=n>disable_progress_bar</span><span class=p>,</span>
-<a id=__codelineno-0-308 name=__codelineno-0-308></a>        <span class=n>timeout</span><span class=o>=</span><span class=n>timeout</span><span class=p>,</span>
-<a id=__codelineno-0-309 name=__codelineno-0-309></a>        <span class=n>straggler_limit</span><span class=o>=</span><span class=n>straggler_limit</span><span class=p>,</span>
-<a id=__codelineno-0-310 name=__codelineno-0-310></a>    <span class=p>)</span>
-<a id=__codelineno-0-311 name=__codelineno-0-311></a>
-<a id=__codelineno-0-312 name=__codelineno-0-312></a>    <span class=c1># Execute the forward method of Parallel</span>
-<a id=__codelineno-0-313 name=__codelineno-0-313></a>    <span class=k>if</span> <span class=n>return_failed_examples</span><span class=p>:</span>
-<a id=__codelineno-0-314 name=__codelineno-0-314></a>        <span class=n>results</span><span class=p>,</span> <span class=n>failed_examples</span><span class=p>,</span> <span class=n>exceptions</span> <span class=o>=</span> <span class=n>parallel_executor</span><span class=o>.</span><span class=n>forward</span><span class=p>(</span><span class=n>exec_pairs</span><span class=p>)</span>
-<a id=__codelineno-0-315 name=__codelineno-0-315></a>        <span class=k>return</span> <span class=n>results</span><span class=p>,</span> <span class=n>failed_examples</span><span class=p>,</span> <span class=n>exceptions</span>
-<a id=__codelineno-0-316 name=__codelineno-0-316></a>    <span class=k>else</span><span class=p>:</span>
-<a id=__codelineno-0-317 name=__codelineno-0-317></a>        <span class=n>results</span> <span class=o>=</span> <span class=n>parallel_executor</span><span class=o>.</span><span class=n>forward</span><span class=p>(</span><span class=n>exec_pairs</span><span class=p>)</span>
-<a id=__codelineno-0-318 name=__codelineno-0-318></a>        <span class=k>return</span> <span class=n>results</span>
+<span class=normal><a href=#__codelineno-0-312>312</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-273 name=__codelineno-0-273></a><span class=k>def</span><span class=w> </span><span class=nf>batch</span><span class=p>(</span>
+<a id=__codelineno-0-274 name=__codelineno-0-274></a>    <span class=bp>self</span><span class=p>,</span>
+<a id=__codelineno-0-275 name=__codelineno-0-275></a>    <span class=n>examples</span><span class=p>:</span> <span class=n>Sequence</span><span class=p>[</span><span class=n>_BatchInput</span><span class=p>],</span>
+<a id=__codelineno-0-276 name=__codelineno-0-276></a>    <span class=n>num_threads</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span>
+<a id=__codelineno-0-277 name=__codelineno-0-277></a>    <span class=n>max_errors</span><span class=p>:</span> <span class=nb>int</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span>
+<a id=__codelineno-0-278 name=__codelineno-0-278></a>    <span class=n>return_failed_examples</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span>
+<a id=__codelineno-0-279 name=__codelineno-0-279></a>    <span class=n>provide_traceback</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>,</span>
+<a id=__codelineno-0-280 name=__codelineno-0-280></a>    <span class=n>disable_progress_bar</span><span class=p>:</span> <span class=nb>bool</span> <span class=o>=</span> <span class=kc>False</span><span class=p>,</span>
+<a id=__codelineno-0-281 name=__codelineno-0-281></a>    <span class=n>timeout</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>120</span><span class=p>,</span>
+<a id=__codelineno-0-282 name=__codelineno-0-282></a>    <span class=n>straggler_limit</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>3</span><span class=p>,</span>
+<a id=__codelineno-0-283 name=__codelineno-0-283></a><span class=p>)</span> <span class=o>-&gt;</span> <span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>]</span> <span class=o>|</span> <span class=nb>tuple</span><span class=p>[</span><span class=nb>list</span><span class=p>[</span><span class=n>Example</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=n>_BatchInput</span><span class=p>],</span> <span class=nb>list</span><span class=p>[</span><span class=ne>Exception</span><span class=p>]]:</span>
+<a id=__codelineno-0-284 name=__codelineno-0-284></a><span class=w>    </span><span class=sd>"""</span>
+<a id=__codelineno-0-285 name=__codelineno-0-285></a><span class=sd>    Run the module in parallel and return results in input order.</span>
+<a id=__codelineno-0-286 name=__codelineno-0-286></a>
+<a id=__codelineno-0-287 name=__codelineno-0-287></a><span class=sd>    Args:</span>
+<a id=__codelineno-0-288 name=__codelineno-0-288></a><span class=sd>        examples: Each dict supplies keyword arguments. For a `dspy.Example`,</span>
+<a id=__codelineno-0-289 name=__codelineno-0-289></a><span class=sd>            only fields selected by `with_inputs()` are passed.</span>
+<a id=__codelineno-0-290 name=__codelineno-0-290></a><span class=sd>        num_threads: Number of threads to use for parallel processing.</span>
+<a id=__codelineno-0-291 name=__codelineno-0-291></a><span class=sd>        max_errors: Maximum number of errors allowed before stopping execution.</span>
+<a id=__codelineno-0-292 name=__codelineno-0-292></a><span class=sd>            If ``None``, inherits from ``dspy.settings.max_errors``.</span>
+<a id=__codelineno-0-293 name=__codelineno-0-293></a><span class=sd>        return_failed_examples: Whether to return failed examples and exceptions.</span>
+<a id=__codelineno-0-294 name=__codelineno-0-294></a><span class=sd>        provide_traceback: Whether to include traceback information in error logs.</span>
+<a id=__codelineno-0-295 name=__codelineno-0-295></a><span class=sd>        disable_progress_bar: Whether to display the progress bar.</span>
+<a id=__codelineno-0-296 name=__codelineno-0-296></a><span class=sd>        timeout: Seconds before a straggler task is resubmitted. Set to 0 to disable.</span>
+<a id=__codelineno-0-297 name=__codelineno-0-297></a><span class=sd>        straggler_limit: Only check for stragglers when this many or fewer tasks remain.</span>
+<a id=__codelineno-0-298 name=__codelineno-0-298></a>
+<a id=__codelineno-0-299 name=__codelineno-0-299></a><span class=sd>    Returns:</span>
+<a id=__codelineno-0-300 name=__codelineno-0-300></a><span class=sd>        List of results, and optionally failed examples and exceptions.</span>
+<a id=__codelineno-0-301 name=__codelineno-0-301></a><span class=sd>    """</span>
+<a id=__codelineno-0-302 name=__codelineno-0-302></a>    <span class=n>exec_pairs</span> <span class=o>=</span> <span class=p>[(</span><span class=bp>self</span><span class=p>,</span> <span class=n>ex</span> <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>ex</span><span class=p>,</span> <span class=nb>dict</span><span class=p>)</span> <span class=k>else</span> <span class=n>ex</span><span class=o>.</span><span class=n>inputs</span><span class=p>())</span> <span class=k>for</span> <span class=n>ex</span> <span class=ow>in</span> <span class=n>examples</span><span class=p>]</span>
+<a id=__codelineno-0-303 name=__codelineno-0-303></a>    <span class=n>parallel</span> <span class=o>=</span> <span class=n>Parallel</span><span class=p>(</span>
+<a id=__codelineno-0-304 name=__codelineno-0-304></a>        <span class=n>num_threads</span><span class=o>=</span><span class=n>num_threads</span><span class=p>,</span>
+<a id=__codelineno-0-305 name=__codelineno-0-305></a>        <span class=n>max_errors</span><span class=o>=</span><span class=n>max_errors</span><span class=p>,</span>
+<a id=__codelineno-0-306 name=__codelineno-0-306></a>        <span class=n>return_failed_examples</span><span class=o>=</span><span class=n>return_failed_examples</span><span class=p>,</span>
+<a id=__codelineno-0-307 name=__codelineno-0-307></a>        <span class=n>provide_traceback</span><span class=o>=</span><span class=n>provide_traceback</span><span class=p>,</span>
+<a id=__codelineno-0-308 name=__codelineno-0-308></a>        <span class=n>disable_progress_bar</span><span class=o>=</span><span class=n>disable_progress_bar</span><span class=p>,</span>
+<a id=__codelineno-0-309 name=__codelineno-0-309></a>        <span class=n>timeout</span><span class=o>=</span><span class=n>timeout</span><span class=p>,</span>
+<a id=__codelineno-0-310 name=__codelineno-0-310></a>        <span class=n>straggler_limit</span><span class=o>=</span><span class=n>straggler_limit</span><span class=p>,</span>
+<a id=__codelineno-0-311 name=__codelineno-0-311></a>    <span class=p>)</span>
+<a id=__codelineno-0-312 name=__codelineno-0-312></a>    <span class=k>return</span> <span class=n>parallel</span><span class=p>(</span><span class=n>exec_pairs</span><span class=p>)</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.deepcopy class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>deepcopy</span><span class=p>()</span></code> <a href=#dspy.Predict.deepcopy class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Deep copy the module.</p> <p>This is a tweak to the default python deepcopy that only deep copies <code>self.parameters()</code>, and for other attributes, we just do the shallow copy.</p> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/base_module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-111>111</a></span>
 <span class=normal><a href=#__codelineno-0-112>112</a></span>
 <span class=normal><a href=#__codelineno-0-113>113</a></span>
@@ -369,10 +351,7 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.get_config class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>get_config</span><span class=p>()</span></code> <a href=#dspy.Predict.get_config class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/predict/predict.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-305>305</a></span>
 <span class=normal><a href=#__codelineno-0-306>306</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-305 name=__codelineno-0-305></a><span class=k>def</span><span class=w> </span><span class=nf>get_config</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
 <a id=__codelineno-0-306 name=__codelineno-0-306></a>    <span class=k>return</span> <span class=bp>self</span><span class=o>.</span><span class=n>config</span>
-</code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.get_lm class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>get_lm</span><span class=p>()</span></code> <a href=#dspy.Predict.get_lm class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Get the language model used by this module’s predictors.</p> <p>Returns the language model if every module leaf uses the same LM. Raises an error if multiple different LMs are in use.</p> <p><span class=doc-section-title>Returns:</span></p> <table> <thead> <tr> <th>Type</th> <th>Description</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> </td> <td> <div class=doc-md-description> <p>The language model instance used by this module’s predictors.</p> </div> </td> </tr> </tbody> </table> <p><span class=doc-section-title>Raises:</span></p> <table> <thead> <tr> <th>Type</th> <th>Description</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code><span title=ValueError>ValueError</span></code> </td> <td> <div class=doc-md-description> <p>If multiple different language models are being used by the predictors in this module.</p> </div> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-198>198</a></span>
-<span class=normal><a href=#__codelineno-0-199>199</a></span>
-<span class=normal><a href=#__codelineno-0-200>200</a></span>
-<span class=normal><a href=#__codelineno-0-201>201</a></span>
+</code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.get_lm class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>get_lm</span><span class=p>()</span></code> <a href=#dspy.Predict.get_lm class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Get the language model used by this module’s predictors.</p> <p>Returns the language model if every module leaf uses the same LM. Raises an error if multiple different LMs are in use.</p> <p><span class=doc-section-title>Returns:</span></p> <table> <thead> <tr> <th>Type</th> <th>Description</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> </td> <td> <div class=doc-md-description> <p>The language model instance used by this module’s predictors.</p> </div> </td> </tr> </tbody> </table> <p><span class=doc-section-title>Raises:</span></p> <table> <thead> <tr> <th>Type</th> <th>Description</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code><span title=ValueError>ValueError</span></code> </td> <td> <div class=doc-md-description> <p>If multiple different language models are being used by the predictors in this module.</p> </div> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-201>201</a></span>
 <span class=normal><a href=#__codelineno-0-202>202</a></span>
 <span class=normal><a href=#__codelineno-0-203>203</a></span>
 <span class=normal><a href=#__codelineno-0-204>204</a></span>
@@ -387,29 +366,29 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-213>213</a></span>
 <span class=normal><a href=#__codelineno-0-214>214</a></span>
 <span class=normal><a href=#__codelineno-0-215>215</a></span>
-<span class=normal><a href=#__codelineno-0-216>216</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-198 name=__codelineno-0-198></a><span class=k>def</span><span class=w> </span><span class=nf>get_lm</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
-<a id=__codelineno-0-199 name=__codelineno-0-199></a><span class=w>    </span><span class=sd>"""Get the language model used by this module's predictors.</span>
-<a id=__codelineno-0-200 name=__codelineno-0-200></a>
-<a id=__codelineno-0-201 name=__codelineno-0-201></a><span class=sd>    Returns the language model if every module leaf uses the same LM. Raises an error if multiple</span>
-<a id=__codelineno-0-202 name=__codelineno-0-202></a><span class=sd>    different LMs are in use.</span>
+<span class=normal><a href=#__codelineno-0-216>216</a></span>
+<span class=normal><a href=#__codelineno-0-217>217</a></span>
+<span class=normal><a href=#__codelineno-0-218>218</a></span>
+<span class=normal><a href=#__codelineno-0-219>219</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-201 name=__codelineno-0-201></a><span class=k>def</span><span class=w> </span><span class=nf>get_lm</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+<a id=__codelineno-0-202 name=__codelineno-0-202></a><span class=w>    </span><span class=sd>"""Get the language model used by this module's predictors.</span>
 <a id=__codelineno-0-203 name=__codelineno-0-203></a>
-<a id=__codelineno-0-204 name=__codelineno-0-204></a><span class=sd>    Returns:</span>
-<a id=__codelineno-0-205 name=__codelineno-0-205></a><span class=sd>        The language model instance used by this module's predictors.</span>
+<a id=__codelineno-0-204 name=__codelineno-0-204></a><span class=sd>    Returns the language model if every module leaf uses the same LM. Raises an error if multiple</span>
+<a id=__codelineno-0-205 name=__codelineno-0-205></a><span class=sd>    different LMs are in use.</span>
 <a id=__codelineno-0-206 name=__codelineno-0-206></a>
-<a id=__codelineno-0-207 name=__codelineno-0-207></a><span class=sd>    Raises:</span>
-<a id=__codelineno-0-208 name=__codelineno-0-208></a><span class=sd>        ValueError: If multiple different language models are being</span>
-<a id=__codelineno-0-209 name=__codelineno-0-209></a><span class=sd>            used by the predictors in this module.</span>
-<a id=__codelineno-0-210 name=__codelineno-0-210></a><span class=sd>    """</span>
-<a id=__codelineno-0-211 name=__codelineno-0-211></a>    <span class=n>all_used_lms</span> <span class=o>=</span> <span class=p>[</span><span class=n>param</span><span class=o>.</span><span class=n>lm</span> <span class=k>for</span> <span class=n>_</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_parameters</span><span class=p>()</span> <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>param</span><span class=p>,</span> <span class=n>Module</span><span class=p>)]</span>
-<a id=__codelineno-0-212 name=__codelineno-0-212></a>
-<a id=__codelineno-0-213 name=__codelineno-0-213></a>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=nb>set</span><span class=p>(</span><span class=n>all_used_lms</span><span class=p>))</span> <span class=o>==</span> <span class=mi>1</span><span class=p>:</span>
-<a id=__codelineno-0-214 name=__codelineno-0-214></a>        <span class=k>return</span> <span class=n>all_used_lms</span><span class=p>[</span><span class=mi>0</span><span class=p>]</span>
+<a id=__codelineno-0-207 name=__codelineno-0-207></a><span class=sd>    Returns:</span>
+<a id=__codelineno-0-208 name=__codelineno-0-208></a><span class=sd>        The language model instance used by this module's predictors.</span>
+<a id=__codelineno-0-209 name=__codelineno-0-209></a>
+<a id=__codelineno-0-210 name=__codelineno-0-210></a><span class=sd>    Raises:</span>
+<a id=__codelineno-0-211 name=__codelineno-0-211></a><span class=sd>        ValueError: If multiple different language models are being</span>
+<a id=__codelineno-0-212 name=__codelineno-0-212></a><span class=sd>            used by the predictors in this module.</span>
+<a id=__codelineno-0-213 name=__codelineno-0-213></a><span class=sd>    """</span>
+<a id=__codelineno-0-214 name=__codelineno-0-214></a>    <span class=n>all_used_lms</span> <span class=o>=</span> <span class=p>[</span><span class=n>param</span><span class=o>.</span><span class=n>lm</span> <span class=k>for</span> <span class=n>_</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_parameters</span><span class=p>()</span> <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>param</span><span class=p>,</span> <span class=n>Module</span><span class=p>)]</span>
 <a id=__codelineno-0-215 name=__codelineno-0-215></a>
-<a id=__codelineno-0-216 name=__codelineno-0-216></a>    <span class=k>raise</span> <span class=ne>ValueError</span><span class=p>(</span><span class=s2>"Multiple LMs are being used in the module. There's no unique LM to return."</span><span class=p>)</span>
-</code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.inspect_history class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>1</span><span class=p>,</span> <span class=n>file</span><span class=p>:</span> <span class=n>TextIO</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>)</span> <span class=o>-></span> <span class=kc>None</span></code> <a href=#dspy.Predict.inspect_history class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Display the LM call history for this module.</p> <p>Prints a formatted view of the most recent language model calls made by this module, useful for debugging and understanding the module’s behavior.</p> <p><span class=doc-section-title>Parameters:</span></p> <table> <thead> <tr> <th>Name</th> <th>Type</th> <th>Description</th> <th>Default</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code>n</code> </td> <td> <code><span title=int>int</span></code> </td> <td> <div class=doc-md-description> <p>The number of recent history entries to display. Defaults to 1.</p> </div> </td> <td> <code>1</code> </td> </tr> <tr class=doc-section-item> <td> <code>file</code> </td> <td> <code><span title=typing.TextIO>TextIO</span> | None</code> </td> <td> <div class=doc-md-description> <p>An optional file-like object to write output to. When provided, ANSI color codes are automatically disabled. Defaults to <code>None</code> (prints to stdout).</p> </div> </td> <td> <code>None</code> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-254>254</a></span>
-<span class=normal><a href=#__codelineno-0-255>255</a></span>
-<span class=normal><a href=#__codelineno-0-256>256</a></span>
-<span class=normal><a href=#__codelineno-0-257>257</a></span>
+<a id=__codelineno-0-216 name=__codelineno-0-216></a>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=nb>set</span><span class=p>(</span><span class=n>all_used_lms</span><span class=p>))</span> <span class=o>==</span> <span class=mi>1</span><span class=p>:</span>
+<a id=__codelineno-0-217 name=__codelineno-0-217></a>        <span class=k>return</span> <span class=n>all_used_lms</span><span class=p>[</span><span class=mi>0</span><span class=p>]</span>
+<a id=__codelineno-0-218 name=__codelineno-0-218></a>
+<a id=__codelineno-0-219 name=__codelineno-0-219></a>    <span class=k>raise</span> <span class=ne>ValueError</span><span class=p>(</span><span class=s2>"Multiple LMs are being used in the module. There's no unique LM to return."</span><span class=p>)</span>
+</code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.inspect_history class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>1</span><span class=p>,</span> <span class=n>file</span><span class=p>:</span> <span class=n>TextIO</span> <span class=o>|</span> <span class=kc>None</span> <span class=o>=</span> <span class=kc>None</span><span class=p>)</span> <span class=o>-></span> <span class=kc>None</span></code> <a href=#dspy.Predict.inspect_history class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Display the LM call history for this module.</p> <p>Prints a formatted view of the most recent language model calls made by this module, useful for debugging and understanding the module’s behavior.</p> <p><span class=doc-section-title>Parameters:</span></p> <table> <thead> <tr> <th>Name</th> <th>Type</th> <th>Description</th> <th>Default</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code>n</code> </td> <td> <code><span title=int>int</span></code> </td> <td> <div class=doc-md-description> <p>The number of recent history entries to display. Defaults to 1.</p> </div> </td> <td> <code>1</code> </td> </tr> <tr class=doc-section-item> <td> <code>file</code> </td> <td> <code><span title=typing.TextIO>TextIO</span> | None</code> </td> <td> <div class=doc-md-description> <p>An optional file-like object to write output to. When provided, ANSI color codes are automatically disabled. Defaults to <code>None</code> (prints to stdout).</p> </div> </td> <td> <code>None</code> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-257>257</a></span>
 <span class=normal><a href=#__codelineno-0-258>258</a></span>
 <span class=normal><a href=#__codelineno-0-259>259</a></span>
 <span class=normal><a href=#__codelineno-0-260>260</a></span>
@@ -420,21 +399,24 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-265>265</a></span>
 <span class=normal><a href=#__codelineno-0-266>266</a></span>
 <span class=normal><a href=#__codelineno-0-267>267</a></span>
-<span class=normal><a href=#__codelineno-0-268>268</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-254 name=__codelineno-0-254></a><span class=k>def</span><span class=w> </span><span class=nf>inspect_history</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>n</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>1</span><span class=p>,</span> <span class=n>file</span><span class=p>:</span> <span class=s2>"TextIO | None"</span> <span class=o>=</span> <span class=kc>None</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=kc>None</span><span class=p>:</span>
-<a id=__codelineno-0-255 name=__codelineno-0-255></a><span class=w>    </span><span class=sd>"""Display the LM call history for this module.</span>
-<a id=__codelineno-0-256 name=__codelineno-0-256></a>
-<a id=__codelineno-0-257 name=__codelineno-0-257></a><span class=sd>    Prints a formatted view of the most recent language model calls</span>
-<a id=__codelineno-0-258 name=__codelineno-0-258></a><span class=sd>    made by this module, useful for debugging and understanding</span>
-<a id=__codelineno-0-259 name=__codelineno-0-259></a><span class=sd>    the module's behavior.</span>
-<a id=__codelineno-0-260 name=__codelineno-0-260></a>
-<a id=__codelineno-0-261 name=__codelineno-0-261></a><span class=sd>    Args:</span>
-<a id=__codelineno-0-262 name=__codelineno-0-262></a><span class=sd>        n: The number of recent history entries to display.</span>
-<a id=__codelineno-0-263 name=__codelineno-0-263></a><span class=sd>            Defaults to 1.</span>
-<a id=__codelineno-0-264 name=__codelineno-0-264></a><span class=sd>        file: An optional file-like object to write output to. When</span>
-<a id=__codelineno-0-265 name=__codelineno-0-265></a><span class=sd>            provided, ANSI color codes are automatically disabled.</span>
-<a id=__codelineno-0-266 name=__codelineno-0-266></a><span class=sd>            Defaults to `None` (prints to stdout).</span>
-<a id=__codelineno-0-267 name=__codelineno-0-267></a><span class=sd>    """</span>
-<a id=__codelineno-0-268 name=__codelineno-0-268></a>    <span class=n>pretty_print_history</span><span class=p>(</span><span class=bp>self</span><span class=o>.</span><span class=n>history</span><span class=p>,</span> <span class=n>n</span><span class=p>,</span> <span class=n>file</span><span class=o>=</span><span class=n>file</span><span class=p>)</span>
+<span class=normal><a href=#__codelineno-0-268>268</a></span>
+<span class=normal><a href=#__codelineno-0-269>269</a></span>
+<span class=normal><a href=#__codelineno-0-270>270</a></span>
+<span class=normal><a href=#__codelineno-0-271>271</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-257 name=__codelineno-0-257></a><span class=k>def</span><span class=w> </span><span class=nf>inspect_history</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>n</span><span class=p>:</span> <span class=nb>int</span> <span class=o>=</span> <span class=mi>1</span><span class=p>,</span> <span class=n>file</span><span class=p>:</span> <span class=s2>"TextIO | None"</span> <span class=o>=</span> <span class=kc>None</span><span class=p>)</span> <span class=o>-&gt;</span> <span class=kc>None</span><span class=p>:</span>
+<a id=__codelineno-0-258 name=__codelineno-0-258></a><span class=w>    </span><span class=sd>"""Display the LM call history for this module.</span>
+<a id=__codelineno-0-259 name=__codelineno-0-259></a>
+<a id=__codelineno-0-260 name=__codelineno-0-260></a><span class=sd>    Prints a formatted view of the most recent language model calls</span>
+<a id=__codelineno-0-261 name=__codelineno-0-261></a><span class=sd>    made by this module, useful for debugging and understanding</span>
+<a id=__codelineno-0-262 name=__codelineno-0-262></a><span class=sd>    the module's behavior.</span>
+<a id=__codelineno-0-263 name=__codelineno-0-263></a>
+<a id=__codelineno-0-264 name=__codelineno-0-264></a><span class=sd>    Args:</span>
+<a id=__codelineno-0-265 name=__codelineno-0-265></a><span class=sd>        n: The number of recent history entries to display.</span>
+<a id=__codelineno-0-266 name=__codelineno-0-266></a><span class=sd>            Defaults to 1.</span>
+<a id=__codelineno-0-267 name=__codelineno-0-267></a><span class=sd>        file: An optional file-like object to write output to. When</span>
+<a id=__codelineno-0-268 name=__codelineno-0-268></a><span class=sd>            provided, ANSI color codes are automatically disabled.</span>
+<a id=__codelineno-0-269 name=__codelineno-0-269></a><span class=sd>            Defaults to `None` (prints to stdout).</span>
+<a id=__codelineno-0-270 name=__codelineno-0-270></a><span class=sd>    """</span>
+<a id=__codelineno-0-271 name=__codelineno-0-271></a>    <span class=n>pretty_print_history</span><span class=p>(</span><span class=bp>self</span><span class=o>.</span><span class=n>history</span><span class=p>,</span> <span class=n>n</span><span class=p>,</span> <span class=n>file</span><span class=o>=</span><span class=n>file</span><span class=p>)</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.load class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>load</span><span class=p>(</span><span class=n>path</span><span class=p>,</span> <span class=n>allow_pickle</span><span class=o>=</span><span class=kc>False</span><span class=p>,</span> <span class=n>allow_unsafe_lm_state</span><span class=o>=</span><span class=kc>False</span><span class=p>)</span></code> <a href=#dspy.Predict.load class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Load the saved module. You may also want to check out dspy.load, if you want to load an entire program, not just the state for an existing program.</p> <p><span class=doc-section-title>Parameters:</span></p> <table> <thead> <tr> <th>Name</th> <th>Type</th> <th>Description</th> <th>Default</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code>path</code> </td> <td> <code><span title=str>str</span></code> </td> <td> <div class=doc-md-description> <p>Path to the saved state file, which should be a .json or a .pkl file</p> </div> </td> <td> <em>required</em> </td> </tr> <tr class=doc-section-item> <td> <code>allow_pickle</code> </td> <td> <code><span title=bool>bool</span></code> </td> <td> <div class=doc-md-description> <p>If True, allow loading .pkl files, which can run arbitrary code. This is dangerous and should only be used if you are sure about the source of the file and in a trusted environment.</p> </div> </td> <td> <code>False</code> </td> </tr> <tr class=doc-section-item> <td> <code>allow_unsafe_lm_state</code> </td> <td> <code><span title=bool>bool</span></code> </td> <td> <div class=doc-md-description> <p>If True, preserves unsafe LM endpoint keys (e.g., <code>api_base</code>, <code>base_url</code>, and <code>model_list</code>) from loaded state and allows importing custom LM classes. Enable only for trusted files.</p> </div> </td> <td> <code>False</code> </td> </tr> </tbody> </table> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/base_module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-251>251</a></span>
 <span class=normal><a href=#__codelineno-0-252>252</a></span>
 <span class=normal><a href=#__codelineno-0-253>253</a></span>
@@ -585,10 +567,7 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <a id=__codelineno-0-6 name=__codelineno-0-6 href=#__codelineno-0-6></a><span class=gp>...</span>
 <a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a><span class=gp>&gt;&gt;&gt; </span><span class=n>program</span> <span class=o>=</span> <span class=n>MyProgram</span><span class=p>()</span>
 <a id=__codelineno-0-8 name=__codelineno-0-8 href=#__codelineno-0-8></a><span class=gp>&gt;&gt;&gt; </span><span class=n>program</span><span class=o>.</span><span class=n>map_named_predictors</span><span class=p>(</span><span class=k>lambda</span> <span class=n>p</span><span class=p>:</span> <span class=n>p</span><span class=p>)</span>
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-226>226</a></span>
-<span class=normal><a href=#__codelineno-0-227>227</a></span>
-<span class=normal><a href=#__codelineno-0-228>228</a></span>
-<span class=normal><a href=#__codelineno-0-229>229</a></span>
+</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-229>229</a></span>
 <span class=normal><a href=#__codelineno-0-230>230</a></span>
 <span class=normal><a href=#__codelineno-0-231>231</a></span>
 <span class=normal><a href=#__codelineno-0-232>232</a></span>
@@ -611,33 +590,36 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-249>249</a></span>
 <span class=normal><a href=#__codelineno-0-250>250</a></span>
 <span class=normal><a href=#__codelineno-0-251>251</a></span>
-<span class=normal><a href=#__codelineno-0-252>252</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-226 name=__codelineno-0-226></a><span class=k>def</span><span class=w> </span><span class=nf>map_named_predictors</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>func</span><span class=p>):</span>
-<a id=__codelineno-0-227 name=__codelineno-0-227></a><span class=w>    </span><span class=sd>"""Apply a function to all named predictors in this module.</span>
-<a id=__codelineno-0-228 name=__codelineno-0-228></a>
-<a id=__codelineno-0-229 name=__codelineno-0-229></a><span class=sd>    This method iterates through all Predict instances in the module</span>
-<a id=__codelineno-0-230 name=__codelineno-0-230></a><span class=sd>    and applies the given function to each, replacing the original</span>
-<a id=__codelineno-0-231 name=__codelineno-0-231></a><span class=sd>    predictor with the function's return value.</span>
-<a id=__codelineno-0-232 name=__codelineno-0-232></a>
-<a id=__codelineno-0-233 name=__codelineno-0-233></a><span class=sd>    Args:</span>
-<a id=__codelineno-0-234 name=__codelineno-0-234></a><span class=sd>        func: A callable that takes a Predict instance and returns</span>
-<a id=__codelineno-0-235 name=__codelineno-0-235></a><span class=sd>            a new Predict instance (or compatible object).</span>
-<a id=__codelineno-0-236 name=__codelineno-0-236></a>
-<a id=__codelineno-0-237 name=__codelineno-0-237></a><span class=sd>    Returns:</span>
-<a id=__codelineno-0-238 name=__codelineno-0-238></a><span class=sd>        Module: Returns self for method chaining.</span>
+<span class=normal><a href=#__codelineno-0-252>252</a></span>
+<span class=normal><a href=#__codelineno-0-253>253</a></span>
+<span class=normal><a href=#__codelineno-0-254>254</a></span>
+<span class=normal><a href=#__codelineno-0-255>255</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-229 name=__codelineno-0-229></a><span class=k>def</span><span class=w> </span><span class=nf>map_named_predictors</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>func</span><span class=p>):</span>
+<a id=__codelineno-0-230 name=__codelineno-0-230></a><span class=w>    </span><span class=sd>"""Apply a function to all named predictors in this module.</span>
+<a id=__codelineno-0-231 name=__codelineno-0-231></a>
+<a id=__codelineno-0-232 name=__codelineno-0-232></a><span class=sd>    This method iterates through all Predict instances in the module</span>
+<a id=__codelineno-0-233 name=__codelineno-0-233></a><span class=sd>    and applies the given function to each, replacing the original</span>
+<a id=__codelineno-0-234 name=__codelineno-0-234></a><span class=sd>    predictor with the function's return value.</span>
+<a id=__codelineno-0-235 name=__codelineno-0-235></a>
+<a id=__codelineno-0-236 name=__codelineno-0-236></a><span class=sd>    Args:</span>
+<a id=__codelineno-0-237 name=__codelineno-0-237></a><span class=sd>        func: A callable that takes a Predict instance and returns</span>
+<a id=__codelineno-0-238 name=__codelineno-0-238></a><span class=sd>            a new Predict instance (or compatible object).</span>
 <a id=__codelineno-0-239 name=__codelineno-0-239></a>
-<a id=__codelineno-0-240 name=__codelineno-0-240></a><span class=sd>    Examples:</span>
-<a id=__codelineno-0-241 name=__codelineno-0-241></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
-<a id=__codelineno-0-242 name=__codelineno-0-242></a><span class=sd>        &gt;&gt;&gt; class MyProgram(dspy.Module):</span>
-<a id=__codelineno-0-243 name=__codelineno-0-243></a><span class=sd>        ...     def __init__(self):</span>
-<a id=__codelineno-0-244 name=__codelineno-0-244></a><span class=sd>        ...         super().__init__()</span>
-<a id=__codelineno-0-245 name=__codelineno-0-245></a><span class=sd>        ...         self.qa = dspy.Predict("question -&gt; answer")</span>
-<a id=__codelineno-0-246 name=__codelineno-0-246></a><span class=sd>        ...</span>
-<a id=__codelineno-0-247 name=__codelineno-0-247></a><span class=sd>        &gt;&gt;&gt; program = MyProgram()</span>
-<a id=__codelineno-0-248 name=__codelineno-0-248></a><span class=sd>        &gt;&gt;&gt; program.map_named_predictors(lambda p: p)</span>
-<a id=__codelineno-0-249 name=__codelineno-0-249></a><span class=sd>    """</span>
-<a id=__codelineno-0-250 name=__codelineno-0-250></a>    <span class=k>for</span> <span class=n>name</span><span class=p>,</span> <span class=n>predictor</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_predictors</span><span class=p>():</span>
-<a id=__codelineno-0-251 name=__codelineno-0-251></a>        <span class=n>set_attribute_by_name</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>name</span><span class=p>,</span> <span class=n>func</span><span class=p>(</span><span class=n>predictor</span><span class=p>))</span>
-<a id=__codelineno-0-252 name=__codelineno-0-252></a>    <span class=k>return</span> <span class=bp>self</span>
+<a id=__codelineno-0-240 name=__codelineno-0-240></a><span class=sd>    Returns:</span>
+<a id=__codelineno-0-241 name=__codelineno-0-241></a><span class=sd>        Module: Returns self for method chaining.</span>
+<a id=__codelineno-0-242 name=__codelineno-0-242></a>
+<a id=__codelineno-0-243 name=__codelineno-0-243></a><span class=sd>    Examples:</span>
+<a id=__codelineno-0-244 name=__codelineno-0-244></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
+<a id=__codelineno-0-245 name=__codelineno-0-245></a><span class=sd>        &gt;&gt;&gt; class MyProgram(dspy.Module):</span>
+<a id=__codelineno-0-246 name=__codelineno-0-246></a><span class=sd>        ...     def __init__(self):</span>
+<a id=__codelineno-0-247 name=__codelineno-0-247></a><span class=sd>        ...         super().__init__()</span>
+<a id=__codelineno-0-248 name=__codelineno-0-248></a><span class=sd>        ...         self.qa = dspy.Predict("question -&gt; answer")</span>
+<a id=__codelineno-0-249 name=__codelineno-0-249></a><span class=sd>        ...</span>
+<a id=__codelineno-0-250 name=__codelineno-0-250></a><span class=sd>        &gt;&gt;&gt; program = MyProgram()</span>
+<a id=__codelineno-0-251 name=__codelineno-0-251></a><span class=sd>        &gt;&gt;&gt; program.map_named_predictors(lambda p: p)</span>
+<a id=__codelineno-0-252 name=__codelineno-0-252></a><span class=sd>    """</span>
+<a id=__codelineno-0-253 name=__codelineno-0-253></a>    <span class=k>for</span> <span class=n>name</span><span class=p>,</span> <span class=n>predictor</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_predictors</span><span class=p>():</span>
+<a id=__codelineno-0-254 name=__codelineno-0-254></a>        <span class=n>set_attribute_by_name</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>name</span><span class=p>,</span> <span class=n>func</span><span class=p>(</span><span class=n>predictor</span><span class=p>))</span>
+<a id=__codelineno-0-255 name=__codelineno-0-255></a>    <span class=k>return</span> <span class=bp>self</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.named_parameters class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>named_parameters</span><span class=p>()</span></code> <a href=#dspy.Predict.named_parameters class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Unlike PyTorch, handles (non-recursive) lists of parameters too.</p> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/base_module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-24>24</a></span>
 <span class=normal><a href=#__codelineno-0-25>25</a></span>
 <span class=normal><a href=#__codelineno-0-26>26</a></span>
@@ -739,10 +721,7 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <a id=__codelineno-0-10 name=__codelineno-0-10 href=#__codelineno-0-10></a><span class=gp>... </span>    <span class=nb>print</span><span class=p>(</span><span class=n>name</span><span class=p>)</span>
 <a id=__codelineno-0-11 name=__codelineno-0-11 href=#__codelineno-0-11></a><span class=go>qa</span>
 <a id=__codelineno-0-12 name=__codelineno-0-12 href=#__codelineno-0-12></a><span class=go>summarize</span>
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-131>131</a></span>
-<span class=normal><a href=#__codelineno-0-132>132</a></span>
-<span class=normal><a href=#__codelineno-0-133>133</a></span>
-<span class=normal><a href=#__codelineno-0-134>134</a></span>
+</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-134>134</a></span>
 <span class=normal><a href=#__codelineno-0-135>135</a></span>
 <span class=normal><a href=#__codelineno-0-136>136</a></span>
 <span class=normal><a href=#__codelineno-0-137>137</a></span>
@@ -766,34 +745,37 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-155>155</a></span>
 <span class=normal><a href=#__codelineno-0-156>156</a></span>
 <span class=normal><a href=#__codelineno-0-157>157</a></span>
-<span class=normal><a href=#__codelineno-0-158>158</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-131 name=__codelineno-0-131></a><span class=k>def</span><span class=w> </span><span class=nf>named_predictors</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
-<a id=__codelineno-0-132 name=__codelineno-0-132></a><span class=w>    </span><span class=sd>"""Return all named Predict modules in this module.</span>
-<a id=__codelineno-0-133 name=__codelineno-0-133></a>
-<a id=__codelineno-0-134 name=__codelineno-0-134></a><span class=sd>    Iterates through all parameters and returns those that are instances</span>
-<a id=__codelineno-0-135 name=__codelineno-0-135></a><span class=sd>    of ``dspy.Predict``, along with their names.</span>
+<span class=normal><a href=#__codelineno-0-158>158</a></span>
+<span class=normal><a href=#__codelineno-0-159>159</a></span>
+<span class=normal><a href=#__codelineno-0-160>160</a></span>
+<span class=normal><a href=#__codelineno-0-161>161</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-134 name=__codelineno-0-134></a><span class=k>def</span><span class=w> </span><span class=nf>named_predictors</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+<a id=__codelineno-0-135 name=__codelineno-0-135></a><span class=w>    </span><span class=sd>"""Return all named Predict modules in this module.</span>
 <a id=__codelineno-0-136 name=__codelineno-0-136></a>
-<a id=__codelineno-0-137 name=__codelineno-0-137></a><span class=sd>    Returns:</span>
-<a id=__codelineno-0-138 name=__codelineno-0-138></a><span class=sd>        list[tuple[str, Predict]]: A list of (name, predictor) tuples</span>
-<a id=__codelineno-0-139 name=__codelineno-0-139></a><span class=sd>            where name is the attribute path and predictor is the</span>
-<a id=__codelineno-0-140 name=__codelineno-0-140></a><span class=sd>            Predict instance.</span>
-<a id=__codelineno-0-141 name=__codelineno-0-141></a>
-<a id=__codelineno-0-142 name=__codelineno-0-142></a><span class=sd>    Examples:</span>
-<a id=__codelineno-0-143 name=__codelineno-0-143></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
-<a id=__codelineno-0-144 name=__codelineno-0-144></a><span class=sd>        &gt;&gt;&gt; class MyProgram(dspy.Module):</span>
-<a id=__codelineno-0-145 name=__codelineno-0-145></a><span class=sd>        ...     def __init__(self):</span>
-<a id=__codelineno-0-146 name=__codelineno-0-146></a><span class=sd>        ...         super().__init__()</span>
-<a id=__codelineno-0-147 name=__codelineno-0-147></a><span class=sd>        ...         self.qa = dspy.Predict("question -&gt; answer")</span>
-<a id=__codelineno-0-148 name=__codelineno-0-148></a><span class=sd>        ...         self.summarize = dspy.Predict("text -&gt; summary")</span>
-<a id=__codelineno-0-149 name=__codelineno-0-149></a><span class=sd>        ...</span>
-<a id=__codelineno-0-150 name=__codelineno-0-150></a><span class=sd>        &gt;&gt;&gt; program = MyProgram()</span>
-<a id=__codelineno-0-151 name=__codelineno-0-151></a><span class=sd>        &gt;&gt;&gt; for name, p in program.named_predictors():</span>
-<a id=__codelineno-0-152 name=__codelineno-0-152></a><span class=sd>        ...     print(name)</span>
-<a id=__codelineno-0-153 name=__codelineno-0-153></a><span class=sd>        qa</span>
-<a id=__codelineno-0-154 name=__codelineno-0-154></a><span class=sd>        summarize</span>
-<a id=__codelineno-0-155 name=__codelineno-0-155></a><span class=sd>    """</span>
-<a id=__codelineno-0-156 name=__codelineno-0-156></a>    <span class=kn>from</span><span class=w> </span><span class=nn>dspy.predict.predict</span><span class=w> </span><span class=kn>import</span> <span class=n>Predict</span>
-<a id=__codelineno-0-157 name=__codelineno-0-157></a>
-<a id=__codelineno-0-158 name=__codelineno-0-158></a>    <span class=k>return</span> <span class=p>[(</span><span class=n>name</span><span class=p>,</span> <span class=n>param</span><span class=p>)</span> <span class=k>for</span> <span class=n>name</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_parameters</span><span class=p>()</span> <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>param</span><span class=p>,</span> <span class=n>Predict</span><span class=p>)]</span>
+<a id=__codelineno-0-137 name=__codelineno-0-137></a><span class=sd>    Iterates through all parameters and returns those that are instances</span>
+<a id=__codelineno-0-138 name=__codelineno-0-138></a><span class=sd>    of ``dspy.Predict``, along with their names.</span>
+<a id=__codelineno-0-139 name=__codelineno-0-139></a>
+<a id=__codelineno-0-140 name=__codelineno-0-140></a><span class=sd>    Returns:</span>
+<a id=__codelineno-0-141 name=__codelineno-0-141></a><span class=sd>        list[tuple[str, Predict]]: A list of (name, predictor) tuples</span>
+<a id=__codelineno-0-142 name=__codelineno-0-142></a><span class=sd>            where name is the attribute path and predictor is the</span>
+<a id=__codelineno-0-143 name=__codelineno-0-143></a><span class=sd>            Predict instance.</span>
+<a id=__codelineno-0-144 name=__codelineno-0-144></a>
+<a id=__codelineno-0-145 name=__codelineno-0-145></a><span class=sd>    Examples:</span>
+<a id=__codelineno-0-146 name=__codelineno-0-146></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
+<a id=__codelineno-0-147 name=__codelineno-0-147></a><span class=sd>        &gt;&gt;&gt; class MyProgram(dspy.Module):</span>
+<a id=__codelineno-0-148 name=__codelineno-0-148></a><span class=sd>        ...     def __init__(self):</span>
+<a id=__codelineno-0-149 name=__codelineno-0-149></a><span class=sd>        ...         super().__init__()</span>
+<a id=__codelineno-0-150 name=__codelineno-0-150></a><span class=sd>        ...         self.qa = dspy.Predict("question -&gt; answer")</span>
+<a id=__codelineno-0-151 name=__codelineno-0-151></a><span class=sd>        ...         self.summarize = dspy.Predict("text -&gt; summary")</span>
+<a id=__codelineno-0-152 name=__codelineno-0-152></a><span class=sd>        ...</span>
+<a id=__codelineno-0-153 name=__codelineno-0-153></a><span class=sd>        &gt;&gt;&gt; program = MyProgram()</span>
+<a id=__codelineno-0-154 name=__codelineno-0-154></a><span class=sd>        &gt;&gt;&gt; for name, p in program.named_predictors():</span>
+<a id=__codelineno-0-155 name=__codelineno-0-155></a><span class=sd>        ...     print(name)</span>
+<a id=__codelineno-0-156 name=__codelineno-0-156></a><span class=sd>        qa</span>
+<a id=__codelineno-0-157 name=__codelineno-0-157></a><span class=sd>        summarize</span>
+<a id=__codelineno-0-158 name=__codelineno-0-158></a><span class=sd>    """</span>
+<a id=__codelineno-0-159 name=__codelineno-0-159></a>    <span class=kn>from</span><span class=w> </span><span class=nn>dspy.predict.predict</span><span class=w> </span><span class=kn>import</span> <span class=n>Predict</span>
+<a id=__codelineno-0-160 name=__codelineno-0-160></a>
+<a id=__codelineno-0-161 name=__codelineno-0-161></a>    <span class=k>return</span> <span class=p>[(</span><span class=n>name</span><span class=p>,</span> <span class=n>param</span><span class=p>)</span> <span class=k>for</span> <span class=n>name</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_parameters</span><span class=p>()</span> <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>param</span><span class=p>,</span> <span class=n>Predict</span><span class=p>)]</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.named_sub_modules class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>named_sub_modules</span><span class=p>(</span><span class=n>type_</span><span class=o>=</span><span class=kc>None</span><span class=p>,</span> <span class=n>skip_compiled</span><span class=o>=</span><span class=kc>False</span><span class=p>)</span> <span class=o>-></span> <span class=n>Generator</span><span class=p>[</span><span class=nb>tuple</span><span class=p>[</span><span class=nb>str</span><span class=p>,</span> <span class=n>BaseModule</span><span class=p>],</span> <span class=kc>None</span><span class=p>,</span> <span class=kc>None</span><span class=p>]</span></code> <a href=#dspy.Predict.named_sub_modules class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Find all sub-modules in the module, as well as their names.</p> <p>Say <code>self.children[4]['key'].sub_module</code> is a sub-module. Then the name will be <code>children[4]['key'].sub_module</code>. But if the sub-module is accessible at different paths, only one of the paths will be returned.</p> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/base_module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-70> 70</a></span>
 <span class=normal><a href=#__codelineno-0-71> 71</a></span>
 <span class=normal><a href=#__codelineno-0-72> 72</a></span>
@@ -879,10 +861,7 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <a id=__codelineno-0-7 name=__codelineno-0-7 href=#__codelineno-0-7></a><span class=gp>&gt;&gt;&gt; </span><span class=n>program</span> <span class=o>=</span> <span class=n>MyProgram</span><span class=p>()</span>
 <a id=__codelineno-0-8 name=__codelineno-0-8 href=#__codelineno-0-8></a><span class=gp>&gt;&gt;&gt; </span><span class=nb>len</span><span class=p>(</span><span class=n>program</span><span class=o>.</span><span class=n>predictors</span><span class=p>())</span>
 <a id=__codelineno-0-9 name=__codelineno-0-9 href=#__codelineno-0-9></a><span class=go>1</span>
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-160>160</a></span>
-<span class=normal><a href=#__codelineno-0-161>161</a></span>
-<span class=normal><a href=#__codelineno-0-162>162</a></span>
-<span class=normal><a href=#__codelineno-0-163>163</a></span>
+</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-163>163</a></span>
 <span class=normal><a href=#__codelineno-0-164>164</a></span>
 <span class=normal><a href=#__codelineno-0-165>165</a></span>
 <span class=normal><a href=#__codelineno-0-166>166</a></span>
@@ -896,24 +875,27 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-174>174</a></span>
 <span class=normal><a href=#__codelineno-0-175>175</a></span>
 <span class=normal><a href=#__codelineno-0-176>176</a></span>
-<span class=normal><a href=#__codelineno-0-177>177</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-160 name=__codelineno-0-160></a><span class=k>def</span><span class=w> </span><span class=nf>predictors</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
-<a id=__codelineno-0-161 name=__codelineno-0-161></a><span class=w>    </span><span class=sd>"""Return all Predict modules in this module.</span>
-<a id=__codelineno-0-162 name=__codelineno-0-162></a>
-<a id=__codelineno-0-163 name=__codelineno-0-163></a><span class=sd>    Returns:</span>
-<a id=__codelineno-0-164 name=__codelineno-0-164></a><span class=sd>        list[Predict]: A list of all Predict instances in this module.</span>
+<span class=normal><a href=#__codelineno-0-177>177</a></span>
+<span class=normal><a href=#__codelineno-0-178>178</a></span>
+<span class=normal><a href=#__codelineno-0-179>179</a></span>
+<span class=normal><a href=#__codelineno-0-180>180</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-163 name=__codelineno-0-163></a><span class=k>def</span><span class=w> </span><span class=nf>predictors</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+<a id=__codelineno-0-164 name=__codelineno-0-164></a><span class=w>    </span><span class=sd>"""Return all Predict modules in this module.</span>
 <a id=__codelineno-0-165 name=__codelineno-0-165></a>
-<a id=__codelineno-0-166 name=__codelineno-0-166></a><span class=sd>    Examples:</span>
-<a id=__codelineno-0-167 name=__codelineno-0-167></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
-<a id=__codelineno-0-168 name=__codelineno-0-168></a><span class=sd>        &gt;&gt;&gt; class MyProgram(dspy.Module):</span>
-<a id=__codelineno-0-169 name=__codelineno-0-169></a><span class=sd>        ...     def __init__(self):</span>
-<a id=__codelineno-0-170 name=__codelineno-0-170></a><span class=sd>        ...         super().__init__()</span>
-<a id=__codelineno-0-171 name=__codelineno-0-171></a><span class=sd>        ...         self.qa = dspy.Predict("question -&gt; answer")</span>
-<a id=__codelineno-0-172 name=__codelineno-0-172></a><span class=sd>        ...</span>
-<a id=__codelineno-0-173 name=__codelineno-0-173></a><span class=sd>        &gt;&gt;&gt; program = MyProgram()</span>
-<a id=__codelineno-0-174 name=__codelineno-0-174></a><span class=sd>        &gt;&gt;&gt; len(program.predictors())</span>
-<a id=__codelineno-0-175 name=__codelineno-0-175></a><span class=sd>        1</span>
-<a id=__codelineno-0-176 name=__codelineno-0-176></a><span class=sd>    """</span>
-<a id=__codelineno-0-177 name=__codelineno-0-177></a>    <span class=k>return</span> <span class=p>[</span><span class=n>param</span> <span class=k>for</span> <span class=n>_</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_predictors</span><span class=p>()]</span>
+<a id=__codelineno-0-166 name=__codelineno-0-166></a><span class=sd>    Returns:</span>
+<a id=__codelineno-0-167 name=__codelineno-0-167></a><span class=sd>        list[Predict]: A list of all Predict instances in this module.</span>
+<a id=__codelineno-0-168 name=__codelineno-0-168></a>
+<a id=__codelineno-0-169 name=__codelineno-0-169></a><span class=sd>    Examples:</span>
+<a id=__codelineno-0-170 name=__codelineno-0-170></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
+<a id=__codelineno-0-171 name=__codelineno-0-171></a><span class=sd>        &gt;&gt;&gt; class MyProgram(dspy.Module):</span>
+<a id=__codelineno-0-172 name=__codelineno-0-172></a><span class=sd>        ...     def __init__(self):</span>
+<a id=__codelineno-0-173 name=__codelineno-0-173></a><span class=sd>        ...         super().__init__()</span>
+<a id=__codelineno-0-174 name=__codelineno-0-174></a><span class=sd>        ...         self.qa = dspy.Predict("question -&gt; answer")</span>
+<a id=__codelineno-0-175 name=__codelineno-0-175></a><span class=sd>        ...</span>
+<a id=__codelineno-0-176 name=__codelineno-0-176></a><span class=sd>        &gt;&gt;&gt; program = MyProgram()</span>
+<a id=__codelineno-0-177 name=__codelineno-0-177></a><span class=sd>        &gt;&gt;&gt; len(program.predictors())</span>
+<a id=__codelineno-0-178 name=__codelineno-0-178></a><span class=sd>        1</span>
+<a id=__codelineno-0-179 name=__codelineno-0-179></a><span class=sd>    """</span>
+<a id=__codelineno-0-180 name=__codelineno-0-180></a>    <span class=k>return</span> <span class=p>[</span><span class=n>param</span> <span class=k>for</span> <span class=n>_</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_predictors</span><span class=p>()]</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.reset class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>reset</span><span class=p>()</span></code> <a href=#dspy.Predict.reset class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/predict/predict.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-68>68</a></span>
 <span class=normal><a href=#__codelineno-0-69>69</a></span>
 <span class=normal><a href=#__codelineno-0-70>70</a></span>
@@ -1097,10 +1079,7 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a><span class=gp>&gt;&gt;&gt; </span><span class=n>lm</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>LM</span><span class=p>(</span><span class=s2>"openai/gpt-4o-mini"</span><span class=p>)</span>
 <a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a><span class=gp>&gt;&gt;&gt; </span><span class=n>program</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>Predict</span><span class=p>(</span><span class=s2>"question -&gt; answer"</span><span class=p>)</span>
 <a id=__codelineno-0-4 name=__codelineno-0-4 href=#__codelineno-0-4></a><span class=gp>&gt;&gt;&gt; </span><span class=n>program</span><span class=o>.</span><span class=n>set_lm</span><span class=p>(</span><span class=n>lm</span><span class=p>)</span>
-</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-179>179</a></span>
-<span class=normal><a href=#__codelineno-0-180>180</a></span>
-<span class=normal><a href=#__codelineno-0-181>181</a></span>
-<span class=normal><a href=#__codelineno-0-182>182</a></span>
+</code></pre></div> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/primitives/module.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-182>182</a></span>
 <span class=normal><a href=#__codelineno-0-183>183</a></span>
 <span class=normal><a href=#__codelineno-0-184>184</a></span>
 <span class=normal><a href=#__codelineno-0-185>185</a></span>
@@ -1114,24 +1093,27 @@ predict(q="What is 1 + 52?", config={"rollout_id": 2, "temperature": 1.0})
 <span class=normal><a href=#__codelineno-0-193>193</a></span>
 <span class=normal><a href=#__codelineno-0-194>194</a></span>
 <span class=normal><a href=#__codelineno-0-195>195</a></span>
-<span class=normal><a href=#__codelineno-0-196>196</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-179 name=__codelineno-0-179></a><span class=k>def</span><span class=w> </span><span class=nf>set_lm</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>lm</span><span class=p>):</span>
-<a id=__codelineno-0-180 name=__codelineno-0-180></a><span class=w>    </span><span class=sd>"""Set the language model for all predictors in this module.</span>
-<a id=__codelineno-0-181 name=__codelineno-0-181></a>
-<a id=__codelineno-0-182 name=__codelineno-0-182></a><span class=sd>    This method recursively sets the language model on every leaf module</span>
-<a id=__codelineno-0-183 name=__codelineno-0-183></a><span class=sd>    in this module.</span>
+<span class=normal><a href=#__codelineno-0-196>196</a></span>
+<span class=normal><a href=#__codelineno-0-197>197</a></span>
+<span class=normal><a href=#__codelineno-0-198>198</a></span>
+<span class=normal><a href=#__codelineno-0-199>199</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-182 name=__codelineno-0-182></a><span class=k>def</span><span class=w> </span><span class=nf>set_lm</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>lm</span><span class=p>):</span>
+<a id=__codelineno-0-183 name=__codelineno-0-183></a><span class=w>    </span><span class=sd>"""Set the language model for all predictors in this module.</span>
 <a id=__codelineno-0-184 name=__codelineno-0-184></a>
-<a id=__codelineno-0-185 name=__codelineno-0-185></a><span class=sd>    Args:</span>
-<a id=__codelineno-0-186 name=__codelineno-0-186></a><span class=sd>        lm: The language model instance to use for all predictors.</span>
+<a id=__codelineno-0-185 name=__codelineno-0-185></a><span class=sd>    This method recursively sets the language model on every leaf module</span>
+<a id=__codelineno-0-186 name=__codelineno-0-186></a><span class=sd>    in this module.</span>
 <a id=__codelineno-0-187 name=__codelineno-0-187></a>
-<a id=__codelineno-0-188 name=__codelineno-0-188></a><span class=sd>    Examples:</span>
-<a id=__codelineno-0-189 name=__codelineno-0-189></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
-<a id=__codelineno-0-190 name=__codelineno-0-190></a><span class=sd>        &gt;&gt;&gt; lm = dspy.LM("openai/gpt-4o-mini")</span>
-<a id=__codelineno-0-191 name=__codelineno-0-191></a><span class=sd>        &gt;&gt;&gt; program = dspy.Predict("question -&gt; answer")</span>
-<a id=__codelineno-0-192 name=__codelineno-0-192></a><span class=sd>        &gt;&gt;&gt; program.set_lm(lm)</span>
-<a id=__codelineno-0-193 name=__codelineno-0-193></a><span class=sd>    """</span>
-<a id=__codelineno-0-194 name=__codelineno-0-194></a>    <span class=k>for</span> <span class=n>_</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_parameters</span><span class=p>():</span>
-<a id=__codelineno-0-195 name=__codelineno-0-195></a>        <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>param</span><span class=p>,</span> <span class=n>Module</span><span class=p>):</span>
-<a id=__codelineno-0-196 name=__codelineno-0-196></a>            <span class=n>param</span><span class=o>.</span><span class=n>lm</span> <span class=o>=</span> <span class=n>lm</span>
+<a id=__codelineno-0-188 name=__codelineno-0-188></a><span class=sd>    Args:</span>
+<a id=__codelineno-0-189 name=__codelineno-0-189></a><span class=sd>        lm: The language model instance to use for all predictors.</span>
+<a id=__codelineno-0-190 name=__codelineno-0-190></a>
+<a id=__codelineno-0-191 name=__codelineno-0-191></a><span class=sd>    Examples:</span>
+<a id=__codelineno-0-192 name=__codelineno-0-192></a><span class=sd>        &gt;&gt;&gt; import dspy</span>
+<a id=__codelineno-0-193 name=__codelineno-0-193></a><span class=sd>        &gt;&gt;&gt; lm = dspy.LM("openai/gpt-4o-mini")</span>
+<a id=__codelineno-0-194 name=__codelineno-0-194></a><span class=sd>        &gt;&gt;&gt; program = dspy.Predict("question -&gt; answer")</span>
+<a id=__codelineno-0-195 name=__codelineno-0-195></a><span class=sd>        &gt;&gt;&gt; program.set_lm(lm)</span>
+<a id=__codelineno-0-196 name=__codelineno-0-196></a><span class=sd>    """</span>
+<a id=__codelineno-0-197 name=__codelineno-0-197></a>    <span class=k>for</span> <span class=n>_</span><span class=p>,</span> <span class=n>param</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>named_parameters</span><span class=p>():</span>
+<a id=__codelineno-0-198 name=__codelineno-0-198></a>        <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>param</span><span class=p>,</span> <span class=n>Module</span><span class=p>):</span>
+<a id=__codelineno-0-199 name=__codelineno-0-199></a>            <span class=n>param</span><span class=o>.</span><span class=n>lm</span> <span class=o>=</span> <span class=n>lm</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Predict.update_config class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>update_config</span><span class=p>(</span><span class=o>**</span><span class=n>kwargs</span><span class=p>)</span></code> <a href=#dspy.Predict.update_config class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <details class=mkdocstrings-source> <summary>Source code in <code>dspy/predict/predict.py</code></summary> <div class=highlight><table class=highlighttable><tr><td class=linenos><div class=linenodiv><pre><span></span><span class=normal><a href=#__codelineno-0-302>302</a></span>
 <span class=normal><a href=#__codelineno-0-303>303</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-302 name=__codelineno-0-302></a><span class=k>def</span><span class=w> </span><span class=nf>update_config</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=o>**</span><span class=n>kwargs</span><span class=p>):</span>
 <a id=__codelineno-0-303 name=__codelineno-0-303></a>    <span class=bp>self</span><span class=o>.</span><span class=n>config</span> <span class=o>=</span> <span class=p>{</span><span class=o>**</span><span class=bp>self</span><span class=o>.</span><span class=n>config</span><span class=p>,</span> <span class=o>**</span><span class=n>kwargs</span><span class=p>}</span>

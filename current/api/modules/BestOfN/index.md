@@ -92,35 +92,35 @@ async def acall(self, *args, **kwargs) -> Prediction:
         return await self.aforward(*args, **kwargs)
 ```
 
-#### `batch(examples: list[Example], num_threads: int | None = None, max_errors: int | None = None, return_failed_examples: bool = False, provide_traceback: bool | None = None, disable_progress_bar: bool = False, timeout: int = 120, straggler_limit: int = 3) -> list[Example] | tuple[list[Example], list[Example], list[Exception]]`
+#### `batch(examples: Sequence[_BatchInput], num_threads: int | None = None, max_errors: int | None = None, return_failed_examples: bool = False, provide_traceback: bool | None = None, disable_progress_bar: bool = False, timeout: int = 120, straggler_limit: int = 3) -> list[Example] | tuple[list[Example], list[_BatchInput], list[Exception]]`
 
-Processes a list of dspy.Example instances in parallel using the Parallel module.
+Run the module in parallel and return results in input order.
 
 Parameters:
 
-| Name                     | Type            | Description                                                          | Default                                                                                                      |
-| ------------------------ | --------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `examples`               | `list[Example]` | List of dspy.Example instances to process.                           | *required*                                                                                                   |
-| `num_threads`            | \`int           | None\`                                                               | Number of threads to use for parallel processing.                                                            |
-| `max_errors`             | \`int           | None\`                                                               | Maximum number of errors allowed before stopping execution. If None, inherits from dspy.settings.max_errors. |
-| `return_failed_examples` | `bool`          | Whether to return failed examples and exceptions.                    | `False`                                                                                                      |
-| `provide_traceback`      | \`bool          | None\`                                                               | Whether to include traceback information in error logs.                                                      |
-| `disable_progress_bar`   | `bool`          | Whether to display the progress bar.                                 | `False`                                                                                                      |
-| `timeout`                | `int`           | Seconds before a straggler task is resubmitted. Set to 0 to disable. | `120`                                                                                                        |
-| `straggler_limit`        | `int`           | Only check for stragglers when this many or fewer tasks remain.      | `3`                                                                                                          |
+| Name                     | Type                    | Description                                                                                                 | Default                                                                                                      |
+| ------------------------ | ----------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `examples`               | `Sequence[_BatchInput]` | Each dict supplies keyword arguments. For a dspy.Example, only fields selected by with_inputs() are passed. | *required*                                                                                                   |
+| `num_threads`            | \`int                   | None\`                                                                                                      | Number of threads to use for parallel processing.                                                            |
+| `max_errors`             | \`int                   | None\`                                                                                                      | Maximum number of errors allowed before stopping execution. If None, inherits from dspy.settings.max_errors. |
+| `return_failed_examples` | `bool`                  | Whether to return failed examples and exceptions.                                                           | `False`                                                                                                      |
+| `provide_traceback`      | \`bool                  | None\`                                                                                                      | Whether to include traceback information in error logs.                                                      |
+| `disable_progress_bar`   | `bool`                  | Whether to display the progress bar.                                                                        | `False`                                                                                                      |
+| `timeout`                | `int`                   | Seconds before a straggler task is resubmitted. Set to 0 to disable.                                        | `120`                                                                                                        |
+| `straggler_limit`        | `int`                   | Only check for stragglers when this many or fewer tasks remain.                                             | `3`                                                                                                          |
 
 Returns:
 
-| Type            | Description                                              |
-| --------------- | -------------------------------------------------------- |
-| \`list[Example] | tuple\[list[Example], list[Example], list[Exception]\]\` |
+| Type            | Description                                                   |
+| --------------- | ------------------------------------------------------------- |
+| \`list[Example] | tuple\[list[Example], list[\_BatchInput], list[Exception]\]\` |
 
 Source code in `dspy/primitives/module.py`
 
 ```
 def batch(
     self,
-    examples: list[Example],
+    examples: Sequence[_BatchInput],
     num_threads: int | None = None,
     max_errors: int | None = None,
     return_failed_examples: bool = False,
@@ -128,12 +128,13 @@ def batch(
     disable_progress_bar: bool = False,
     timeout: int = 120,
     straggler_limit: int = 3,
-) -> list[Example] | tuple[list[Example], list[Example], list[Exception]]:
+) -> list[Example] | tuple[list[Example], list[_BatchInput], list[Exception]]:
     """
-    Processes a list of dspy.Example instances in parallel using the Parallel module.
+    Run the module in parallel and return results in input order.
 
     Args:
-        examples: List of dspy.Example instances to process.
+        examples: Each dict supplies keyword arguments. For a `dspy.Example`,
+            only fields selected by `with_inputs()` are passed.
         num_threads: Number of threads to use for parallel processing.
         max_errors: Maximum number of errors allowed before stopping execution.
             If ``None``, inherits from ``dspy.settings.max_errors``.
@@ -146,11 +147,8 @@ def batch(
     Returns:
         List of results, and optionally failed examples and exceptions.
     """
-    # Create a list of execution pairs (self, example)
-    exec_pairs = [(self, example.inputs()) for example in examples]
-
-    # Create an instance of Parallel
-    parallel_executor = Parallel(
+    exec_pairs = [(self, ex if isinstance(ex, dict) else ex.inputs()) for ex in examples]
+    parallel = Parallel(
         num_threads=num_threads,
         max_errors=max_errors,
         return_failed_examples=return_failed_examples,
@@ -159,14 +157,7 @@ def batch(
         timeout=timeout,
         straggler_limit=straggler_limit,
     )
-
-    # Execute the forward method of Parallel
-    if return_failed_examples:
-        results, failed_examples, exceptions = parallel_executor.forward(exec_pairs)
-        return results, failed_examples, exceptions
-    else:
-        results = parallel_executor.forward(exec_pairs)
-        return results
+    return parallel(exec_pairs)
 ```
 
 #### `deepcopy()`
