@@ -348,6 +348,8 @@ qa_compiled = knn_optimizer.compile(student=ChainOfThought("question -> answer")
 
 ### BootstrapFewShotWithOptuna
 
+Deprecated in DSPy 3.6 for removal in 4.0. For demo-only search, use `BootstrapFewShotWithRandomSearch`; for Optuna-backed instruction and demo-set tuning, use `MIPROv2`. Neither reproduces choosing one demo per predictor from a single bootstrapped program. The `dspy[optuna]` extra remains available for `MIPROv2`.
+
 ```
 from dspy.teleprompt import BootstrapFewShotWithOptuna
 
@@ -494,5 +496,5 @@ refine(question="What is the capital of Belgium?")
 ```
 
 ```
- December 10, 2026
+ December 12, 2026
 ```
