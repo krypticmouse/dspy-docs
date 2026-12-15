@@ -43,7 +43,7 @@ In this tutorial, we’ll demonstrate the new experimental `dspy.SIMBA` prompt o
 
 ```
 import dspy
-import orjson
+import json
 import random
 
 gpt4o = dspy.LM("openai/gpt-4o", temperature=0.7)
@@ -57,7 +57,7 @@ from dspy.utils import download
 
 download("https://huggingface.co/datasets/bytedance-research/ToolHop/resolve/main/data/ToolHop.json")
 
-data = orjson.loads(open("ToolHop.json").read())
+data = json.loads(open("ToolHop.json").read())
 random.Random(0).shuffle(data)
 ```
 
@@ -201,5 +201,5 @@ evaluate(optimized_agent)
 ```
 
 ```
- May 13, 2026
+ December 15, 2026
 ```

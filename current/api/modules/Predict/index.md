@@ -351,7 +351,7 @@ def load(self, path, allow_pickle=False, allow_unsafe_lm_state=False):
 
     if path.suffix == ".json":
         with open(path, "rb") as f:
-            state = orjson.loads(f.read())
+            state = json.loads(f.read())
     elif path.suffix == ".pkl":
         if not allow_pickle:
             raise ValueError("Loading .pkl files can run arbitrary code, which may be dangerous. Prefer "
@@ -817,7 +817,7 @@ def save(self, path, save_program=False, modules_to_serialize=None):
                 "or consider using state-only saving by setting `save_program=False`."
             )
         with open(path / "metadata.json", "wb") as f:
-            f.write(orjson.dumps(metadata, option=orjson.OPT_INDENT_2 | orjson.OPT_APPEND_NEWLINE))
+            f.write((dumps(metadata, indent=2) + "\n").encode())
 
         return
 
@@ -826,7 +826,7 @@ def save(self, path, save_program=False, modules_to_serialize=None):
         state["metadata"] = metadata
         try:
             with open(path, "wb") as f:
-                f.write(orjson.dumps(state, option=orjson.OPT_INDENT_2 | orjson.OPT_APPEND_NEWLINE))
+                f.write((dumps(state, indent=2) + "\n").encode())
         except Exception as e:
             raise RuntimeError(
                 f"Failed to save state to {path} with error: {e}. Your DSPy program may contain non "

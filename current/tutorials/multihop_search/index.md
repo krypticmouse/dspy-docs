@@ -76,12 +76,12 @@ download("https://huggingface.co/dspy/cache/resolve/main/wiki.abstracts.2017.tar
 Let’s now load the corpus.
 
 ```
-import orjson
+import json
 corpus = []
 
 with open("wiki.abstracts.2017.jsonl") as f:
     for line in f:
-        line = orjson.loads(line)
+        line = json.loads(line)
         corpus.append(f"{line['title']} | {' '.join(line['text'])}")
 
 len(corpus)
@@ -691,5 +691,5 @@ loaded = mlflow.dspy.load_model(model_info.model_uri)
 To learn more about the integration, visit [MLflow DSPy Documentation](https://mlflow.org/docs/latest/llms/dspy/index.html) as well.
 
 ```
-  October 27, 2026
+  December 15, 2026
 ```

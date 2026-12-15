@@ -167,14 +167,14 @@ To measure the quality of your DSPy system, you need (1) a bunch of input values
 Let’s load a dataset of questions and their (pretty long) gold answers. Since we started this notebook with the goal of building **a system for answering Tech questions**, we obtained a bunch of StackExchange-based questions and their correct answers from the [RAG-QA Arena](https://arxiv.org/abs/2407.13998) dataset.
 
 ```
-import orjson
+import json
 from dspy.utils import download
 
 # Download question--answer pairs from the RAG-QA Arena "Tech" dataset.
 download("https://huggingface.co/dspy/cache/resolve/main/ragqa_arena_tech_examples.jsonl")
 
 with open("ragqa_arena_tech_examples.jsonl") as f:
-    data = [orjson.loads(line) for line in f]
+    data = [json.loads(line) for line in f]
 ```
 
 ```
@@ -464,7 +464,7 @@ max_characters = 6000  # for truncating >99th percentile of documents
 topk_docs_to_retrieve = 5  # number of documents to retrieve per search query
 
 with open("ragqa_arena_tech_corpus.jsonl") as f:
-    corpus = [orjson.loads(line)['text'][:max_characters] for line in f]
+    corpus = [json.loads(line)['text'][:max_characters] for line in f]
     print(f"Loaded {len(corpus)} documents. Will encode them below.")
 
 embedder = dspy.Embedder('openai/text-embedding-3-small', dimensions=512)
@@ -740,5 +740,5 @@ How do you decide which ones to proceed with first?
 The first step is to look at your system outputs, which will allow you to identify the sources of lower performance if any. While doing all of this, make sure you continue to refine your metric, e.g. by optimizing against your judgments, and to collect more (or more realistic) data, e.g. from related domains or from putting a demo of your system in front of users.
 
 ```
- November 3, 2026
+ December 15, 2026
 ```

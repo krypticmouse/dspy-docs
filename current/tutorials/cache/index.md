@@ -228,7 +228,7 @@ class CustomCache(dspy.clients.Cache):
 
     def cache_key(self, request: dict[str, Any], ignored_args_for_cache_key: Optional[list[str]] = None) -> str:
         messages = request.get("messages", [])
-        return sha256(orjson.dumps(messages, option=orjson.OPT_SORT_KEYS)).hexdigest()
+        return sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
 
 dspy.cache = CustomCache(enable_disk_cache=True, enable_memory_cache=True, disk_cache_dir=dspy.clients.DISK_CACHE_DIR)
 ```
@@ -263,7 +263,7 @@ import dspy
 import os
 import time
 from typing import Dict, Any, Optional
-import orjson
+import json
 from hashlib import sha256
 
 os.environ["OPENAI_API_KEY"] = "{your_openai_key}"
@@ -274,7 +274,7 @@ class CustomCache(dspy.clients.Cache):
 
     def cache_key(self, request: dict[str, Any], ignored_args_for_cache_key: Optional[list[str]] = None) -> str:
         messages = request.get("messages", [])
-        return sha256(orjson.dumps(messages, option=orjson.OPT_SORT_KEYS)).hexdigest()
+        return sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
 
 dspy.cache = CustomCache(enable_disk_cache=True, enable_memory_cache=True, disk_cache_dir=dspy.clients.DISK_CACHE_DIR)
 
@@ -293,5 +293,5 @@ print(f"Time elapse: {time.time() - start: 2f}")
 You will observe that the cache is hit on the second call, demonstrating the effect of the custom cache key logic.
 
 ```
- October 28, 2026
+ December 15, 2026
 ```
