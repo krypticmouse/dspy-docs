@@ -216,10 +216,16 @@ def format(
         )
 
     messages = []
-    system_message = self.format_system_message(signature)
+    key = _template_key(self, signature)
+    if key is None:
+        system_message = self.format_system_message(signature)
+        request_args = {"main_request": True}
+    else:
+        system_message, reminder = _prompt_instructions(type(self), signature, key)
+        request_args = {"suffix": reminder}
     messages.extend(self.format_demos(signature, demos))
     content = self.format_user_message_content(
-        signature_without_history if history_field_name else signature, inputs_copy, main_request=True
+        signature_without_history if history_field_name else signature, inputs_copy, **request_args
     )
     if history_field_name:
         messages.extend(conversation_history)
