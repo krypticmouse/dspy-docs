@@ -147,6 +147,8 @@ def batch(
     Returns:
         List of results, and optionally failed examples and exceptions.
     """
+    from dspy.predict.parallel import Parallel
+
     exec_pairs = [(self, ex if isinstance(ex, dict) else ex.inputs()) for ex in examples]
     parallel = Parallel(
         num_threads=num_threads,
