@@ -58,17 +58,10 @@ Source code in `dspy/predict/predict.py`
 
 ```
 async def aforward(self, **kwargs):
-    lm, config, signature, demos, kwargs = self._forward_preprocess(**kwargs)
-
-    adapter = resolve_adapter(lm, _get_adapter(), signature, self.fields, self.signature)
-    if self._should_stream():
-        with settings.context(caller_predict=self):
-            completions = await adapter.acall(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
-    else:
-        with settings.context(send_stream=None):
-            completions = await adapter.acall(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
-
-    return self._forward_postprocess(completions, signature, **kwargs)
+    adapter, lm, config, signature, demos = self._forward_preprocess(kwargs)
+    with self._stream_context():
+        completions = await adapter.acall(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
+    return self._forward_postprocess(completions, signature, kwargs)
 ```
 
 #### `batch(examples: Sequence[_BatchInput], num_threads: int | None = None, max_errors: int | None = None, return_failed_examples: bool = False, provide_traceback: bool | None = None, disable_progress_bar: bool = False, timeout: int = 120, straggler_limit: int = 3) -> list[Example] | tuple[list[Example], list[_BatchInput], list[Exception]]`
@@ -222,18 +215,10 @@ Source code in `dspy/predict/predict.py`
 
 ```
 def forward(self, **kwargs):
-    lm, config, signature, demos, kwargs = self._forward_preprocess(**kwargs)
-
-    adapter = resolve_adapter(lm, _get_adapter(), signature, self.fields, self.signature)
-
-    if self._should_stream():
-        with settings.context(caller_predict=self):
-            completions = adapter(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
-    else:
-        with settings.context(send_stream=None):
-            completions = adapter(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
-
-    return self._forward_postprocess(completions, signature, **kwargs)
+    adapter, lm, config, signature, demos = self._forward_preprocess(kwargs)
+    with self._stream_context():
+        completions = adapter(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
+    return self._forward_postprocess(completions, signature, kwargs)
 ```
 
 #### `get_config()`
