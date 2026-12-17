@@ -524,14 +524,21 @@ Source code in `dspy/adapters/xml_adapter.py`
 def parse(self, signature: type[Signature], completion: str) -> dict[str, Any]:
     fields = {}
     context = "Failed to parse XML"
-    schemas = {
-        name: TypeAdapter(field.annotation).json_schema(by_alias=False)
-        for name, field in signature.output_fields.items()
-    }
+    outputs = signature.output_fields
+    text = completion.strip()
+    literals = _literal_fields(outputs, text)
+    if literals is None:
+        schemas = {name: TypeAdapter(field.annotation).json_schema(by_alias=False) for name, field in outputs.items()}
     try:
+        if literals is not None:
+            for name, value in literals.items():
+                context = f"Failed to parse field {name}"
+                fields[name] = parse_value(value, outputs[name].annotation)
+            return fields
+
         root = ET.Element("dspy_root")
-        prefix = _XMLPrefixParser(signature.output_fields)
-        text = prefix.feed(completion.strip(), final=True)
+        prefix = _XMLPrefixParser(outputs)
+        text = prefix.feed(text, final=True)
         if text is None:
             raise ET.ParseError("Incomplete leading thought block")
         if prefix.fenced:
@@ -544,9 +551,9 @@ def parse(self, signature: type[Signature], completion: str) -> dict[str, Any]:
         parser = _XMLParser(root, {"properties": schemas}, {})
         parser.feed(text, final=True)
         elements = self._group_children(root)
-        if "<" in parser.buffer or {child.tag for child in root} - signature.output_fields.keys():
+        if "<" in parser.buffer or {child.tag for child in root} - outputs.keys():
             raise ET.ParseError("Unexpected output field or closing tag")
-        for name, field in signature.output_fields.items():
+        for name, field in outputs.items():
             if name not in elements:
                 continue
             context = f"Failed to parse field {name}"
@@ -571,7 +578,7 @@ def parse(self, signature: type[Signature], completion: str) -> dict[str, Any]:
             message=f"{context}: {e}",
         ) from e
     fields = apply_output_field_defaults(signature, fields)
-    if fields.keys() != signature.output_fields.keys():
+    if fields.keys() != outputs.keys():
         raise AdapterParseError(
             adapter_name="XMLAdapter", signature=signature, lm_response=completion, parsed_result=fields
         )
