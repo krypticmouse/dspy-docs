@@ -8,7 +8,7 @@
 pip install "dspy[deno]"
 ```
 
-The `deno` extra installs the official Deno Python distribution (`>=2.4.5,<3.0.0`). DSPy prefers that managed binary when it is installed, so Python dependency locking also locks the Deno runtime. The extra provides binaries for macOS x86-64/arm64, glibc Linux x86-64/arm64, and Windows x86-64 and adds approximately 40–50 MiB to the environment.
+The `deno` extra installs the official Deno Python distribution (`>=2.9.9,<3.0.0`). DSPy prefers that managed binary when it is installed, so Python dependency locking also locks the Deno runtime. The extra provides binaries for macOS x86-64/arm64, glibc Linux x86-64/arm64, and Windows x86-64 and adds approximately 40–50 MiB to the environment.
 
 On other platforms, install a compatible Deno 2.x release (`>=2.0.0,<3.0.0`) using the [Deno installation instructions](https://docs.deno.com/runtime/getting_started/installation/). DSPy falls back to the `deno` executable on `PATH`. An explicit `deno_command` passed to `PythonInterpreter` takes precedence over both options.
 
@@ -411,5 +411,5 @@ def start(self) -> None:
 ```
 
 ```
-  November 5, 2026
+  December 17, 2026
 ```
