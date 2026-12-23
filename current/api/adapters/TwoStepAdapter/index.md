@@ -307,20 +307,17 @@ def format_demos(self, signature: type[Signature], demos: list[dict[str, Any]]) 
     Returns:
         A list of multiturn lm15 messages.
     """
+    if not demos:
+        return []
+    fields = signature.fields
     complete_demos = []
     incomplete_demos = []
 
     for demo in demos:
         # Check if all fields are present and not None
-        is_complete = all(k in demo and demo[k] is not None for k in signature.fields)
-
-        # Check if demo has at least one input and one output field
-        has_input = any(k in demo for k in signature.input_fields)
-        has_output = any(k in demo for k in signature.output_fields)
-
-        if is_complete:
+        if all(k in demo and demo[k] is not None for k in fields):
             complete_demos.append(demo)
-        elif has_input and has_output:
+        elif any(k in demo for k in signature.input_fields) and any(k in demo for k in signature.output_fields):
             # We only keep incomplete demos that have at least one input and one output field
             incomplete_demos.append(demo)
 

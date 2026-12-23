@@ -170,12 +170,17 @@ def format(
             if field.annotation is History and name in inputs_copy:
                 inputs_copy[name] = inputs_copy[name]._remap_fields(fallback_names)
 
-    # If the signature and inputs have conversation history, we need to format the conversation history and
-    # remove the history field from the signature.
+    key = _template_key(self, signature)
     history_field_name = self._get_history_field_name(signature)
     if history_field_name:
-        # In order to format the conversation history, we need to remove the history field from the signature.
-        signature_without_history = signature.delete(history_field_name)
+        # A custom history renderer can retain or mutate the signature it receives.
+        if type(inputs_copy.get(history_field_name)) is not History:
+            key = None
+        signature_without_history = (
+            _without_fields(signature, (history_field_name,), key)
+            if key is not None
+            else signature.delete(history_field_name)
+        )
         conversation_history = self.format_conversation_history(
             signature_without_history,
             history_field_name,
@@ -183,7 +188,6 @@ def format(
         )
 
     messages = []
-    key = _template_key(self, signature)
     if key is None:
         system_message = self.format_system_message(signature)
         request_args = {"main_request": True}
@@ -304,20 +308,17 @@ def format_demos(self, signature: type[Signature], demos: list[dict[str, Any]]) 
     Returns:
         A list of multiturn lm15 messages.
     """
+    if not demos:
+        return []
+    fields = signature.fields
     complete_demos = []
     incomplete_demos = []
 
     for demo in demos:
         # Check if all fields are present and not None
-        is_complete = all(k in demo and demo[k] is not None for k in signature.fields)
-
-        # Check if demo has at least one input and one output field
-        has_input = any(k in demo for k in signature.input_fields)
-        has_output = any(k in demo for k in signature.output_fields)
-
-        if is_complete:
+        if all(k in demo and demo[k] is not None for k in fields):
             complete_demos.append(demo)
-        elif has_input and has_output:
+        elif any(k in demo for k in signature.input_fields) and any(k in demo for k in signature.output_fields):
             # We only keep incomplete demos that have at least one input and one output field
             incomplete_demos.append(demo)
 
@@ -516,21 +517,19 @@ def parse(self, signature: type[Signature], completion: str) -> dict[str, Any]:
             message="LM response cannot be serialized to a JSON object.",
         )
 
-    fields = {k: v for k, v in fields.items() if k in signature.output_fields}
-
-    # Attempt to cast each value to type signature.output_fields[k].annotation.
+    outputs = signature.output_fields
+    fields = {k: v for k, v in fields.items() if k in outputs}
     for k, v in fields.items():
-        if k in signature.output_fields:
-            try:
-                fields[k] = parse_value(v, signature.output_fields[k].annotation)
-            except ValueError as exc:
-                raise AdapterParseError(
-                    adapter_name=type(self).__name__, signature=signature, lm_response=completion,
-                    message=f"Failed to parse field {k}: {exc}", parsed_result=fields,
-                ) from exc
+        try:
+            fields[k] = parse_value(v, outputs[k].annotation)
+        except ValueError as exc:
+            raise AdapterParseError(
+                adapter_name=type(self).__name__, signature=signature, lm_response=completion,
+                message=f"Failed to parse field {k}: {exc}", parsed_result=fields,
+            ) from exc
 
-    fields = apply_output_field_defaults(signature, fields)
-    if fields.keys() != signature.output_fields.keys():
+    fields = _complete_fields(outputs, fields)
+    if fields.keys() != outputs.keys():
         raise AdapterParseError(
             adapter_name="JSONAdapter",
             signature=signature,

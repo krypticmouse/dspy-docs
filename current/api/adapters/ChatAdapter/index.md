@@ -203,12 +203,17 @@ def format(
             if field.annotation is History and name in inputs_copy:
                 inputs_copy[name] = inputs_copy[name]._remap_fields(fallback_names)
 
-    # If the signature and inputs have conversation history, we need to format the conversation history and
-    # remove the history field from the signature.
+    key = _template_key(self, signature)
     history_field_name = self._get_history_field_name(signature)
     if history_field_name:
-        # In order to format the conversation history, we need to remove the history field from the signature.
-        signature_without_history = signature.delete(history_field_name)
+        # A custom history renderer can retain or mutate the signature it receives.
+        if type(inputs_copy.get(history_field_name)) is not History:
+            key = None
+        signature_without_history = (
+            _without_fields(signature, (history_field_name,), key)
+            if key is not None
+            else signature.delete(history_field_name)
+        )
         conversation_history = self.format_conversation_history(
             signature_without_history,
             history_field_name,
@@ -216,7 +221,6 @@ def format(
         )
 
     messages = []
-    key = _template_key(self, signature)
     if key is None:
         system_message = self.format_system_message(signature)
         request_args = {"main_request": True}
@@ -340,20 +344,17 @@ def format_demos(self, signature: type[Signature], demos: list[dict[str, Any]]) 
     Returns:
         A list of multiturn lm15 messages.
     """
+    if not demos:
+        return []
+    fields = signature.fields
     complete_demos = []
     incomplete_demos = []
 
     for demo in demos:
         # Check if all fields are present and not None
-        is_complete = all(k in demo and demo[k] is not None for k in signature.fields)
-
-        # Check if demo has at least one input and one output field
-        has_input = any(k in demo for k in signature.input_fields)
-        has_output = any(k in demo for k in signature.output_fields)
-
-        if is_complete:
+        if all(k in demo and demo[k] is not None for k in fields):
             complete_demos.append(demo)
-        elif has_input and has_output:
+        elif any(k in demo for k in signature.input_fields) and any(k in demo for k in signature.output_fields):
             # We only keep incomplete demos that have at least one input and one output field
             incomplete_demos.append(demo)
 
@@ -560,7 +561,9 @@ Source code in `dspy/adapters/chat_adapter.py`
 
 ```
 def parse(self, signature: type[Signature], completion: str) -> dict[str, Any]:
-    sections = [(None, [])]
+    outputs = signature.output_fields
+    sections = {}
+    current = None
 
     for line in completion.splitlines():
         match = field_header_pattern.match(line.strip())
@@ -568,34 +571,36 @@ def parse(self, signature: type[Signature], completion: str) -> dict[str, Any]:
             # A header that ends a line after content (`...}[[ ## completed ## ]]`) starts a line of its own, where
             # it names an output field or the completion marker. A header in the middle of a line stays in the value.
             found = line_ending_header_pattern.search(line)
-            if found and (found.group(1) in signature.output_fields or found.group(1) == "completed"):
-                sections[-1][1].append(line[: found.start()])
+            if found and (found.group(1) in outputs or found.group(1) == "completed"):
+                if current is not None:
+                    current.append(line[: found.start()])
                 line = line[found.start() :]
                 match = field_header_pattern.match(line.strip())
         if match:
-            # If the header pattern is found, split the rest of the line as content
+            # Keep only the first occurrence of each declared output.
             header = match.group(1)
-            remaining_content = line[match.end() :].strip()
-            sections.append((header, [remaining_content] if remaining_content else []))
-        else:
-            sections[-1][1].append(line)
-
-    sections = [(k, "\n".join(v).strip()) for k, v in sections]
+            current = None
+            if header in outputs and header not in sections:
+                current = sections[header] = []
+                if remaining := line[match.end() :].strip():
+                    current.append(remaining)
+        elif current is not None:
+            current.append(line)
 
     fields = {}
-    for k, v in sections:
-        if (k not in fields) and (k in signature.output_fields):
-            try:
-                fields[k] = parse_value(v, signature.output_fields[k].annotation)
-            except ValueError as e:
-                raise AdapterParseError(
-                    adapter_name="ChatAdapter",
-                    signature=signature,
-                    lm_response=completion,
-                    message=f"Failed to parse field {k} with value {v} from the LM response. Error message: {e}",
-                )
-    fields = apply_output_field_defaults(signature, fields)
-    if fields.keys() != signature.output_fields.keys():
+    for k, lines in sections.items():
+        v = "\n".join(lines).strip()
+        try:
+            fields[k] = parse_value(v, outputs[k].annotation)
+        except ValueError as e:
+            raise AdapterParseError(
+                adapter_name="ChatAdapter",
+                signature=signature,
+                lm_response=completion,
+                message=f"Failed to parse field {k} with value {v} from the LM response. Error message: {e}",
+            )
+    fields = _complete_fields(outputs, fields)
+    if fields.keys() != outputs.keys():
         raise AdapterParseError(
             adapter_name="ChatAdapter",
             signature=signature,
