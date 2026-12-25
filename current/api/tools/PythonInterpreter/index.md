@@ -135,7 +135,6 @@ def __init__(
     if isinstance(sandbox_packages, str):
         raise TypeError(f"sandbox_packages must be a list of package names, like [{sandbox_packages!r}]")
     self.sandbox_packages = tuple(sandbox_packages)
-    self._tools_registered = False
     # TODO later on add enable_run (--allow-run) by proxying subprocess.run through Deno.run() to fix 'emscripten does not support processes' error
 
     self._uses_default_deno_command = not deno_command
