@@ -190,18 +190,13 @@ def dump_state(self, json_mode=True):
     state_keys = ["traces", "train"]
     state = {k: getattr(self, k) for k in state_keys}
 
-    state["demos"] = []
-    for demo in self.demos:
-        demo = demo.copy()
-
-        for field in demo:
-            # FIXME: Saving BaseModels as strings in examples doesn't matter because you never re-access as an object
-            demo[field] = serialize_object(demo[field])
-
-        if isinstance(demo, dict) or not json_mode:
-            state["demos"].append(demo)
-        else:
-            state["demos"].append(demo.toDict())
+    if json_mode:
+        state["demos"] = [_serialize(demo, json_mode=True) for demo in self.demos]
+    else:
+        state["demos"] = [demo.copy() for demo in self.demos]
+        for demo in state["demos"]:
+            for field in demo:
+                demo[field] = serialize_object(demo[field])
 
     state["signature"] = self.signature.dump_state()
     if self.fields:

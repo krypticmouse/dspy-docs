@@ -185,9 +185,9 @@ def __call__(
 
     logger.info(f"Average Metric: {ncorrect} / {ntotal} ({round(100 * ncorrect / ntotal, 1)}%)")
 
+    metric_name = metric.__name__ if isinstance(metric, types.FunctionType) else metric.__class__.__name__
     if display_table:
         if importlib.util.find_spec("pandas") is not None:
-            metric_name = metric.__name__ if isinstance(metric, types.FunctionType) else metric.__class__.__name__
             # Construct a pandas DataFrame from the results
             result_df = self._construct_result_table(results, metric_name)
 
@@ -196,31 +196,17 @@ def __call__(
             logger.warning("Skipping table display since `pandas` is not installed.")
 
     if save_as_csv:
-        metric_name = (
-            metric.__name__
-            if isinstance(metric, types.FunctionType)
-            else metric.__class__.__name__
-        )
-        data = self._prepare_results_output(results, metric_name)
+        data = self._prepare_results_output(results, metric_name, json_mode=False)
 
         with open(save_as_csv, "w", newline="") as csvfile:
             fieldnames = list(dict.fromkeys(key for row in data for key in row))
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
 
             writer.writeheader()
-            for row in data:
-                writer.writerow(row)
+            writer.writerows(data)
     if save_as_json:
-        metric_name = (
-            metric.__name__
-            if isinstance(metric, types.FunctionType)
-            else metric.__class__.__name__
-        )
         data = self._prepare_results_output(results, metric_name)
-        with open(
-                save_as_json,
-                "w",
-        ) as f:
+        with open(save_as_json, "w") as f:
             json.dump(data, f)
 
     return EvaluationResult(

@@ -405,24 +405,7 @@
 <span class=normal><a href=#__codelineno-0-338>338</a></span>
 <span class=normal><a href=#__codelineno-0-339>339</a></span>
 <span class=normal><a href=#__codelineno-0-340>340</a></span>
-<span class=normal><a href=#__codelineno-0-341>341</a></span>
-<span class=normal><a href=#__codelineno-0-342>342</a></span>
-<span class=normal><a href=#__codelineno-0-343>343</a></span>
-<span class=normal><a href=#__codelineno-0-344>344</a></span>
-<span class=normal><a href=#__codelineno-0-345>345</a></span>
-<span class=normal><a href=#__codelineno-0-346>346</a></span>
-<span class=normal><a href=#__codelineno-0-347>347</a></span>
-<span class=normal><a href=#__codelineno-0-348>348</a></span>
-<span class=normal><a href=#__codelineno-0-349>349</a></span>
-<span class=normal><a href=#__codelineno-0-350>350</a></span>
-<span class=normal><a href=#__codelineno-0-351>351</a></span>
-<span class=normal><a href=#__codelineno-0-352>352</a></span>
-<span class=normal><a href=#__codelineno-0-353>353</a></span>
-<span class=normal><a href=#__codelineno-0-354>354</a></span>
-<span class=normal><a href=#__codelineno-0-355>355</a></span>
-<span class=normal><a href=#__codelineno-0-356>356</a></span>
-<span class=normal><a href=#__codelineno-0-357>357</a></span>
-<span class=normal><a href=#__codelineno-0-358>358</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-330 name=__codelineno-0-330></a><span class=k>def</span><span class=w> </span><span class=nf>toDict</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>  <span class=c1># noqa: N802</span>
+<span class=normal><a href=#__codelineno-0-341>341</a></span></pre></div></td><td class=code><div><pre><span></span><code><a id=__codelineno-0-330 name=__codelineno-0-330></a><span class=k>def</span><span class=w> </span><span class=nf>toDict</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>  <span class=c1># noqa: N802</span>
 <a id=__codelineno-0-331 name=__codelineno-0-331></a><span class=w>    </span><span class=sd>"""Convert to a plain dictionary, recursively serializing nested objects.</span>
 <a id=__codelineno-0-332 name=__codelineno-0-332></a>
 <a id=__codelineno-0-333 name=__codelineno-0-333></a><span class=sd>    Nested `Example` objects, Pydantic models, lists, and dicts are</span>
@@ -433,24 +416,7 @@
 <a id=__codelineno-0-338 name=__codelineno-0-338></a><span class=sd>        &gt;&gt;&gt; dspy.Example(question="Why?", answer="Because.").toDict()</span>
 <a id=__codelineno-0-339 name=__codelineno-0-339></a><span class=sd>        {'question': 'Why?', 'answer': 'Because.'}</span>
 <a id=__codelineno-0-340 name=__codelineno-0-340></a><span class=sd>    """</span>
-<a id=__codelineno-0-341 name=__codelineno-0-341></a>    <span class=k>def</span><span class=w> </span><span class=nf>convert_to_serializable</span><span class=p>(</span><span class=n>value</span><span class=p>):</span>
-<a id=__codelineno-0-342 name=__codelineno-0-342></a>        <span class=k>if</span> <span class=nb>hasattr</span><span class=p>(</span><span class=n>value</span><span class=p>,</span> <span class=s2>"toDict"</span><span class=p>):</span>
-<a id=__codelineno-0-343 name=__codelineno-0-343></a>            <span class=k>return</span> <span class=n>value</span><span class=o>.</span><span class=n>toDict</span><span class=p>()</span>
-<a id=__codelineno-0-344 name=__codelineno-0-344></a>        <span class=k>elif</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>value</span><span class=p>,</span> <span class=n>BaseModel</span><span class=p>):</span>
-<a id=__codelineno-0-345 name=__codelineno-0-345></a>            <span class=c1># Handle Pydantic models (e.g., dspy.History)</span>
-<a id=__codelineno-0-346 name=__codelineno-0-346></a>            <span class=k>return</span> <span class=n>value</span><span class=o>.</span><span class=n>model_dump</span><span class=p>()</span>
-<a id=__codelineno-0-347 name=__codelineno-0-347></a>        <span class=k>elif</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>value</span><span class=p>,</span> <span class=nb>list</span><span class=p>):</span>
-<a id=__codelineno-0-348 name=__codelineno-0-348></a>            <span class=k>return</span> <span class=p>[</span><span class=n>convert_to_serializable</span><span class=p>(</span><span class=n>item</span><span class=p>)</span> <span class=k>for</span> <span class=n>item</span> <span class=ow>in</span> <span class=n>value</span><span class=p>]</span>
-<a id=__codelineno-0-349 name=__codelineno-0-349></a>        <span class=k>elif</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>value</span><span class=p>,</span> <span class=nb>dict</span><span class=p>):</span>
-<a id=__codelineno-0-350 name=__codelineno-0-350></a>            <span class=k>return</span> <span class=p>{</span><span class=n>k</span><span class=p>:</span> <span class=n>convert_to_serializable</span><span class=p>(</span><span class=n>v</span><span class=p>)</span> <span class=k>for</span> <span class=n>k</span><span class=p>,</span> <span class=n>v</span> <span class=ow>in</span> <span class=n>value</span><span class=o>.</span><span class=n>items</span><span class=p>()}</span>
-<a id=__codelineno-0-351 name=__codelineno-0-351></a>        <span class=k>else</span><span class=p>:</span>
-<a id=__codelineno-0-352 name=__codelineno-0-352></a>            <span class=k>return</span> <span class=n>value</span>
-<a id=__codelineno-0-353 name=__codelineno-0-353></a>
-<a id=__codelineno-0-354 name=__codelineno-0-354></a>    <span class=n>serializable_store</span> <span class=o>=</span> <span class=p>{}</span>
-<a id=__codelineno-0-355 name=__codelineno-0-355></a>    <span class=k>for</span> <span class=n>k</span><span class=p>,</span> <span class=n>v</span> <span class=ow>in</span> <span class=bp>self</span><span class=o>.</span><span class=n>_store</span><span class=o>.</span><span class=n>items</span><span class=p>():</span>
-<a id=__codelineno-0-356 name=__codelineno-0-356></a>        <span class=n>serializable_store</span><span class=p>[</span><span class=n>k</span><span class=p>]</span> <span class=o>=</span> <span class=n>convert_to_serializable</span><span class=p>(</span><span class=n>v</span><span class=p>)</span>
-<a id=__codelineno-0-357 name=__codelineno-0-357></a>
-<a id=__codelineno-0-358 name=__codelineno-0-358></a>    <span class=k>return</span> <span class=n>serializable_store</span>
+<a id=__codelineno-0-341 name=__codelineno-0-341></a>    <span class=k>return</span> <span class=n>_serialize</span><span class=p>(</span><span class=bp>self</span><span class=o>.</span><span class=n>_store</span><span class=p>,</span> <span class=n>json_mode</span><span class=o>=</span><span class=kc>False</span><span class=p>)</span>
 </code></pre></div></td></tr></table></div> </details> </div> </div> <div class="doc doc-object doc-function"> <h4 id=dspy.Example.values class="doc doc-heading"> <code class="doc-symbol doc-symbol-heading doc-symbol-method"></code> <code class="highlight language-python"><span class=n>values</span><span class=p>(</span><span class=n>include_dspy</span><span class=o>=</span><span class=kc>False</span><span class=p>)</span></code> <a href=#dspy.Example.values class=headerlink title="Permanent link">¶</a></h4> <div class="doc doc-contents "> <p>Return field values, like <code>dict.values()</code>.</p> <p><span class=doc-section-title>Parameters:</span></p> <table> <thead> <tr> <th>Name</th> <th>Type</th> <th>Description</th> <th>Default</th> </tr> </thead> <tbody> <tr class=doc-section-item> <td> <code>include_dspy</code> </td> <td> </td> <td> <div class=doc-md-description> <p>If <code>True</code>, include internal fields prefixed with <code>dspy_</code>.</p> </div> </td> <td> <code>False</code> </td> </tr> </tbody> </table> <p><span class=doc-section-title>Examples:</span></p> <div class=highlight><pre><span></span><code><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a><span class=gp>&gt;&gt;&gt; </span><span class=kn>import</span><span class=w> </span><span class=nn>dspy</span>
 <a id=__codelineno-0-2 name=__codelineno-0-2 href=#__codelineno-0-2></a><span class=gp>&gt;&gt;&gt; </span><span class=n>dspy</span><span class=o>.</span><span class=n>Example</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"Why?"</span><span class=p>,</span> <span class=n>answer</span><span class=o>=</span><span class=s2>"Because."</span><span class=p>)</span><span class=o>.</span><span class=n>values</span><span class=p>()</span>
 <a id=__codelineno-0-3 name=__codelineno-0-3 href=#__codelineno-0-3></a><span class=go>['Why?', 'Because.']</span>

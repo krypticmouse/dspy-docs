@@ -324,24 +324,7 @@ def toDict(self):  # noqa: N802
         >>> dspy.Example(question="Why?", answer="Because.").toDict()
         {'question': 'Why?', 'answer': 'Because.'}
     """
-    def convert_to_serializable(value):
-        if hasattr(value, "toDict"):
-            return value.toDict()
-        elif isinstance(value, BaseModel):
-            # Handle Pydantic models (e.g., dspy.History)
-            return value.model_dump()
-        elif isinstance(value, list):
-            return [convert_to_serializable(item) for item in value]
-        elif isinstance(value, dict):
-            return {k: convert_to_serializable(v) for k, v in value.items()}
-        else:
-            return value
-
-    serializable_store = {}
-    for k, v in self._store.items():
-        serializable_store[k] = convert_to_serializable(v)
-
-    return serializable_store
+    return _serialize(self._store, json_mode=False)
 ```
 
 #### `values(include_dspy=False)`

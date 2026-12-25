@@ -34,37 +34,13 @@ def __init__(
             hurt the performance because the same stream chunk is sent to multiple listeners.
     """
     self.signature_field_name = signature_field_name
-    self._wire_field_name = signature_field_name
+    self._boundary_field_name = signature_field_name
     self._wire_signature = None
     self._use_native_reasoning = True
     self.predict = predict
     self.predict_name = predict_name
     self.allow_reuse = allow_reuse
     self._reset()
-
-    self.adapter_identifiers = {
-        "ChatAdapter": {
-            "start_identifier": f"[[ ## {self.signature_field_name} ## ]]",
-            "end_identifier": re.compile(r"\[\[ ## (\w+) ## \]\]"),
-            "start_indicator": "[",
-            "end_pattern_prefixes": ["[", "[[", "[[ ", "[[ #", "[[ ##"],
-            "end_pattern_contains": "[[ ##",
-        },
-        "JSONAdapter": {
-            "start_identifier": f'"{self.signature_field_name}":',
-            "end_identifier": re.compile(r"\w*\"(,|\s*})"),
-            "start_indicator": '"',
-            "end_pattern_prefixes": ['"', '",', '" ', '"}'],
-            "end_pattern_contains": "}",
-        },
-        "XMLAdapter": {
-            "start_identifier": f"<{self.signature_field_name}>",
-            "end_identifier": re.compile(rf"</{self.signature_field_name}>"),
-            "start_indicator": "<",
-            "end_pattern_prefixes": ["<", "</"],
-            "end_pattern_contains": "</",  # Any closing tag start
-        },
-    }
 ```
 
 ### Methods:
@@ -142,7 +118,7 @@ def flush(self) -> str:
     elif isinstance(adapter, ChatAdapter):
         # Cut where ChatAdapter.parse would see the next header, so the two agree on header spacing.
         pattern = (
-            self.adapter_identifiers["XMLAdapter"]["end_identifier"]
+            _stream_boundary(XMLAdapter.__name__, self._boundary_field_name).end_identifier
             if isinstance(adapter, XMLAdapter)
             else field_header_pattern
         )
@@ -163,14 +139,15 @@ Source code in `dspy/streaming/streaming_listener.py`
 def receive(self, chunk: EngineChunk):
     adapter = _get_adapter()
     adapter_name = adapter.__class__.__name__
-    if adapter_name not in self.adapter_identifiers:
+    if adapter_name not in _STREAMING_ADAPTERS:
         raise ValueError(
             f"Unsupported adapter for streaming: {adapter_name}, please use one of the following adapters: "
             f"{', '.join([a.__name__ for a in ADAPTER_SUPPORT_STREAMING])}"
         )
-    start_identifier = self.adapter_identifiers[adapter_name]["start_identifier"]
-    end_identifier = self.adapter_identifiers[adapter_name]["end_identifier"]
-    start_indicator = self.adapter_identifiers[adapter_name]["start_indicator"]
+    boundary = _stream_boundary(adapter_name, self._boundary_field_name)
+    start_identifier = boundary.start_identifier
+    end_identifier = boundary.end_identifier
+    start_indicator = start_identifier[0]
 
     if self.stream_end:
         if self.allow_reuse:
@@ -213,7 +190,7 @@ def receive(self, chunk: EngineChunk):
     if chunk_message is None:
         return
 
-    if chunk_message and start_identifier in chunk_message and not isinstance(adapter, JSONAdapter):
+    if chunk_message and start_identifier in chunk_message and end_identifier is not None:
         # If the cache is hit, the chunk_message could be the full response. When it happens we can
         # directly end the stream listening. In some models like gemini, each stream chunk can be multiple
         # tokens, so it's possible that response only has one chunk, we also fall back to this logic.
@@ -227,9 +204,7 @@ def receive(self, chunk: EngineChunk):
             return
 
     if len(self.field_start_queue) == 0 and not self.stream_start and start_indicator in chunk_message:
-        # We look for the pattern of start_identifier, i.e., "[[ ## {self.signature_field_name} ## ]]" for
-        # ChatAdapter to identify the start of the stream of our target field. Once the start_indicator, i.e., "[["
-        # for ChatAdapter, is found, we start checking the next tokens
+        # Buffer from the first possible character of the target field header.
         self.field_start_queue.append(chunk_message)
         return
 
