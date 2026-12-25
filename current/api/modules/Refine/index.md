@@ -353,7 +353,8 @@ def forward(self, **kwargs):
                 k: v if isinstance(v, str) else dumps(recursive_mask(v), indent=2)
                 for k, v in advise_kwargs.items()
             }
-            advice = dspy.Predict(OfferFeedback)(**advise_kwargs).advice
+            with dspy.context(trace=None):
+                advice = dspy.Predict(OfferFeedback)(**advise_kwargs).advice
             # print(f"Advice for each module: {advice}")
 
         except Exception as e:
@@ -362,7 +363,7 @@ def forward(self, **kwargs):
             if failures > self.fail_count or (idx == self.N - 1 and best_pred is None):
                 raise
     if best_trace:
-        dspy.settings.trace.extend(best_trace)
+        _extend_trace(best_trace)
     return best_pred
 ```
 

@@ -256,7 +256,7 @@ def forward(self, **kwargs):
                 raise
 
     if best_trace:
-        dspy.settings.trace.extend(best_trace)
+        _extend_trace(best_trace)
     return best_pred
 ```
 

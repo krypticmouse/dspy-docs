@@ -358,7 +358,7 @@ contributors
 
 discord members
 
-627+
+420+
 
 merged PRs / yr
 
