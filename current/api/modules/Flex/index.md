@@ -407,17 +407,13 @@ Source code in `dspy/predict/flex/flex.py`
 
 ```
 def load_state(self, state: dict[str, Any], *, allow_unsafe_lm_state: bool = False) -> None:
+    lm_state = _sanitize_lm_state(state.get("lm") or {}, allow_unsafe_lm_state)
+    lm = BaseLM.load_state(lm_state, allow_custom_lm_class=allow_unsafe_lm_state) if lm_state else None
+
     module_src = state.get("module_src")
     if module_src:
         self._bind_code(module_src)
-    lm_state = state.get("lm")
-    if lm_state:
-        sanitized = _sanitize_lm_state(lm_state, allow_unsafe_lm_state)
-        self.lm = (
-            BaseLM.load_state(sanitized, allow_custom_lm_class=allow_unsafe_lm_state) if sanitized else None
-        )
-    else:
-        self.lm = None
+    self.lm = lm
 ```
 
 ##### `named_parameters()`

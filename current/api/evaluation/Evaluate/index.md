@@ -187,7 +187,6 @@ def __call__(
 
     if display_table:
         if importlib.util.find_spec("pandas") is not None:
-            # Rename the 'correct' column to the name of the metric object
             metric_name = metric.__name__ if isinstance(metric, types.FunctionType) else metric.__class__.__name__
             # Construct a pandas DataFrame from the results
             result_df = self._construct_result_table(results, metric_name)
