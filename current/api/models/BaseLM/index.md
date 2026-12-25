@@ -280,7 +280,6 @@ def dump_state(self) -> dict[str, Any]:
         "num_retries": getattr(self, "num_retries", 3),
         **filtered_kwargs,
     }
-    from dspy.clients.lm import _dump_engine
 
     if isinstance(self.engine, str):
         if self.engine != "auto":
@@ -360,9 +359,7 @@ def load_state(cls, state: dict[str, Any], *, allow_custom_lm_class: bool = Fals
     if cls is BaseLM:
         if class_path is None:
             # Legacy saved programs did not record the concrete LM class.
-            from dspy.clients.lm import LM
-
-            return LM(**state)
+            class_path = _BUILTIN_LM_CLASS_PATH
 
         if class_path != _BUILTIN_LM_CLASS_PATH and not allow_custom_lm_class:
             raise ValueError(
@@ -378,12 +375,12 @@ def load_state(cls, state: dict[str, Any], *, allow_custom_lm_class: bool = Fals
                 return lm_cls.load_state(state, allow_custom_lm_class=allow_custom_lm_class)
             return lm_cls.load_state(state)
 
-    from dspy.clients.lm import _load_engine
-
-    # LM.load_state already decodes its records before delegating here.
+    # Decode only after dispatch: a restored engine can itself be a dict.
     for name in ("engine", "async_engine"):
-        if isinstance(state.get(name), dict):
-            state[name] = _load_engine(state[name], name, allow_custom_lm_class=allow_custom_lm_class)
+        record = state.get(name)
+        if record is None or (name == "engine" and isinstance(record, str)):
+            continue
+        state[name] = _load_engine(record, name, allow_custom_lm_class=allow_custom_lm_class)
     return cls(**state)
 ```
 

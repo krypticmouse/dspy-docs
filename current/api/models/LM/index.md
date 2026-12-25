@@ -388,14 +388,7 @@ def load_state(cls, state: dict[str, Any], *, allow_custom_lm_class: bool = Fals
             state["max_tokens"] = state["max_completion_tokens"]
         state.pop("max_completion_tokens")
 
-    if not isinstance(state.get("engine", "auto"), str):
-        if state["engine"] is not None:
-            state["engine"] = _load_engine(state["engine"], "engine", allow_custom_lm_class=allow_custom_lm_class)
-        if state.get("async_engine") is not None:
-            state["async_engine"] = _load_engine(
-                state["async_engine"], "async_engine", allow_custom_lm_class=allow_custom_lm_class
-            )
-    elif state.get("async_engine") is not None:
+    if isinstance(state.get("engine", "auto"), str) and state.get("async_engine") is not None:
         raise ValueError("Serialized async_engine without a custom engine")
 
     return super().load_state(state, allow_custom_lm_class=allow_custom_lm_class)
