@@ -217,11 +217,8 @@ def format_assistant_message_content(
     outputs: dict[str, Any],
     missing_field_message=None,
 ) -> str:
-    fields_with_values = {
-        FieldInfoWithName(name=k, info=v): outputs.get(k, missing_field_message)
-        for k, v in signature.output_fields.items()
-    }
-    return self.format_field_with_value(fields_with_values, role="assistant")
+    fields = {FieldInfoWithName(k, v): outputs.get(k, missing_field_message) for k, v in signature.output_fields.items()}
+    return self.format_field_with_value(fields, role="assistant")
 ```
 
 #### `format_conversation_history(signature: type[Signature], history_field_name: str, inputs: dict[str, Any]) -> list[Message]`
@@ -377,42 +374,33 @@ def format_field_structure(self, signature: type[Signature]) -> str:
     return "\n\n".join(parts).strip()
 ```
 
-#### `format_field_with_value(fields_with_values: dict[FieldInfoWithName, Any], role: str = 'user') -> str`
+#### `format_field_with_value(fields_with_values: dict[FieldInfoWithName, Any], role: str | None = None) -> str`
 
-Formats the values of the specified fields according to the field’s DSPy type (input or output), annotation (e.g. str, int, etc.), and the type of the value itself. Joins the formatted values into a single string, which is a multiline string if there are multiple fields.
+Render user fields as chat sections and assistant fields as a JSON object.
 
 Parameters:
 
-| Name                 | Type                           | Description                                                                | Default    |
-| -------------------- | ------------------------------ | -------------------------------------------------------------------------- | ---------- |
-| `fields_with_values` | `dict[FieldInfoWithName, Any]` | A dictionary mapping information about a field to its corresponding value. | *required* |
-
-Returns: The joined formatted values of the fields, represented as a string.
+| Name                 | Type                           | Description                                                                | Default                                                              |
+| -------------------- | ------------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `fields_with_values` | `dict[FieldInfoWithName, Any]` | A dictionary mapping information about a field to its corresponding value. | *required*                                                           |
+| `role`               | \`str                          | None\`                                                                     | Defaults to “assistant” if any field is an output, otherwise “user”. |
 
 Source code in `dspy/adapters/json_adapter.py`
 
 ```
-def format_field_with_value(self, fields_with_values: dict[FieldInfoWithName, Any], role: str = "user") -> str:
-    """
-    Formats the values of the specified fields according to the field's DSPy type (input or output),
-    annotation (e.g. str, int, etc.), and the type of the value itself. Joins the formatted values
-    into a single string, which is a multiline string if there are multiple fields.
+def format_field_with_value(self, fields_with_values: dict[FieldInfoWithName, Any], role: str | None = None) -> str:
+    """Render user fields as chat sections and assistant fields as a JSON object.
 
     Args:
         fields_with_values: A dictionary mapping information about a field to its corresponding value.
-    Returns:
-        The joined formatted values of the fields, represented as a string.
+        role: Defaults to "assistant" if any field is an output, otherwise "user".
     """
+    if role is None:
+        role = "assistant" if _has_output_fields(fields_with_values) else "user"
     if role == "user":
-        output = []
-        for field, field_value in fields_with_values.items():
-            formatted_field_value = format_field_value(field_info=field.info, value=field_value)
-            output.append(f"[[ ## {field.name} ## ]]\n{formatted_field_value}")
-        return "\n\n".join(output).strip()
-    else:
-        d = fields_with_values.items()
-        d = {k.name: format_tool_calls(k.info, v) for k, v in d}
-        return json.dumps(serialize_for_json(d), indent=2, ensure_ascii=False)
+        return super().format_field_with_value(fields_with_values)
+    values = {field.name: format_tool_calls(field.info, value) for field, value in fields_with_values.items()}
+    return json.dumps(serialize_for_json(values), indent=2, ensure_ascii=False)
 ```
 
 #### `format_finetune_data(signature: type[Signature], demos: list[dict[str, Any]], inputs: dict[str, Any], outputs: dict[str, Any]) -> dict[str, list[Any]]`
@@ -546,17 +534,8 @@ Source code in `dspy/adapters/json_adapter.py`
 
 ```
 def user_message_output_requirements(self, signature: type[Signature]) -> str:
-    def type_info(v):
-        if v.annotation == ToolCalls:
-            return ' (must be a JSON object like {"tool_calls": [{"name": "...", "args": {...}}]})'
-        return (
-            f" (must be formatted as a valid Python {get_annotation_name(v.annotation)})"
-            if v.annotation is not str
-            else ""
-        )
-
     message = "Respond with a JSON object in the following order of fields: "
-    message += ", then ".join(f"`{f}`{type_info(v)}" for f, v in signature.output_fields.items())
+    message += ", then ".join(f"`{f}`{_type_info(v)}" for f, v in signature.output_fields.items())
     message += "."
     return message
 ```

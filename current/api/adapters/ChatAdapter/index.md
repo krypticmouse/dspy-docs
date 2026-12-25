@@ -654,16 +654,8 @@ def user_message_output_requirements(self, signature: type[Signature]) -> str:
         for inline reminders within chat messages.
     """
 
-    def type_info(v):
-        if v.annotation == ToolCalls:
-            return ' (must be a JSON object like {"tool_calls": [{"name": "...", "args": {...}}]})'
-        if v.annotation is not str:
-            return f" (must be formatted as a valid Python {get_annotation_name(v.annotation)})"
-        else:
-            return ""
-
     message = "Respond with the corresponding output fields, starting with the field "
-    message += ", then ".join(f"`[[ ## {f} ## ]]`{type_info(v)}" for f, v in signature.output_fields.items())
+    message += ", then ".join(f"`[[ ## {f} ## ]]`{_type_info(v)}" for f, v in signature.output_fields.items())
     message += ", and then ending with the marker for `[[ ## completed ## ]]`."
     return message
 ```

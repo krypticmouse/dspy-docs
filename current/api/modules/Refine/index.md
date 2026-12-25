@@ -93,11 +93,11 @@ def __init__(
     self.threshold = threshold
     self.N = N
     self.fail_count = fail_count or N  # default to N if fail_count is not provided
-    self.module_code = inspect.getsource(module.__class__)
+    self.module_code = getsource(module.__class__)
     try:
         self.reward_fn_code = inspect.getsource(reward_fn)
     except TypeError:
-        self.reward_fn_code = inspect.getsource(reward_fn.__class__)
+        self.reward_fn_code = getsource(reward_fn.__class__)
 ````
 
 ### Methods:
