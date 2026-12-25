@@ -153,7 +153,7 @@ class SimplifiedBaleenAssertions(dspy.Module):
         return pred
 ```
 
-Now calling programs with DSPy Assertions requires one last step, and that is transforming the program to wrap it with internal assertions backtracking and Retry logic.
+The last step is to wrap the program with assertion backtracking logic.
 
 ```
 from dspy.primitives.assertions import assert_transform_module, backtrack_handler
@@ -172,7 +172,7 @@ Alternatively, you can also directly call `activate_assertions` on the program w
 baleen_with_assertions = SimplifiedBaleenAssertions().activate_assertions()
 ```
 
-Now let’s take a look at the internal LM backtracking by inspecting the history of the LM query generations. Here we see that when a query fails to pass the validation check of being less than 100 characters, its internal `GenerateSearchQuery` signature is dynamically modified during the backtracking+Retry process to include the past query and the corresponding user-defined instruction: `"Query should be short and less than 100 characters"`.
+Now let’s take a look at the internal LM backtracking by inspecting the history of the LM query generations. Here we see that when a query fails to pass the validation check of being less than 100 characters, its internal `GenerateSearchQuery` signature is dynamically modified during backtracking to include the past query and the corresponding user-defined instruction: `"Query should be short and less than 100 characters"`.
 
 ```
 Write a simple search query that will help answer a complex question.
@@ -256,4 +256,4 @@ DSPy Assertions work with optimizations that DSPy offers, particularly with `Boo
   compiled_baleen_with_assertions = teleprompter.compile(student=baleen_with_assertions, teacher = baleen_with_assertions, trainset=trainset, valset=devset)
   ```
 
-  October 2, 2025
+  December 24, 2026
