@@ -37,7 +37,7 @@ def __init__(
     self.reward_fn = lambda *args: reward_fn(*args)  # to prevent this from becoming a parameter
     self.threshold = threshold
     self.N = N
-    self.fail_count = fail_count or N  # default to N if fail_count is not provided
+    self.fail_count = N if fail_count is None else fail_count
 ```
 
 ### Methods:
@@ -228,6 +228,7 @@ def forward(self, **kwargs):
     start = lm.kwargs.get("rollout_id", 0)
     rollout_ids = [start + i for i in range(self.N)]
     best_pred, best_trace, best_reward = None, None, -float("inf")
+    failures = 0
 
     for idx, rid in enumerate(rollout_ids):
         lm_ = lm.copy(rollout_id=rid, temperature=1.0)
@@ -250,9 +251,9 @@ def forward(self, **kwargs):
 
         except Exception as e:
             print(f"BestOfN: Attempt {idx + 1} failed with rollout id {rid}: {e}")
-            if idx > self.fail_count:
-                raise e
-            self.fail_count -= 1
+            failures += 1
+            if failures > self.fail_count or (idx == self.N - 1 and best_pred is None):
+                raise
 
     if best_trace:
         dspy.settings.trace.extend(best_trace)

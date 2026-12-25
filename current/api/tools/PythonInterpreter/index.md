@@ -238,72 +238,32 @@ def execute(
     for name, value in self._pending_large_vars.items():
         self._inject_large_var(name, value)
 
-    # Send the code as JSON-RPC request
-    execute_request_id = self._next_request_id()
-    input_data = _jsonrpc_request("execute", {"code": code}, execute_request_id)
-    self._write_message(input_data, "during execution")
+    msg = self._exchange("execute", {"code": code}, "during execution", user_execution=True)
+    if "result" in msg:
+        result = msg["result"]
+        if not isinstance(result, dict):
+            self._raise_terminal_error(f"Malformed execution result: {msg}")
+        self._sync_files()
+        # Check for SUBMIT (encoded as success with "final" field)
+        if "final" in result:
+            return FinalOutput(result["final"])
+        return result.get("output", None)
 
-    # Read and handle messages until we get the final output.
-    # Loop is needed because tool calls require back-and-forth communication.
-    skipped = 0
-    while skipped <= self._MAX_SKIP_LINES:
-        output_line = self._read_response_line("during execution")
-        msg = self._parse_response_line(output_line, "during execution")
-        if msg is None:
-            skipped += 1
-            continue
+    error = msg["error"]
+    if not isinstance(error, dict):
+        self._raise_terminal_error(f"Malformed execution error: {msg}")
+    error_code = error.get("code", JSONRPC_APP_ERRORS["Unknown"])
+    error_message = error.get("message", "Unknown error")
+    error_data = error.get("data", {})
+    if not isinstance(error_data, dict):
+        self._raise_terminal_error(f"Malformed execution error data: {msg}")
+    error_type = error_data.get("type", "Error")
 
-        # Handle incoming requests (tool calls from sandbox)
-        if "method" in msg:
-            if msg["method"] == "tool_call":
-                self._handle_tool_call(msg)
-                continue
-
-        if self._handle_out_of_band_message(msg, "during execution"):
-            skipped += 1
-            continue
-
-        # Handle success response
-        if "result" in msg:
-            if msg.get("id") != execute_request_id:
-                self._raise_terminal_error(
-                    f"Response ID mismatch: expected {execute_request_id}, got {msg.get('id')}"
-                )
-            result = msg["result"]
-            if not isinstance(result, dict):
-                self._raise_terminal_error(f"Malformed execution result: {msg}")
-            self._sync_files()
-            # Check for SUBMIT (encoded as success with "final" field)
-            if "final" in result:
-                return FinalOutput(result["final"])
-            return result.get("output", None)
-
-        # Handle error response
-        if "error" in msg:
-            if msg.get("id") != execute_request_id:
-                self._raise_terminal_error(
-                    f"Response ID mismatch: expected {execute_request_id}, got {msg.get('id')}"
-                )
-            error = msg["error"]
-            if not isinstance(error, dict):
-                self._raise_terminal_error(f"Malformed execution error: {msg}")
-            error_code = error.get("code", JSONRPC_APP_ERRORS["Unknown"])
-            error_message = error.get("message", "Unknown error")
-            error_data = error.get("data", {})
-            if not isinstance(error_data, dict):
-                self._raise_terminal_error(f"Malformed execution error data: {msg}")
-            error_type = error_data.get("type", "Error")
-
-            if error_code == JSONRPC_APP_ERRORS["SyntaxError"]:
-                raise SyntaxError(f"Invalid Python syntax. message: {error_message}")
-            if error_code in JSONRPC_APP_ERRORS.values():
-                raise CodeExecutionError(f"{error_type}: {error_data.get('args') or error_message}")
-            self._raise_terminal_error(f"{error_type}: {error_data.get('args') or error_message}")
-
-        # Unexpected message format - neither a recognized method nor a response
-        self._raise_terminal_error(f"Unexpected message format from sandbox: {msg}")
-
-    self._raise_terminal_error(f"Too many skipped lines ({skipped}) during execution")
+    if error_code == JSONRPC_APP_ERRORS["SyntaxError"]:
+        raise SyntaxError(f"Invalid Python syntax. message: {error_message}")
+    if error_code in JSONRPC_APP_ERRORS.values():
+        raise CodeExecutionError(f"{error_type}: {error_data.get('args') or error_message}")
+    self._raise_terminal_error(f"{error_type}: {error_data.get('args') or error_message}")
 ```
 
 #### `provide_dspy() -> None`
