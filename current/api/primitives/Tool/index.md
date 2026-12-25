@@ -90,14 +90,7 @@ def __call__(self, **kwargs):
     parsed_kwargs = self._validate_and_parse_args(**kwargs)
     result = self.func(**parsed_kwargs)
     if asyncio.iscoroutine(result):
-        if settings.allow_tool_async_sync_conversion:
-            return self._run_async_in_sync(result)
-        else:
-            raise ValueError(
-                "You are calling `__call__` on an async tool, please use `acall` instead or enable "
-                "async-to-sync conversion with `dspy.configure(allow_tool_async_sync_conversion=True)` "
-                "or `with dspy.context(allow_tool_async_sync_conversion=True):`."
-            )
+        return self._run_async_in_sync(result)
     return result
 ```
 

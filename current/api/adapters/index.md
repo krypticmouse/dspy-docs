@@ -8,10 +8,8 @@ API reference for DSPy adapters. Select a page below.
 
 - [JSONAdapter](https://dspy.ai/current/api/adapters/JSONAdapter/index.md)
 
-- [TwoStepAdapter](https://dspy.ai/current/api/adapters/TwoStepAdapter/index.md)
-
 - [XMLAdapter](https://dspy.ai/current/api/adapters/XMLAdapter/index.md)
 
   ```
-  June 9, 2026
+  December 24, 2026
   ```

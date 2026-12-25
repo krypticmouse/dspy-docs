@@ -111,7 +111,6 @@ DSPy is the framework for programming—rather than prompting—language models.
 - [dspy.Adapter](https://dspy.ai/current/api/adapters/Adapter/index.md)
 - [dspy.ChatAdapter](https://dspy.ai/current/api/adapters/ChatAdapter/index.md)
 - [dspy.JSONAdapter](https://dspy.ai/current/api/adapters/JSONAdapter/index.md)
-- [dspy.TwoStepAdapter](https://dspy.ai/current/api/adapters/TwoStepAdapter/index.md)
 - [dspy.XMLAdapter](https://dspy.ai/current/api/adapters/XMLAdapter/index.md)
 - [Adapters](https://dspy.ai/current/api/adapters/index.md)
 - [dspy.evaluate.CompleteAndGrounded](https://dspy.ai/current/api/evaluation/CompleteAndGrounded/index.md)

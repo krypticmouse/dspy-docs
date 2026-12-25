@@ -7,7 +7,7 @@
         <loc>https://dspy.ai/current/api/</loc><lastmod>2025-01-10</lastmod>
       </url>
       <url>
-        <loc>https://dspy.ai/current/api/adapters/</loc><lastmod>2026-06-09</lastmod>
+        <loc>https://dspy.ai/current/api/adapters/</loc><lastmod>2026-12-24</lastmod>
       </url>
       <url>
         <loc>https://dspy.ai/current/api/adapters/Adapter/</loc><lastmod>2026-03-11</lastmod>
@@ -17,9 +17,6 @@
       </url>
       <url>
         <loc>https://dspy.ai/current/api/adapters/JSONAdapter/</loc><lastmod>2026-03-11</lastmod>
-      </url>
-      <url>
-        <loc>https://dspy.ai/current/api/adapters/TwoStepAdapter/</loc><lastmod>2026-11-04</lastmod>
       </url>
       <url>
         <loc>https://dspy.ai/current/api/adapters/XMLAdapter/</loc><lastmod>2026-03-24</lastmod>
@@ -163,7 +160,7 @@
         <loc>https://dspy.ai/current/api/primitives/Audio/</loc><lastmod>2026-11-03</lastmod>
       </url>
       <url>
-        <loc>https://dspy.ai/current/api/primitives/BoundingBox/</loc><lastmod>2026-10-22</lastmod>
+        <loc>https://dspy.ai/current/api/primitives/BoundingBox/</loc><lastmod>2026-12-24</lastmod>
       </url>
       <url>
         <loc>https://dspy.ai/current/api/primitives/Code/</loc><lastmod>2026-03-11</lastmod>
@@ -295,7 +292,7 @@
         <loc>https://dspy.ai/current/deep-dive/data-handling/loading-custom-data/</loc><lastmod>2026-04-30</lastmod>
       </url>
       <url>
-        <loc>https://dspy.ai/current/diving-deeper/adapters/</loc><lastmod>2026-11-04</lastmod>
+        <loc>https://dspy.ai/current/diving-deeper/adapters/</loc><lastmod>2026-12-24</lastmod>
       </url>
       <url>
         <loc>https://dspy.ai/current/diving-deeper/bootstrap-fewshot-family/</loc><lastmod>2026-05-28</lastmod>
@@ -331,7 +328,7 @@
         <loc>https://dspy.ai/current/diving-deeper/settings-and-context/</loc><lastmod>2026-12-24</lastmod>
       </url>
       <url>
-        <loc>https://dspy.ai/current/diving-deeper/signatures-in-depth/</loc><lastmod>2026-06-16</lastmod>
+        <loc>https://dspy.ai/current/diving-deeper/signatures-in-depth/</loc><lastmod>2026-12-24</lastmod>
       </url>
       <url>
         <loc>https://dspy.ai/current/diving-deeper/tools/</loc><lastmod>2026-11-04</lastmod>
