@@ -1,4 +1,4 @@
-DSPy 3.5.1 — PythonInterpreter improvements, faster GEPA, and MCP v2 compatibility · [learn more →](https://github.com/stanfordnlp/dspy/releases)
+DSPy 3.3.1 — PythonInterpreter improvements, faster GEPA, and MCP v2 compatibility · [learn more →](https://github.com/stanfordnlp/dspy/releases)
 
 # Program, don’t prompt, your LLMs.
 
@@ -44,7 +44,7 @@ date="Thursday, June 5"
 
 monthly downloads
 
-485+
+400+
 
 contributors
 
@@ -350,7 +350,7 @@ See all companies using DSPy in production
 
 Community
 
-485+
+400+
 
 contributors
 
