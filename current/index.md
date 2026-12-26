@@ -40,7 +40,7 @@ date="Thursday, June 5"
 
 )
 
-6.5M+
+6.3M+
 
 monthly downloads
 
@@ -358,7 +358,7 @@ contributors
 
 discord members
 
-639+
+640+
 
 merged PRs / yr
 
