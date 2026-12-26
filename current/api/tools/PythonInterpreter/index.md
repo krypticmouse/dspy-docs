@@ -22,13 +22,26 @@ Where writing files is unwelcome, turn the cache off with `PythonInterpreter(san
 
 `provide_dspy()` lets sandboxed code `import dspy`, with the host’s dspy source and Pyodide builds of its dependencies. `dspy.Flex` and `dspy.RLM` call it on the interpreters they create. Such an interpreter starts from a snapshot of one that has already imported dspy, which DSPy records once per dspy source, so it starts faster than a plain one. To start interpreters before they are needed, see [`InterpreterPool`](https://dspy.ai/current/api/tools/InterpreterPool/index.md).
 
+## Execution Timeout
+
+By default, code can run forever: a `while True: pass` never returns. `execution_timeout` limits each execution, in seconds. Time spent in host tools and LM calls counts, starting the sandbox doesn’t. In `dspy.Flex`, one execution is the whole `forward()`, so leave room for its LM calls.
+
+```
+rlm = dspy.RLM(
+    "question -> answer",
+    interpreter_factory=lambda: dspy.PythonInterpreter(execution_timeout=60),
+)
+```
+
+At the limit, DSPy stops the sandbox and raises `CodeInterpreterError`, which ends the RLM call. The sandbox’s state is lost. Python cannot stop a host tool that is still running: it finishes in a background thread, and its result is discarded.
+
 ## Execution Instructions
 
 `PythonInterpreter.execution_instructions` describes stable constraints of its Pyodide execution environment. It is class metadata, so code-generating modules can inspect it without starting Deno or allocating an interpreter. `RLM` includes these instructions in its action prompt, which adapters render in the model’s system prompt.
 
 Custom interpreter factories may expose their own `execution_instructions` string. This metadata is optional; a factory without it remains valid and uses RLM’s generic action prompt.
 
-## `dspy.PythonInterpreter(deno_command: list[str] | None = None, enable_read_paths: list[PathLike | str] | None = None, enable_write_paths: list[PathLike | str] | None = None, enable_env_vars: list[str] | None = None, enable_network_access: list[str] | None = None, sync_files: bool = True, tools: dict[str, Callable[..., str]] | None = None, output_fields: list[dict] | None = None, callbacks: list[BaseCallback] | None = None, sandbox_cache: bool | None = None, sandbox_packages: Sequence[str] = ('pillow',))`
+## `dspy.PythonInterpreter(deno_command: list[str] | None = None, enable_read_paths: list[PathLike | str] | None = None, enable_write_paths: list[PathLike | str] | None = None, enable_env_vars: list[str] | None = None, enable_network_access: list[str] | None = None, sync_files: bool = True, tools: dict[str, Callable[..., str]] | None = None, output_fields: list[dict] | None = None, callbacks: list[BaseCallback] | None = None, sandbox_cache: bool | None = None, sandbox_packages: Sequence[str] = ('pillow',), *, execution_timeout: float | None = None)`
 
 Local interpreter for secure Python execution using Deno and Pyodide.
 
@@ -68,6 +81,7 @@ Parameters:
 | `callbacks`             | \`list[BaseCallback]              | None\`                                                                                                                                                                                                                                                                                                                                                                                                                                            | Optional instance-level callback handlers.                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `sandbox_cache`         | \`bool                            | None\`                                                                                                                                                                                                                                                                                                                                                                                                                                            | Whether the interpreter may write DSPy’s sandbox cache in $DSPY_CACHEDIR/sandbox: a byte-compiled copy of Pyodide’s standard library, which interpreters start from about four times faster. With False nothing is written there, and Pyodide starts from its own standard library. A sandbox that imports dspy (provide_dspy) then gets its bundle built in a temporary directory. Defaults to the DSPY_SANDBOX_CACHE environment variable, where 0 turns it off. |
 | `sandbox_packages`      | `Sequence[str]`                   | Packages Pyodide ships (by the names in its package list) that a sandbox with dspy (provide_dspy, as in dspy.RLM and dspy.Flex) gets, with what they need, so its code can import them. The default, Pillow, is what dspy.Image.to_pil() needs. () leaves it out, for a smaller bundle that starts a little faster; images still pass through the sandbox, and to_pil() raises ImportError. Each package makes the sandbox start a little slower. | `('pillow',)`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `execution_timeout`     | \`float                           | None\`                                                                                                                                                                                                                                                                                                                                                                                                                                            | Maximum seconds for one execution, including host tool calls but not the sandbox’s start. A timeout stops the sandbox, so its state is lost. Python cannot stop a running host function, so a tool that is still running finishes in a background thread, and its result is discarded. With a timeout, tools run in threads of their own. Defaults to no limit.                                                                                                    |
 
 Source code in `dspy/primitives/python_interpreter.py`
 
@@ -85,6 +99,8 @@ def __init__(
     callbacks: list[BaseCallback] | None = None,
     sandbox_cache: bool | None = None,
     sandbox_packages: Sequence[str] = ("pillow",),
+    *,
+    execution_timeout: float | None = None,
 ) -> None:
     """
     Args:
@@ -111,9 +127,15 @@ def __init__(
                import them. The default, Pillow, is what ``dspy.Image.to_pil()`` needs. ``()`` leaves it out, for
                a smaller bundle that starts a little faster; images still pass through the sandbox, and
                ``to_pil()`` raises ``ImportError``. Each package makes the sandbox start a little slower.
+        execution_timeout: Maximum seconds for one execution, including host tool calls but not the sandbox's
+               start. A timeout stops the sandbox, so its state is lost. Python cannot stop a running host
+               function, so a tool that is still running finishes in a background thread, and its result is
+               discarded. With a timeout, tools run in threads of their own. Defaults to no limit.
     """
     if isinstance(deno_command, dict):
         raise TypeError("deno_command must be a list of strings, not a dict")
+    if execution_timeout is not None and execution_timeout <= 0:
+        raise ValueError("execution_timeout must be positive or None")
 
     self.enable_read_paths = enable_read_paths or []
     self.enable_write_paths = enable_write_paths or []
@@ -197,6 +219,9 @@ def __init__(
     self._handling_tool_call = False
     self._pending_large_vars = {}
     self._session_ended = False
+    self.execution_timeout = execution_timeout
+    self._deadline: float | None = None  # when the current execution must end
+    self._busy = False  # whether the sandbox still owes a response
 ```
 
 ### Methods:
@@ -225,20 +250,25 @@ def execute(
     code: str,
     variables: dict[str, Any] | None = None,
 ) -> Any:
+    self._check_session_active()
     if self._handling_tool_call:
         raise CodeInterpreterError("PythonInterpreter cannot execute recursively from one of its tools.")
-    self._check_session_active()
     self._check_thread_ownership()
     variables = variables or {}
     code = self._inject_variables(code, variables)
     self._ensure_deno_process()
-    self._mount_files()
-    self._register_tools()
+    if self.execution_timeout is not None:
+        self._deadline = time.monotonic() + self.execution_timeout
+    try:
+        self._mount_files()
+        self._register_tools()
 
-    for name, value in self._pending_large_vars.items():
-        self._inject_large_var(name, value)
+        for name, value in self._pending_large_vars.items():
+            self._inject_large_var(name, value)
 
-    msg = self._exchange("execute", {"code": code}, "during execution", user_execution=True)
+        msg = self._exchange("execute", {"code": code}, "during execution", user_execution=True)
+    finally:
+        self._deadline = None
     if "result" in msg:
         result = msg["result"]
         if not isinstance(result, dict):
@@ -326,10 +356,11 @@ Source code in `dspy/primitives/python_interpreter.py`
 ```
 @with_callbacks
 def shutdown(self) -> None:
-    session_was_active = not self._session_ended
+    # A sandbox that still runs code would not read the request to stop.
+    can_ask = not self._session_ended and not self._busy
     self._session_ended = True
     if self.deno_process and self.deno_process.poll() is None:
-        if session_was_active:
+        if can_ask:
             self.deno_process.stdin.write(_jsonrpc_notification("shutdown") + "\n")
             self.deno_process.stdin.flush()
             self.deno_process.stdin.close()
@@ -370,5 +401,5 @@ def start(self) -> None:
 ```
 
 ```
-  December 17, 2026
+  December 26, 2026
 ```
