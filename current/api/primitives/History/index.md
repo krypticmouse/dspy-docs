@@ -103,6 +103,14 @@ def format(self, adapter: Adapter, signature: type[Signature]) -> list[Message]:
             if tool_calls is not None and tool_calls.tool_call_results is not None
             else None
         )
+        if tool_call_results is not None:
+            tool_call_ids = [tool_call.id for tool_call in tool_calls.tool_calls]
+            result_ids = [result.call_id for result in tool_call_results.tool_call_results]
+            if tool_call_ids != result_ids and Counter(tool_call_ids) == Counter(result_ids):
+                # Tools that ran in parallel can finish in any order. If an ID is missing, keep the recorded order.
+                tool_call_results = _sort_results(tool_calls, tool_call_results)
+                tool_calls = tool_calls.model_copy(update={"tool_call_results": tool_call_results})
+                message = {**message, tool_call_field_name: tool_calls}
 
         # Retain the original reminder for cache-prefix reuse, but not on output-only events.
         user_content = adapter.format_user_message_content(
@@ -124,7 +132,6 @@ def format(self, adapter: Adapter, signature: type[Signature]) -> list[Message]:
             )
 
             if tool_call_results is not None:
-                tool_call_ids = [tool_call.id for tool_call in tool_calls.tool_calls]
                 result_ids = [result.call_id for result in tool_call_results.tool_call_results]
                 if tool_call_ids != result_ids or not all(tool_call_ids):
                     tool_call_results = None
