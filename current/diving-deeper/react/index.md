@@ -106,7 +106,7 @@ ReAct reserves `submit` as an internal tool. Its argument schema is generated fr
 
 ### What happens after each turn and at termination
 
-After executing the calls in a turn, ReAct attaches their results to `ToolCalls` and appends the event to history. If a call successfully invokes `submit`, ReAct returns its typed fields with `termination_reason="submit"`; there is no separate extraction module. Otherwise, it invokes the model again with no duplicate copy of the original inputs.
+After executing the calls in a turn, ReAct attaches their results to `ToolCalls` and appends the event to history. If a call successfully invokes `submit`, ReAct returns its typed fields with `termination_reason="submit"`; there is no separate extraction module. Otherwise, it invokes the model again with no duplicate copy of the original inputs. If another tool call in the same turn failed, ReAct rejects the submission, records the reason as the `submit` result, and gives the model another turn.
 
 If the loop reaches `max_iters`, returns no calls, fails to parse, or exceeds the context window, ReAct makes one final LM call requesting `submit`. With native function calling enabled, it sets `tool_choice` to `submit`, so the provider enforces that choice. In non-native mode, the adapter removes `tool_choice` and requests `submit` through the formatted prompt instead. A successful fallback returns `termination_reason="forced_submit"`. If forced submission fails, ReAct raises rather than returning an incomplete prediction without the declared output fields.
 
@@ -182,4 +182,4 @@ For users of the experimental name, replace `dspy.ReActV2(...)` with `dspy.ReAct
 
 - [`dspy.ReActV2` API reference](https://dspy.ai/current/api/modules/ReActV2/index.md)
 
-  November 4, 2026
+  December 30, 2026

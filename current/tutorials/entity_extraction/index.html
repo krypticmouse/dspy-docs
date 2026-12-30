@@ -179,9 +179,9 @@
 <a id=__codelineno-8-20 name=__codelineno-8-20 href=#__codelineno-8-20></a>    <span class=n>display_table</span><span class=o>=</span><span class=kc>True</span>
 <a id=__codelineno-8-21 name=__codelineno-8-21 href=#__codelineno-8-21></a><span class=p>)</span>
 </code></pre></div> <h2 id=evaluate-initial-extractor>Evaluate Initial Extractor<a class=headerlink href=#evaluate-initial-extractor title="Permanent link">¶</a></h2> <p>Before optimizing our program, we need a baseline evaluation to understand its current performance. This helps us: - Establish a reference point for comparison after optimization. - Identify potential weaknesses in the initial implementation.</p> <p>In this step, we’ll run our <code>people_extractor</code> program on the test set and measure its accuracy using the evaluation framework defined earlier.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-9-1 name=__codelineno-9-1 href=#__codelineno-9-1></a><span class=n>evaluate_correctness</span><span class=p>(</span><span class=n>people_extractor</span><span class=p>,</span> <span class=n>devset</span><span class=o>=</span><span class=n>test_set</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Average Metric: 172.00 / 200 (86.0%): 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 200/200 [00:16&lt;00:00, 11.94it/s]
-
-2024/11/18 21:08:04 INFO dspy.evaluate.evaluate: Average Metric: 172 / 200 (86.0%)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-17-1 name=__codelineno-17-1 href=#__codelineno-17-1></a>Average Metric: 172.00 / 200 (86.0%): 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 200/200 [00:16&lt;00:00, 11.94it/s]
+<a id=__codelineno-17-2 name=__codelineno-17-2 href=#__codelineno-17-2></a>
+<a id=__codelineno-17-3 name=__codelineno-17-3 href=#__codelineno-17-3></a>2024/11/18 21:08:04 INFO dspy.evaluate.evaluate: Average Metric: 172 / 200 (86.0%)
 </code></pre></div> <div> <style scoped>
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
@@ -194,7 +194,7 @@
     .dataframe thead th {
         text-align: right;
     }
-</style> <table border=1 class=dataframe> <thead> <tr style="text-align: right;"> <th></th> <th>tokens</th> <th>expected_extracted_people</th> <th>rationale</th> <th>extracted_people</th> <th>extraction_correctness_metric</th> </tr> </thead> <tbody> <tr> <th>0</th> <td>[SOCCER, -, JAPAN, GET, LUCKY, WIN, ,, CHINA, IN, SURPRISE, DEFEAT...</td> <td>[CHINA]</td> <td>We extracted "JAPAN" and "CHINA" as they refer to specific countri...</td> <td>[JAPAN, CHINA]</td> <td></td> </tr> <tr> <th>1</th> <td>[Nadim, Ladki]</td> <td>[Nadim, Ladki]</td> <td>We extracted the tokens "Nadim" and "Ladki" as they refer to speci...</td> <td>[Nadim, Ladki]</td> <td>✔️ [True]</td> </tr> <tr> <th>2</th> <td>[AL-AIN, ,, United, Arab, Emirates, 1996-12-06]</td> <td>[]</td> <td>There are no tokens referring to specific people in the provided l...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>3</th> <td>[Japan, began, the, defence, of, their, Asian, Cup, title, with, a...</td> <td>[]</td> <td>We did not find any tokens referring to specific people in the pro...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>4</th> <td>[But, China, saw, their, luck, desert, them, in, the, second, matc...</td> <td>[]</td> <td>The extracted tokens referring to specific people are "China" and ...</td> <td>[China, Uzbekistan]</td> <td></td> </tr> <tr> <th>...</th> <td>...</td> <td>...</td> <td>...</td> <td>...</td> <td>...</td> </tr> <tr> <th>195</th> <td>['The', 'Wallabies', 'have', 'their', 'sights', 'set', 'on', 'a', ...</td> <td>[David, Campese]</td> <td>The extracted_people includes "David Campese" as it refers to a sp...</td> <td>[David, Campese]</td> <td>✔️ [True]</td> </tr> <tr> <th>196</th> <td>['The', 'Wallabies', 'currently', 'have', 'no', 'plans', 'to', 'ma...</td> <td>[]</td> <td>The extracted_people includes "Wallabies" as it refers to a specif...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>197</th> <td>['Campese', 'will', 'be', 'up', 'against', 'a', 'familiar', 'foe',...</td> <td>[Campese, Rob, Andrew]</td> <td>The extracted tokens refer to specific people mentioned in the tex...</td> <td>[Campese, Rob, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>198</th> <td>['"', 'Campo', 'has', 'a', 'massive', 'following', 'in', 'this', '...</td> <td>[Campo, Andrew]</td> <td>The extracted tokens referring to specific people include "Campo" ...</td> <td>[Campo, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>199</th> <td>['On', 'tour', ',', 'Australia', 'have', 'won', 'all', 'four', 'te...</td> <td>[]</td> <td>We extracted the names of specific people from the tokenized text....</td> <td>[]</td> <td>✔️ [True]</td> </tr> </tbody> </table> <p>200 rows × 5 columns</p> </div> <div class=highlight><pre><span></span><code>86.0
+</style> <table border=1 class=dataframe> <thead> <tr style="text-align: right;"> <th></th> <th>tokens</th> <th>expected_extracted_people</th> <th>rationale</th> <th>extracted_people</th> <th>extraction_correctness_metric</th> </tr> </thead> <tbody> <tr> <th>0</th> <td>[SOCCER, -, JAPAN, GET, LUCKY, WIN, ,, CHINA, IN, SURPRISE, DEFEAT...</td> <td>[CHINA]</td> <td>We extracted "JAPAN" and "CHINA" as they refer to specific countri...</td> <td>[JAPAN, CHINA]</td> <td></td> </tr> <tr> <th>1</th> <td>[Nadim, Ladki]</td> <td>[Nadim, Ladki]</td> <td>We extracted the tokens "Nadim" and "Ladki" as they refer to speci...</td> <td>[Nadim, Ladki]</td> <td>✔️ [True]</td> </tr> <tr> <th>2</th> <td>[AL-AIN, ,, United, Arab, Emirates, 1996-12-06]</td> <td>[]</td> <td>There are no tokens referring to specific people in the provided l...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>3</th> <td>[Japan, began, the, defence, of, their, Asian, Cup, title, with, a...</td> <td>[]</td> <td>We did not find any tokens referring to specific people in the pro...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>4</th> <td>[But, China, saw, their, luck, desert, them, in, the, second, matc...</td> <td>[]</td> <td>The extracted tokens referring to specific people are "China" and ...</td> <td>[China, Uzbekistan]</td> <td></td> </tr> <tr> <th>...</th> <td>...</td> <td>...</td> <td>...</td> <td>...</td> <td>...</td> </tr> <tr> <th>195</th> <td>['The', 'Wallabies', 'have', 'their', 'sights', 'set', 'on', 'a', ...</td> <td>[David, Campese]</td> <td>The extracted_people includes "David Campese" as it refers to a sp...</td> <td>[David, Campese]</td> <td>✔️ [True]</td> </tr> <tr> <th>196</th> <td>['The', 'Wallabies', 'currently', 'have', 'no', 'plans', 'to', 'ma...</td> <td>[]</td> <td>The extracted_people includes "Wallabies" as it refers to a specif...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>197</th> <td>['Campese', 'will', 'be', 'up', 'against', 'a', 'familiar', 'foe',...</td> <td>[Campese, Rob, Andrew]</td> <td>The extracted tokens refer to specific people mentioned in the tex...</td> <td>[Campese, Rob, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>198</th> <td>['"', 'Campo', 'has', 'a', 'massive', 'following', 'in', 'this', '...</td> <td>[Campo, Andrew]</td> <td>The extracted tokens referring to specific people include "Campo" ...</td> <td>[Campo, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>199</th> <td>['On', 'tour', ',', 'Australia', 'have', 'won', 'all', 'four', 'te...</td> <td>[]</td> <td>We extracted the names of specific people from the tokenized text....</td> <td>[]</td> <td>✔️ [True]</td> </tr> </tbody> </table> <p>200 rows × 5 columns</p> </div> <div class=highlight><pre><span></span><code><a id=__codelineno-18-1 name=__codelineno-18-1 href=#__codelineno-18-1></a>86.0
 </code></pre></div> <details> <summary>Tracking Evaluation Results in MLflow Experiment</summary> <p><br></p> <p>To track and visualize the evaluation results over time, you can record the results in MLflow Experiment.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-10-1 name=__codelineno-10-1 href=#__codelineno-10-1></a><span class=kn>import</span><span class=w> </span><span class=nn>mlflow</span>
 <a id=__codelineno-10-2 name=__codelineno-10-2 href=#__codelineno-10-2></a>
 <a id=__codelineno-10-3 name=__codelineno-10-3 href=#__codelineno-10-3></a><span class=k>with</span> <span class=n>mlflow</span><span class=o>.</span><span class=n>start_run</span><span class=p>(</span><span class=n>run_name</span><span class=o>=</span><span class=s2>"extractor_evaluation"</span><span class=p>):</span>
@@ -231,9 +231,9 @@
 <a id=__codelineno-11-9 name=__codelineno-11-9 href=#__codelineno-11-9></a>    <span class=n>minibatch</span><span class=o>=</span><span class=kc>False</span>
 <a id=__codelineno-11-10 name=__codelineno-11-10 href=#__codelineno-11-10></a><span class=p>)</span>
 </code></pre></div> <h2 id=evaluate-optimized-program>Evaluate Optimized Program<a class=headerlink href=#evaluate-optimized-program title="Permanent link">¶</a></h2> <p>After optimization, we re-evaluate the program on the test set to measure improvements. Comparing the optimized and initial results allows us to: - Quantify the benefits of optimization. - Validate that the program generalizes well to unseen data.</p> <p>In this case, we see that accuracy of the program on the test dataset has improved significantly.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-12-1 name=__codelineno-12-1 href=#__codelineno-12-1></a><span class=n>evaluate_correctness</span><span class=p>(</span><span class=n>optimized_people_extractor</span><span class=p>,</span> <span class=n>devset</span><span class=o>=</span><span class=n>test_set</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Average Metric: 186.00 / 200 (93.0%): 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 200/200 [00:23&lt;00:00,  8.58it/s]
-
-2024/11/18 21:15:00 INFO dspy.evaluate.evaluate: Average Metric: 186 / 200 (93.0%)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-19-1 name=__codelineno-19-1 href=#__codelineno-19-1></a>Average Metric: 186.00 / 200 (93.0%): 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████| 200/200 [00:23&lt;00:00,  8.58it/s]
+<a id=__codelineno-19-2 name=__codelineno-19-2 href=#__codelineno-19-2></a>
+<a id=__codelineno-19-3 name=__codelineno-19-3 href=#__codelineno-19-3></a>2024/11/18 21:15:00 INFO dspy.evaluate.evaluate: Average Metric: 186 / 200 (93.0%)
 </code></pre></div> <div> <style scoped>
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
@@ -246,139 +246,139 @@
     .dataframe thead th {
         text-align: right;
     }
-</style> <table border=1 class=dataframe> <thead> <tr style="text-align: right;"> <th></th> <th>tokens</th> <th>expected_extracted_people</th> <th>rationale</th> <th>extracted_people</th> <th>extraction_correctness_metric</th> </tr> </thead> <tbody> <tr> <th>0</th> <td>[SOCCER, -, JAPAN, GET, LUCKY, WIN, ,, CHINA, IN, SURPRISE, DEFEAT...</td> <td>[CHINA]</td> <td>There are no specific people mentioned in the provided tokens. The...</td> <td>[]</td> <td></td> </tr> <tr> <th>1</th> <td>[Nadim, Ladki]</td> <td>[Nadim, Ladki]</td> <td>The tokens "Nadim Ladki" refer to a specific individual. Both toke...</td> <td>[Nadim, Ladki]</td> <td>✔️ [True]</td> </tr> <tr> <th>2</th> <td>[AL-AIN, ,, United, Arab, Emirates, 1996-12-06]</td> <td>[]</td> <td>There are no tokens referring to specific people in the provided l...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>3</th> <td>[Japan, began, the, defence, of, their, Asian, Cup, title, with, a...</td> <td>[]</td> <td>There are no specific people mentioned in the provided tokens. The...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>4</th> <td>[But, China, saw, their, luck, desert, them, in, the, second, matc...</td> <td>[]</td> <td>There are no tokens referring to specific people in the provided l...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>...</th> <td>...</td> <td>...</td> <td>...</td> <td>...</td> <td>...</td> </tr> <tr> <th>195</th> <td>['The', 'Wallabies', 'have', 'their', 'sights', 'set', 'on', 'a', ...</td> <td>[David, Campese]</td> <td>The extracted tokens refer to a specific person mentioned in the t...</td> <td>[David, Campese]</td> <td>✔️ [True]</td> </tr> <tr> <th>196</th> <td>['The', 'Wallabies', 'currently', 'have', 'no', 'plans', 'to', 'ma...</td> <td>[]</td> <td>There are no specific individuals mentioned in the provided tokens...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>197</th> <td>['Campese', 'will', 'be', 'up', 'against', 'a', 'familiar', 'foe',...</td> <td>[Campese, Rob, Andrew]</td> <td>The tokens include the names "Campese" and "Rob Andrew," both of w...</td> <td>[Campese, Rob, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>198</th> <td>['"', 'Campo', 'has', 'a', 'massive', 'following', 'in', 'this', '...</td> <td>[Campo, Andrew]</td> <td>The extracted tokens refer to specific people mentioned in the tex...</td> <td>[Campo, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>199</th> <td>['On', 'tour', ',', 'Australia', 'have', 'won', 'all', 'four', 'te...</td> <td>[]</td> <td>There are no specific people mentioned in the provided tokens. The...</td> <td>[]</td> <td>✔️ [True]</td> </tr> </tbody> </table> <p>200 rows × 5 columns</p> </div> <div class=highlight><pre><span></span><code>93.0
+</style> <table border=1 class=dataframe> <thead> <tr style="text-align: right;"> <th></th> <th>tokens</th> <th>expected_extracted_people</th> <th>rationale</th> <th>extracted_people</th> <th>extraction_correctness_metric</th> </tr> </thead> <tbody> <tr> <th>0</th> <td>[SOCCER, -, JAPAN, GET, LUCKY, WIN, ,, CHINA, IN, SURPRISE, DEFEAT...</td> <td>[CHINA]</td> <td>There are no specific people mentioned in the provided tokens. The...</td> <td>[]</td> <td></td> </tr> <tr> <th>1</th> <td>[Nadim, Ladki]</td> <td>[Nadim, Ladki]</td> <td>The tokens "Nadim Ladki" refer to a specific individual. Both toke...</td> <td>[Nadim, Ladki]</td> <td>✔️ [True]</td> </tr> <tr> <th>2</th> <td>[AL-AIN, ,, United, Arab, Emirates, 1996-12-06]</td> <td>[]</td> <td>There are no tokens referring to specific people in the provided l...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>3</th> <td>[Japan, began, the, defence, of, their, Asian, Cup, title, with, a...</td> <td>[]</td> <td>There are no specific people mentioned in the provided tokens. The...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>4</th> <td>[But, China, saw, their, luck, desert, them, in, the, second, matc...</td> <td>[]</td> <td>There are no tokens referring to specific people in the provided l...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>...</th> <td>...</td> <td>...</td> <td>...</td> <td>...</td> <td>...</td> </tr> <tr> <th>195</th> <td>['The', 'Wallabies', 'have', 'their', 'sights', 'set', 'on', 'a', ...</td> <td>[David, Campese]</td> <td>The extracted tokens refer to a specific person mentioned in the t...</td> <td>[David, Campese]</td> <td>✔️ [True]</td> </tr> <tr> <th>196</th> <td>['The', 'Wallabies', 'currently', 'have', 'no', 'plans', 'to', 'ma...</td> <td>[]</td> <td>There are no specific individuals mentioned in the provided tokens...</td> <td>[]</td> <td>✔️ [True]</td> </tr> <tr> <th>197</th> <td>['Campese', 'will', 'be', 'up', 'against', 'a', 'familiar', 'foe',...</td> <td>[Campese, Rob, Andrew]</td> <td>The tokens include the names "Campese" and "Rob Andrew," both of w...</td> <td>[Campese, Rob, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>198</th> <td>['"', 'Campo', 'has', 'a', 'massive', 'following', 'in', 'this', '...</td> <td>[Campo, Andrew]</td> <td>The extracted tokens refer to specific people mentioned in the tex...</td> <td>[Campo, Andrew]</td> <td>✔️ [True]</td> </tr> <tr> <th>199</th> <td>['On', 'tour', ',', 'Australia', 'have', 'won', 'all', 'four', 'te...</td> <td>[]</td> <td>There are no specific people mentioned in the provided tokens. The...</td> <td>[]</td> <td>✔️ [True]</td> </tr> </tbody> </table> <p>200 rows × 5 columns</p> </div> <div class=highlight><pre><span></span><code><a id=__codelineno-20-1 name=__codelineno-20-1 href=#__codelineno-20-1></a>93.0
 </code></pre></div> <h2 id=inspect-optimized-programs-prompt>Inspect Optimized Program’s Prompt<a class=headerlink href=#inspect-optimized-programs-prompt title="Permanent link">¶</a></h2> <p>After optimizing the program, we can inspect the history of interactions to see how DSPy has augmented the program’s prompt with few-shot examples. This step demonstrates: - The structure of the prompt used by the program. - How few-shot examples are added to guide the model’s behavior.</p> <p>Use <code>inspect_history(n=1)</code> to view the last interaction and analyze the generated prompt.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-13-1 name=__codelineno-13-1 href=#__codelineno-13-1></a><span class=n>dspy</span><span class=o>.</span><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=o>=</span><span class=mi>1</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>[34m[2024-11-18T21:15:00.584497][0m
-
-[31mSystem message:[0m
-
-Your input fields are:
-1. `tokens` (list[str]): tokenized text
-
-Your output fields are:
-1. `rationale` (str): ${produce the extracted_people}. We ...
-2. `extracted_people` (list[str]): all tokens referring to specific people extracted from the tokenized text
-
-All interactions will be structured in the following way, with the appropriate values filled in.
-
-[[ ## tokens ## ]]
-{tokens}
-
-[[ ## rationale ## ]]
-{rationale}
-
-[[ ## extracted_people ## ]]
-{extracted_people}        # note: the value you produce must be pareseable according to the following JSON schema: {"type": "array", "items": {"type": "string"}}
-
-[[ ## completed ## ]]
-
-In adhering to this structure, your objective is: 
-        In a high-stakes situation where accurate identification of individuals is critical for regulatory compliance and public health communication, extract contiguous tokens referring to specific people from the provided list of string tokens. Ensure that you output each identified individual as separate tokens without combining multiple tokens into a single value. This task is essential for ensuring clarity and accountability in communications pertaining to EU regulations and health matters.
-
-
-[31mUser message:[0m
-
-[[ ## tokens ## ]]
-["He", "said", "further", "scientific", "study", "was", "required", "and", "if", "it", "was", "found", "that", "action", "was", "needed", "it", "should", "be", "taken", "by", "the", "European", "Union", "."]
-
-Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mAssistant message:[0m
-
-[[ ## rationale ## ]]
-There are no specific people mentioned in the provided tokens. The only reference is to the "European Union," which is an organization rather than a specific person. We therefore conclude that there are no extracted people.
-
-[[ ## extracted_people ## ]]
-[]
-
-[[ ## completed ## ]]
-
-
-[31mUser message:[0m
-
-[[ ## tokens ## ]]
-["BRUSSELS", "1996-08-22"]
-
-Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mAssistant message:[0m
-
-[[ ## rationale ## ]]
-There are no tokens referring to specific people in the provided list. We only have a location and a date.
-
-[[ ## extracted_people ## ]]
-[]
-
-[[ ## completed ## ]]
-
-
-[31mUser message:[0m
-
-[[ ## tokens ## ]]
-["Fischler", "proposed", "EU-wide", "measures", "after", "reports", "from", "Britain", "and", "France", "that", "under", "laboratory", "conditions", "sheep", "could", "contract", "Bovine", "Spongiform", "Encephalopathy", "(", "BSE", ")", "--", "mad", "cow", "disease", "."]
-
-Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mAssistant message:[0m
-
-[[ ## rationale ## ]]
-The extracted tokens refer to specific people mentioned in the text. In this case, "Fischler" is the only token that refers to a specific person. We extract this token as it is contiguous and represents an individual involved in the proposed measures.
-
-[[ ## extracted_people ## ]]
-["Fischler"]
-
-[[ ## completed ## ]]
-
-
-[31mUser message:[0m
-
-[[ ## tokens ## ]]
-["Germany", "'s", "representative", "to", "the", "European", "Union", "'s", "veterinary", "committee", "Werner", "Zwingmann", "said", "on", "Wednesday", "consumers", "should", "buy", "sheepmeat", "from", "countries", "other", "than", "Britain", "until", "the", "scientific", "advice", "was", "clearer", "."]
-
-Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mAssistant message:[0m
-
-[[ ## rationale ## ]]
-We extracted the name "Werner Zwingmann" from the tokenized text as it refers to a specific person mentioned in the context of a statement regarding sheepmeat consumption.
-
-[[ ## extracted_people ## ]]
-["Werner", "Zwingmann"]
-
-[[ ## completed ## ]]
-
-
-[31mUser message:[0m
-
-[[ ## tokens ## ]]
-["LONDON", "1996-12-06"]
-
-Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mResponse:[0m
-
-[32m[[ ## rationale ## ]]
-There are no tokens referring to specific people in the provided list. The tokens only include a location and a date.
-
-[[ ## extracted_people ## ]]
-[]
-
-[[ ## completed ## ]][0m
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-21-1 name=__codelineno-21-1 href=#__codelineno-21-1></a>[34m[2024-11-18T21:15:00.584497][0m
+<a id=__codelineno-21-2 name=__codelineno-21-2 href=#__codelineno-21-2></a>
+<a id=__codelineno-21-3 name=__codelineno-21-3 href=#__codelineno-21-3></a>[31mSystem message:[0m
+<a id=__codelineno-21-4 name=__codelineno-21-4 href=#__codelineno-21-4></a>
+<a id=__codelineno-21-5 name=__codelineno-21-5 href=#__codelineno-21-5></a>Your input fields are:
+<a id=__codelineno-21-6 name=__codelineno-21-6 href=#__codelineno-21-6></a>1. `tokens` (list[str]): tokenized text
+<a id=__codelineno-21-7 name=__codelineno-21-7 href=#__codelineno-21-7></a>
+<a id=__codelineno-21-8 name=__codelineno-21-8 href=#__codelineno-21-8></a>Your output fields are:
+<a id=__codelineno-21-9 name=__codelineno-21-9 href=#__codelineno-21-9></a>1. `rationale` (str): ${produce the extracted_people}. We ...
+<a id=__codelineno-21-10 name=__codelineno-21-10 href=#__codelineno-21-10></a>2. `extracted_people` (list[str]): all tokens referring to specific people extracted from the tokenized text
+<a id=__codelineno-21-11 name=__codelineno-21-11 href=#__codelineno-21-11></a>
+<a id=__codelineno-21-12 name=__codelineno-21-12 href=#__codelineno-21-12></a>All interactions will be structured in the following way, with the appropriate values filled in.
+<a id=__codelineno-21-13 name=__codelineno-21-13 href=#__codelineno-21-13></a>
+<a id=__codelineno-21-14 name=__codelineno-21-14 href=#__codelineno-21-14></a>[[ ## tokens ## ]]
+<a id=__codelineno-21-15 name=__codelineno-21-15 href=#__codelineno-21-15></a>{tokens}
+<a id=__codelineno-21-16 name=__codelineno-21-16 href=#__codelineno-21-16></a>
+<a id=__codelineno-21-17 name=__codelineno-21-17 href=#__codelineno-21-17></a>[[ ## rationale ## ]]
+<a id=__codelineno-21-18 name=__codelineno-21-18 href=#__codelineno-21-18></a>{rationale}
+<a id=__codelineno-21-19 name=__codelineno-21-19 href=#__codelineno-21-19></a>
+<a id=__codelineno-21-20 name=__codelineno-21-20 href=#__codelineno-21-20></a>[[ ## extracted_people ## ]]
+<a id=__codelineno-21-21 name=__codelineno-21-21 href=#__codelineno-21-21></a>{extracted_people}        # note: the value you produce must be pareseable according to the following JSON schema: {"type": "array", "items": {"type": "string"}}
+<a id=__codelineno-21-22 name=__codelineno-21-22 href=#__codelineno-21-22></a>
+<a id=__codelineno-21-23 name=__codelineno-21-23 href=#__codelineno-21-23></a>[[ ## completed ## ]]
+<a id=__codelineno-21-24 name=__codelineno-21-24 href=#__codelineno-21-24></a>
+<a id=__codelineno-21-25 name=__codelineno-21-25 href=#__codelineno-21-25></a>In adhering to this structure, your objective is: 
+<a id=__codelineno-21-26 name=__codelineno-21-26 href=#__codelineno-21-26></a>        In a high-stakes situation where accurate identification of individuals is critical for regulatory compliance and public health communication, extract contiguous tokens referring to specific people from the provided list of string tokens. Ensure that you output each identified individual as separate tokens without combining multiple tokens into a single value. This task is essential for ensuring clarity and accountability in communications pertaining to EU regulations and health matters.
+<a id=__codelineno-21-27 name=__codelineno-21-27 href=#__codelineno-21-27></a>
+<a id=__codelineno-21-28 name=__codelineno-21-28 href=#__codelineno-21-28></a>
+<a id=__codelineno-21-29 name=__codelineno-21-29 href=#__codelineno-21-29></a>[31mUser message:[0m
+<a id=__codelineno-21-30 name=__codelineno-21-30 href=#__codelineno-21-30></a>
+<a id=__codelineno-21-31 name=__codelineno-21-31 href=#__codelineno-21-31></a>[[ ## tokens ## ]]
+<a id=__codelineno-21-32 name=__codelineno-21-32 href=#__codelineno-21-32></a>["He", "said", "further", "scientific", "study", "was", "required", "and", "if", "it", "was", "found", "that", "action", "was", "needed", "it", "should", "be", "taken", "by", "the", "European", "Union", "."]
+<a id=__codelineno-21-33 name=__codelineno-21-33 href=#__codelineno-21-33></a>
+<a id=__codelineno-21-34 name=__codelineno-21-34 href=#__codelineno-21-34></a>Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-21-35 name=__codelineno-21-35 href=#__codelineno-21-35></a>
+<a id=__codelineno-21-36 name=__codelineno-21-36 href=#__codelineno-21-36></a>
+<a id=__codelineno-21-37 name=__codelineno-21-37 href=#__codelineno-21-37></a>[31mAssistant message:[0m
+<a id=__codelineno-21-38 name=__codelineno-21-38 href=#__codelineno-21-38></a>
+<a id=__codelineno-21-39 name=__codelineno-21-39 href=#__codelineno-21-39></a>[[ ## rationale ## ]]
+<a id=__codelineno-21-40 name=__codelineno-21-40 href=#__codelineno-21-40></a>There are no specific people mentioned in the provided tokens. The only reference is to the "European Union," which is an organization rather than a specific person. We therefore conclude that there are no extracted people.
+<a id=__codelineno-21-41 name=__codelineno-21-41 href=#__codelineno-21-41></a>
+<a id=__codelineno-21-42 name=__codelineno-21-42 href=#__codelineno-21-42></a>[[ ## extracted_people ## ]]
+<a id=__codelineno-21-43 name=__codelineno-21-43 href=#__codelineno-21-43></a>[]
+<a id=__codelineno-21-44 name=__codelineno-21-44 href=#__codelineno-21-44></a>
+<a id=__codelineno-21-45 name=__codelineno-21-45 href=#__codelineno-21-45></a>[[ ## completed ## ]]
+<a id=__codelineno-21-46 name=__codelineno-21-46 href=#__codelineno-21-46></a>
+<a id=__codelineno-21-47 name=__codelineno-21-47 href=#__codelineno-21-47></a>
+<a id=__codelineno-21-48 name=__codelineno-21-48 href=#__codelineno-21-48></a>[31mUser message:[0m
+<a id=__codelineno-21-49 name=__codelineno-21-49 href=#__codelineno-21-49></a>
+<a id=__codelineno-21-50 name=__codelineno-21-50 href=#__codelineno-21-50></a>[[ ## tokens ## ]]
+<a id=__codelineno-21-51 name=__codelineno-21-51 href=#__codelineno-21-51></a>["BRUSSELS", "1996-08-22"]
+<a id=__codelineno-21-52 name=__codelineno-21-52 href=#__codelineno-21-52></a>
+<a id=__codelineno-21-53 name=__codelineno-21-53 href=#__codelineno-21-53></a>Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-21-54 name=__codelineno-21-54 href=#__codelineno-21-54></a>
+<a id=__codelineno-21-55 name=__codelineno-21-55 href=#__codelineno-21-55></a>
+<a id=__codelineno-21-56 name=__codelineno-21-56 href=#__codelineno-21-56></a>[31mAssistant message:[0m
+<a id=__codelineno-21-57 name=__codelineno-21-57 href=#__codelineno-21-57></a>
+<a id=__codelineno-21-58 name=__codelineno-21-58 href=#__codelineno-21-58></a>[[ ## rationale ## ]]
+<a id=__codelineno-21-59 name=__codelineno-21-59 href=#__codelineno-21-59></a>There are no tokens referring to specific people in the provided list. We only have a location and a date.
+<a id=__codelineno-21-60 name=__codelineno-21-60 href=#__codelineno-21-60></a>
+<a id=__codelineno-21-61 name=__codelineno-21-61 href=#__codelineno-21-61></a>[[ ## extracted_people ## ]]
+<a id=__codelineno-21-62 name=__codelineno-21-62 href=#__codelineno-21-62></a>[]
+<a id=__codelineno-21-63 name=__codelineno-21-63 href=#__codelineno-21-63></a>
+<a id=__codelineno-21-64 name=__codelineno-21-64 href=#__codelineno-21-64></a>[[ ## completed ## ]]
+<a id=__codelineno-21-65 name=__codelineno-21-65 href=#__codelineno-21-65></a>
+<a id=__codelineno-21-66 name=__codelineno-21-66 href=#__codelineno-21-66></a>
+<a id=__codelineno-21-67 name=__codelineno-21-67 href=#__codelineno-21-67></a>[31mUser message:[0m
+<a id=__codelineno-21-68 name=__codelineno-21-68 href=#__codelineno-21-68></a>
+<a id=__codelineno-21-69 name=__codelineno-21-69 href=#__codelineno-21-69></a>[[ ## tokens ## ]]
+<a id=__codelineno-21-70 name=__codelineno-21-70 href=#__codelineno-21-70></a>["Fischler", "proposed", "EU-wide", "measures", "after", "reports", "from", "Britain", "and", "France", "that", "under", "laboratory", "conditions", "sheep", "could", "contract", "Bovine", "Spongiform", "Encephalopathy", "(", "BSE", ")", "--", "mad", "cow", "disease", "."]
+<a id=__codelineno-21-71 name=__codelineno-21-71 href=#__codelineno-21-71></a>
+<a id=__codelineno-21-72 name=__codelineno-21-72 href=#__codelineno-21-72></a>Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-21-73 name=__codelineno-21-73 href=#__codelineno-21-73></a>
+<a id=__codelineno-21-74 name=__codelineno-21-74 href=#__codelineno-21-74></a>
+<a id=__codelineno-21-75 name=__codelineno-21-75 href=#__codelineno-21-75></a>[31mAssistant message:[0m
+<a id=__codelineno-21-76 name=__codelineno-21-76 href=#__codelineno-21-76></a>
+<a id=__codelineno-21-77 name=__codelineno-21-77 href=#__codelineno-21-77></a>[[ ## rationale ## ]]
+<a id=__codelineno-21-78 name=__codelineno-21-78 href=#__codelineno-21-78></a>The extracted tokens refer to specific people mentioned in the text. In this case, "Fischler" is the only token that refers to a specific person. We extract this token as it is contiguous and represents an individual involved in the proposed measures.
+<a id=__codelineno-21-79 name=__codelineno-21-79 href=#__codelineno-21-79></a>
+<a id=__codelineno-21-80 name=__codelineno-21-80 href=#__codelineno-21-80></a>[[ ## extracted_people ## ]]
+<a id=__codelineno-21-81 name=__codelineno-21-81 href=#__codelineno-21-81></a>["Fischler"]
+<a id=__codelineno-21-82 name=__codelineno-21-82 href=#__codelineno-21-82></a>
+<a id=__codelineno-21-83 name=__codelineno-21-83 href=#__codelineno-21-83></a>[[ ## completed ## ]]
+<a id=__codelineno-21-84 name=__codelineno-21-84 href=#__codelineno-21-84></a>
+<a id=__codelineno-21-85 name=__codelineno-21-85 href=#__codelineno-21-85></a>
+<a id=__codelineno-21-86 name=__codelineno-21-86 href=#__codelineno-21-86></a>[31mUser message:[0m
+<a id=__codelineno-21-87 name=__codelineno-21-87 href=#__codelineno-21-87></a>
+<a id=__codelineno-21-88 name=__codelineno-21-88 href=#__codelineno-21-88></a>[[ ## tokens ## ]]
+<a id=__codelineno-21-89 name=__codelineno-21-89 href=#__codelineno-21-89></a>["Germany", "'s", "representative", "to", "the", "European", "Union", "'s", "veterinary", "committee", "Werner", "Zwingmann", "said", "on", "Wednesday", "consumers", "should", "buy", "sheepmeat", "from", "countries", "other", "than", "Britain", "until", "the", "scientific", "advice", "was", "clearer", "."]
+<a id=__codelineno-21-90 name=__codelineno-21-90 href=#__codelineno-21-90></a>
+<a id=__codelineno-21-91 name=__codelineno-21-91 href=#__codelineno-21-91></a>Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-21-92 name=__codelineno-21-92 href=#__codelineno-21-92></a>
+<a id=__codelineno-21-93 name=__codelineno-21-93 href=#__codelineno-21-93></a>
+<a id=__codelineno-21-94 name=__codelineno-21-94 href=#__codelineno-21-94></a>[31mAssistant message:[0m
+<a id=__codelineno-21-95 name=__codelineno-21-95 href=#__codelineno-21-95></a>
+<a id=__codelineno-21-96 name=__codelineno-21-96 href=#__codelineno-21-96></a>[[ ## rationale ## ]]
+<a id=__codelineno-21-97 name=__codelineno-21-97 href=#__codelineno-21-97></a>We extracted the name "Werner Zwingmann" from the tokenized text as it refers to a specific person mentioned in the context of a statement regarding sheepmeat consumption.
+<a id=__codelineno-21-98 name=__codelineno-21-98 href=#__codelineno-21-98></a>
+<a id=__codelineno-21-99 name=__codelineno-21-99 href=#__codelineno-21-99></a>[[ ## extracted_people ## ]]
+<a id=__codelineno-21-100 name=__codelineno-21-100 href=#__codelineno-21-100></a>["Werner", "Zwingmann"]
+<a id=__codelineno-21-101 name=__codelineno-21-101 href=#__codelineno-21-101></a>
+<a id=__codelineno-21-102 name=__codelineno-21-102 href=#__codelineno-21-102></a>[[ ## completed ## ]]
+<a id=__codelineno-21-103 name=__codelineno-21-103 href=#__codelineno-21-103></a>
+<a id=__codelineno-21-104 name=__codelineno-21-104 href=#__codelineno-21-104></a>
+<a id=__codelineno-21-105 name=__codelineno-21-105 href=#__codelineno-21-105></a>[31mUser message:[0m
+<a id=__codelineno-21-106 name=__codelineno-21-106 href=#__codelineno-21-106></a>
+<a id=__codelineno-21-107 name=__codelineno-21-107 href=#__codelineno-21-107></a>[[ ## tokens ## ]]
+<a id=__codelineno-21-108 name=__codelineno-21-108 href=#__codelineno-21-108></a>["LONDON", "1996-12-06"]
+<a id=__codelineno-21-109 name=__codelineno-21-109 href=#__codelineno-21-109></a>
+<a id=__codelineno-21-110 name=__codelineno-21-110 href=#__codelineno-21-110></a>Respond with the corresponding output fields, starting with the field `[[ ## rationale ## ]]`, then `[[ ## extracted_people ## ]]` (must be formatted as a valid Python list[str]), and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-21-111 name=__codelineno-21-111 href=#__codelineno-21-111></a>
+<a id=__codelineno-21-112 name=__codelineno-21-112 href=#__codelineno-21-112></a>
+<a id=__codelineno-21-113 name=__codelineno-21-113 href=#__codelineno-21-113></a>[31mResponse:[0m
+<a id=__codelineno-21-114 name=__codelineno-21-114 href=#__codelineno-21-114></a>
+<a id=__codelineno-21-115 name=__codelineno-21-115 href=#__codelineno-21-115></a>[32m[[ ## rationale ## ]]
+<a id=__codelineno-21-116 name=__codelineno-21-116 href=#__codelineno-21-116></a>There are no tokens referring to specific people in the provided list. The tokens only include a location and a date.
+<a id=__codelineno-21-117 name=__codelineno-21-117 href=#__codelineno-21-117></a>
+<a id=__codelineno-21-118 name=__codelineno-21-118 href=#__codelineno-21-118></a>[[ ## extracted_people ## ]]
+<a id=__codelineno-21-119 name=__codelineno-21-119 href=#__codelineno-21-119></a>[]
+<a id=__codelineno-21-120 name=__codelineno-21-120 href=#__codelineno-21-120></a>
+<a id=__codelineno-21-121 name=__codelineno-21-121 href=#__codelineno-21-121></a>[[ ## completed ## ]][0m
 </code></pre></div> <h2 id=keeping-an-eye-on-cost>Keeping an eye on cost<a class=headerlink href=#keeping-an-eye-on-cost title="Permanent link">¶</a></h2> <p>DSPy allows you to track the cost of your programs. The following code demonstrates how to obtain the cost of all LM calls made by the DSPy extractor program so far.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-14-1 name=__codelineno-14-1 href=#__codelineno-14-1></a><span class=n>cost</span> <span class=o>=</span> <span class=nb>sum</span><span class=p>([</span><span class=n>x</span><span class=p>[</span><span class=s1>'cost'</span><span class=p>]</span> <span class=k>for</span> <span class=n>x</span> <span class=ow>in</span> <span class=n>lm</span><span class=o>.</span><span class=n>history</span> <span class=k>if</span> <span class=n>x</span><span class=p>[</span><span class=s1>'cost'</span><span class=p>]</span> <span class=ow>is</span> <span class=ow>not</span> <span class=kc>None</span><span class=p>])</span>  <span class=c1># known USD estimates from DSPy's bundled pricing metadata; unknown costs are excluded</span>
 <a id=__codelineno-14-2 name=__codelineno-14-2 href=#__codelineno-14-2></a><span class=n>cost</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>0.26362742999999983
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-22-1 name=__codelineno-22-1 href=#__codelineno-22-1></a>0.26362742999999983
 </code></pre></div> <h2 id=saving-and-loading-optimized-programs>Saving and Loading Optimized Programs<a class=headerlink href=#saving-and-loading-optimized-programs title="Permanent link">¶</a></h2> <p>DSPy supports saving and loading programs, enabling you to reuse optimized systems without the need to re-optimize from scratch. This feature is especially useful for deploying your programs in production environments or sharing them with collaborators.</p> <p>In this step, we’ll save the optimized program to a file and demonstrate how to load it back for future use.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-15-1 name=__codelineno-15-1 href=#__codelineno-15-1></a><span class=n>optimized_people_extractor</span><span class=o>.</span><span class=n>save</span><span class=p>(</span><span class=s2>"optimized_extractor.json"</span><span class=p>)</span>
 <a id=__codelineno-15-2 name=__codelineno-15-2 href=#__codelineno-15-2></a>
 <a id=__codelineno-15-3 name=__codelineno-15-3 href=#__codelineno-15-3></a><span class=n>loaded_people_extractor</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>ChainOfThought</span><span class=p>(</span><span class=n>PeopleExtraction</span><span class=p>)</span>
 <a id=__codelineno-15-4 name=__codelineno-15-4 href=#__codelineno-15-4></a><span class=n>loaded_people_extractor</span><span class=o>.</span><span class=n>load</span><span class=p>(</span><span class=s2>"optimized_extractor.json"</span><span class=p>)</span>
 <a id=__codelineno-15-5 name=__codelineno-15-5 href=#__codelineno-15-5></a>
 <a id=__codelineno-15-6 name=__codelineno-15-6 href=#__codelineno-15-6></a><span class=n>loaded_people_extractor</span><span class=p>(</span><span class=n>tokens</span><span class=o>=</span><span class=p>[</span><span class=s2>"Italy"</span><span class=p>,</span> <span class=s2>"recalled"</span><span class=p>,</span> <span class=s2>"Marcello"</span><span class=p>,</span> <span class=s2>"Cuttitta"</span><span class=p>])</span><span class=o>.</span><span class=n>extracted_people</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>['Marcello', 'Cuttitta']
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-23-1 name=__codelineno-23-1 href=#__codelineno-23-1></a>['Marcello', 'Cuttitta']
 </code></pre></div> <details> <summary>Saving programs in MLflow Experiment</summary> <p><br></p> <p>Instead of saving the program to a local file, you can track it in MLflow for better reproducibility and collaboration.</p> <ol> <li><strong>Dependency Management</strong>: MLflow automatically save the frozen environment metadata along with the program to ensure reproducibility.</li> <li><strong>Experiment Tracking</strong>: With MLflow, you can track the program’s performance and cost along with the program itself.</li> <li><strong>Collaboration</strong>: You can share the program and results with your team members by sharing the MLflow experiment.</li> </ol> <p>To save the program in MLflow, run the following code:</p> <div class=highlight><pre><span></span><code><a id=__codelineno-16-1 name=__codelineno-16-1 href=#__codelineno-16-1></a><span class=kn>import</span><span class=w> </span><span class=nn>mlflow</span>
 <a id=__codelineno-16-2 name=__codelineno-16-2 href=#__codelineno-16-2></a>
 <a id=__codelineno-16-3 name=__codelineno-16-3 href=#__codelineno-16-3></a><span class=c1># Start an MLflow Run and save the program</span>

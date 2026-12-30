@@ -73,21 +73,21 @@
 <meta name="twitter:description" content="The framework for programming—rather than prompting—language models.">
 <meta name="twitter:image" content="https://dspy.ai/current/assets/images/social-zensical/e57d916f8d9d4864.png">
 <link rel="stylesheet" href="../../../../_static/dspy-header.css"><script src="../../../../_static/dspy-header.js" defer></script></head> <body dir=ltr data-md-color-scheme=default data-md-color-primary=white data-md-color-accent=black> <input class=md-toggle data-md-toggle=drawer type=checkbox id=__drawer autocomplete=off> <input class=md-toggle data-md-toggle=search type=checkbox id=__search autocomplete=off> <label class=md-overlay for=__drawer aria-hidden=true></label> <div data-md-component=skip> <a href=#__skip class=md-skip> Skip to content </a> </div> <div data-md-component=announce> <aside class=md-banner> <div class="md-banner__inner md-grid md-typeset"> <strong>DSPy.LM improvements:</strong> we've added a typed <code>BaseLM</code> that will become the default interface. <a href=../../../../community/normalized-lm-api-migration/>Read the plan and share feedback</a> </div> </aside> </div> <div data-md-color-scheme=default data-md-component=outdated hidden> </div> <header class=md-header data-md-component=header> <nav class="md-header__inner md-grid" aria-label=Header> <a href=../../../.. title=DSPy class="md-header__button md-logo" aria-label=DSPy data-md-component=logo> <img src=../../../../static/dspy-logo.svg alt=DSPy> </a> <label class="md-header__button md-icon" for=__drawer aria-label=Navigation> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg> </label> <div class=md-header__title data-md-component=header-title> <div class=md-header__ellipsis> <div class=md-header__topic> <span class=md-ellipsis> DSPy </span> </div> <div class=md-header__topic data-md-component=header-topic> <span class=md-ellipsis> Cohort Analysis with RLM + DataFrame </span> </div> </div> </div> <form class=md-header__option data-md-component=palette> <input class=md-option data-md-color-media=none data-md-color-scheme=default data-md-color-primary=white data-md-color-accent=black aria-label="Switch to dark mode" type=radio name=__palette id=__palette_0> <label class="md-header__button md-icon" title="Switch to dark mode" for=__palette_1 hidden> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg> </label> <input class=md-option data-md-color-media=none data-md-color-scheme=slate data-md-color-primary=black data-md-color-accent=lime aria-label="Switch to light mode" type=radio name=__palette id=__palette_1> <label class="md-header__button md-icon" title="Switch to light mode" for=__palette_0 hidden> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg> </label> </form> <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script> <label class="md-header__button md-icon" for=__search aria-label=Search> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg> </label> <div class=md-search data-md-component=search role=dialog aria-label=Search> <button type=button class=md-search__button> Search </button> </div> <div class=md-header__source> <a href=https://github.com/stanfordnlp/dspy title="Go to repository" class=md-source data-md-component=source> <div class="md-source__icon md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill=currentColor d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg> </div> <div class=md-source__repository> stanfordnlp/dspy </div> </a> </div> </nav> </header> <div class=md-container data-md-component=container> <nav class=md-tabs aria-label=Tabs data-md-component=tabs> <div class=md-grid> <ul class=md-tabs__list> <li class=md-tabs__item> <a href=../../../.. class=md-tabs__link> Overview </a> </li> <li class=md-tabs__item> <a href=../../../../getting-started/program-dont-prompt/ class=md-tabs__link> Getting Started </a> </li> <li class=md-tabs__item> <a href=../../../../diving-deeper/signatures-in-depth/ class=md-tabs__link> Diving Deeper </a> </li> <li class=md-tabs__item> <a href=../../../ class=md-tabs__link> Tutorials </a> </li> <li class=md-tabs__item> <a href=../../../../api/ class=md-tabs__link> API Reference </a> </li> <li class=md-tabs__item> <a href=../../../../community/use-cases/ class=md-tabs__link> Community </a> </li> <li class=md-tabs__item> <a href=../../../../faqs/ class=md-tabs__link> FAQ </a> </li> </ul> </div> </nav> <main class=md-main data-md-component=main> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component=sidebar data-md-type=navigation> <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--primary md-nav--lifted" aria-label=Navigation data-md-level=0> <label class=md-nav__title for=__drawer> <a href=../../../.. title=DSPy class="md-nav__button md-logo" aria-label=DSPy data-md-component=logo> <img src=../../../../static/dspy-logo.svg alt=DSPy> </a> DSPy </label> <div class=md-nav__source> <a href=https://github.com/stanfordnlp/dspy title="Go to repository" class=md-source data-md-component=source> <div class="md-source__icon md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill=currentColor d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg> </div> <div class=md-source__repository> stanfordnlp/dspy </div> </a> </div> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../.. class=md-nav__link> <span class=md-ellipsis> Overview </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_2> <label class=md-nav__link for=__nav_2 id=__nav_2_label tabindex=0> <span class=md-ellipsis> Getting Started </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_2_label aria-expanded=false> <label class=md-nav__title for=__nav_2> <span class="md-nav__icon md-icon"></span> Getting Started </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../getting-started/program-dont-prompt/ class=md-nav__link> <span class=md-ellipsis> Program, don't prompt </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/installation/ class=md-nav__link> <span class=md-ellipsis> Setting up DSPy </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/first-program/ class=md-nav__link> <span class=md-ellipsis> Your first program </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/expanding-signatures/ class=md-nav__link> <span class=md-ellipsis> Expanding signatures </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/class-based-signatures/ class=md-nav__link> <span class=md-ellipsis> Class-based signatures </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/changing-modules/ class=md-nav__link> <span class=md-ellipsis> Changing modules </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/react-and-tools/ class=md-nav__link> <span class=md-ellipsis> Tools with ReAct </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/composing-modules/ class=md-nav__link> <span class=md-ellipsis> Composing modules </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/metrics/ class=md-nav__link> <span class=md-ellipsis> Metrics </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/gepa-optimization/ class=md-nav__link> <span class=md-ellipsis> GEPA optimization </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/saving-and-loading/ class=md-nav__link> <span class=md-ellipsis> Saving and loading </span> </a> </li> <li class=md-nav__item> <a href=../../../../getting-started/where-to-go-next/ class=md-nav__link> <span class=md-ellipsis> Where to go next </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_3> <label class=md-nav__link for=__nav_3 id=__nav_3_label tabindex=0> <span class=md-ellipsis> Diving Deeper </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_3_label aria-expanded=false> <label class=md-nav__title for=__nav_3> <span class="md-nav__icon md-icon"></span> Diving Deeper </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../diving-deeper/signatures-in-depth/ class=md-nav__link> <span class=md-ellipsis> Signatures in depth </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/modules/ class=md-nav__link> <span class=md-ellipsis> Modules: composing your own </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/built-in-module-variants/ class=md-nav__link> <span class=md-ellipsis> Built-in module variants </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/rlm/ class=md-nav__link> <span class=md-ellipsis> RLM: exploring large contexts with code </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/flex/ class=md-nav__link> <span class=md-ellipsis> Flex: optimizable module code </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/tools/ class=md-nav__link> <span class=md-ellipsis> Tools and MCP </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/react/ class=md-nav__link> <span class=md-ellipsis> ReAct </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/metrics-and-evaluation/ class=md-nav__link> <span class=md-ellipsis> Metrics and evaluation </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/choosing-an-optimizer/ class=md-nav__link> <span class=md-ellipsis> Optimizers: choosing one </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/gepa-in-depth/ class=md-nav__link> <span class=md-ellipsis> GEPA in depth </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/bootstrap-fewshot-family/ class=md-nav__link> <span class=md-ellipsis> BootstrapFewShot family </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/adapters/ class=md-nav__link> <span class=md-ellipsis> Adapters: how signatures become prompts </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/settings-and-context/ class=md-nav__link> <span class=md-ellipsis> Settings and context() </span> </a> </li> <li class=md-nav__item> <a href=../../../../diving-deeper/saving-and-loading/ class=md-nav__link> <span class=md-ellipsis> Saving and loading </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4> <div class="md-nav__link md-nav__container"> <a href=../../../ class="md-nav__link "> <span class=md-ellipsis> Tutorials </span> </a> <label class="md-nav__link " for=__nav_4 id=__nav_4_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_4_label aria-expanded=false> <label class=md-nav__title for=__nav_4> <span class="md-nav__icon md-icon"></span> Tutorials </label> <ul class=md-nav__list data-md-scrollfix> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4_2> <div class="md-nav__link md-nav__container"> <a href=../../../build_ai_program/ class="md-nav__link "> <span class=md-ellipsis> Build AI Programs with DSPy </span> </a> <label class="md-nav__link " for=__nav_4_2 id=__nav_4_2_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_2_label aria-expanded=false> <label class=md-nav__title for=__nav_4_2> <span class="md-nav__icon md-icon"></span> Build AI Programs with DSPy </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../conversation_history/ class=md-nav__link> <span class=md-ellipsis> Managing Conversation History </span> </a> </li> <li class=md-nav__item> <a href=../../../customer_service_agent/ class=md-nav__link> <span class=md-ellipsis> Building AI Agents with DSPy </span> </a> </li> <li class=md-nav__item> <a href=../../../custom_module/ class=md-nav__link> <span class=md-ellipsis> Building AI Applications by Customizing DSPy Modules </span> </a> </li> <li class=md-nav__item> <a href=../../../rag/ class=md-nav__link> <span class=md-ellipsis> Retrieval-Augmented Generation (RAG) </span> </a> </li> <li class=md-nav__item> <a href=../../../agents/ class=md-nav__link> <span class=md-ellipsis> Building RAG as Agent </span> </a> </li> <li class=md-nav__item> <a href=../../../entity_extraction/ class=md-nav__link> <span class=md-ellipsis> Entity Extraction </span> </a> </li> <li class=md-nav__item> <a href=../../../classification/ class=md-nav__link> <span class=md-ellipsis> Classification </span> </a> </li> <li class=md-nav__item> <a href=../../../jev_decisions/ class=md-nav__link> <span class=md-ellipsis> Decision-Making with Jev Types </span> </a> </li> <li class=md-nav__item> <a href=../../../multihop_search/ class=md-nav__link> <span class=md-ellipsis> Multi-Hop RAG </span> </a> </li> <li class=md-nav__item> <a href=../../../papillon/ class=md-nav__link> <span class=md-ellipsis> Privacy-Conscious Delegation </span> </a> </li> <li class=md-nav__item> <a href=../../../image_generation_prompting/ class=md-nav__link> <span class=md-ellipsis> Image Generation Prompt iteration </span> </a> </li> <li class=md-nav__item> <a href=../../../audio/ class=md-nav__link> <span class=md-ellipsis> Audio </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4_3> <div class="md-nav__link md-nav__container"> <a href=../../../optimize_ai_program/ class="md-nav__link "> <span class=md-ellipsis> Optimize AI Programs with DSPy </span> </a> <label class="md-nav__link " for=__nav_4_3 id=__nav_4_3_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_3_label aria-expanded=false> <label class=md-nav__title for=__nav_4_3> <span class="md-nav__icon md-icon"></span> Optimize AI Programs with DSPy </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../math/ class=md-nav__link> <span class=md-ellipsis> Math Reasoning </span> </a> </li> <li class=md-nav__item> <a href=../../../classification_finetuning/ class=md-nav__link> <span class=md-ellipsis> Classification Finetuning </span> </a> </li> <li class=md-nav__item> <a href=../../../tool_use/ class=md-nav__link> <span class=md-ellipsis> Advanced Tool Use </span> </a> </li> <li class=md-nav__item> <a href=../../../games/ class=md-nav__link> <span class=md-ellipsis> Finetuning Agents </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4_4> <div class="md-nav__link md-nav__container"> <a href=../../../gepa_ai_program/ class="md-nav__link "> <span class=md-ellipsis> Reflective Prompt Evolution with dspy.GEPA </span> </a> <label class="md-nav__link " for=__nav_4_4 id=__nav_4_4_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_4_label aria-expanded=false> <label class=md-nav__title for=__nav_4_4> <span class="md-nav__icon md-icon"></span> Reflective Prompt Evolution with dspy.GEPA </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../gepa_aime/ class=md-nav__link> <span class=md-ellipsis> GEPA for AIME (Math) </span> </a> </li> <li class=md-nav__item> <a href=../../../gepa_facilitysupportanalyzer/ class=md-nav__link> <span class=md-ellipsis> GEPA for Structured Information Extraction for Enterprise Tasks </span> </a> </li> <li class=md-nav__item> <a href=../../../gepa_papillon/ class=md-nav__link> <span class=md-ellipsis> GEPA for Privacy-Conscious Delegation </span> </a> </li> <li class=md-nav__item> <a href=../../../gepa_trusted_monitor/ class=md-nav__link> <span class=md-ellipsis> GEPA for Code Backdoor Classification (AI control) </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4_5> <div class="md-nav__link md-nav__container"> <a href=../../../rl_ai_program/ class="md-nav__link "> <span class=md-ellipsis> Experimental RL Optimization for DSPy </span> </a> <label class="md-nav__link " for=__nav_4_5 id=__nav_4_5_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_5_label aria-expanded=false> <label class=md-nav__title for=__nav_4_5> <span class="md-nav__icon md-icon"></span> Experimental RL Optimization for DSPy </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../rl_papillon/ class=md-nav__link> <span class=md-ellipsis> RL for Privacy-Conscious Delegation </span> </a> </li> <li class=md-nav__item> <a href=../../../rl_multihop/ class=md-nav__link> <span class=md-ellipsis> RL for Multi-Hop Research </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4_6> <div class="md-nav__link md-nav__container"> <a href=../../../core_development/ class="md-nav__link "> <span class=md-ellipsis> Tools, Development, and Deployment </span> </a> <label class="md-nav__link " for=__nav_4_6 id=__nav_4_6_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_6_label aria-expanded=false> <label class=md-nav__title for=__nav_4_6> <span class="md-nav__icon md-icon"></span> Tools, Development, and Deployment </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../mcp/ class=md-nav__link> <span class=md-ellipsis> Use MCP in DSPy </span> </a> </li> <li class=md-nav__item> <a href=../../../custom_lm_engines/ class=md-nav__link> <span class=md-ellipsis> Custom LM Engines </span> </a> </li> <li class=md-nav__item> <a href=../../../output_refinement/best-of-n-and-refine/ class=md-nav__link> <span class=md-ellipsis> Output Refinement </span> </a> </li> <li class=md-nav__item> <a href=../../../saving/ class=md-nav__link> <span class=md-ellipsis> Saving and Loading </span> </a> </li> <li class=md-nav__item> <a href=../../../cache/ class=md-nav__link> <span class=md-ellipsis> Cache </span> </a> </li> <li class=md-nav__item> <a href=../../../deployment/ class=md-nav__link> <span class=md-ellipsis> Deployment </span> </a> </li> <li class=md-nav__item> <a href=../../../observability/ class=md-nav__link> <span class=md-ellipsis> Debugging &amp; Observability </span> </a> </li> <li class=md-nav__item> <a href=../../../optimizer_tracking/ class=md-nav__link> <span class=md-ellipsis> Tracking DSPy Optimizers </span> </a> </li> <li class=md-nav__item> <a href=../../../streaming/ class=md-nav__link> <span class=md-ellipsis> Streaming </span> </a> </li> <li class=md-nav__item> <a href=../../../async/ class=md-nav__link> <span class=md-ellipsis> Async </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_4_7> <div class="md-nav__link md-nav__container"> <a href=../../../real_world_examples/ class="md-nav__link "> <span class=md-ellipsis> Real-World Examples </span> </a> <label class="md-nav__link " for=__nav_4_7 id=__nav_4_7_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_4_7_label aria-expanded=false> <label class=md-nav__title for=__nav_4_7> <span class="md-nav__icon md-icon"></span> Real-World Examples </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../llms_txt_generation/ class=md-nav__link> <span class=md-ellipsis> Generating llms.txt </span> </a> </li> <li class=md-nav__item> <a href=../../../mem0_react_agent/ class=md-nav__link> <span class=md-ellipsis> Memory-Enabled ReAct Agents </span> </a> </li> <li class=md-nav__item> <a href=../../../yahoo_finance_react/ class=md-nav__link> <span class=md-ellipsis> Financial Analysis with Yahoo Finance </span> </a> </li> <li class=md-nav__item> <a href=../../../email_extraction/ class=md-nav__link> <span class=md-ellipsis> Email Information Extraction </span> </a> </li> <li class=md-nav__item> <a href=../../../sample_code_generation/ class=md-nav__link> <span class=md-ellipsis> Code Generation for Unfamiliar Libraries </span> </a> </li> <li class=md-nav__item> <a href=../../../ai_text_game/ class=md-nav__link> <span class=md-ellipsis> Building a Creative Text-Based AI Game </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5> <div class="md-nav__link md-nav__container"> <a href=../../../../api/ class="md-nav__link "> <span class=md-ellipsis> API Reference </span> </a> <label class="md-nav__link " for=__nav_5 id=__nav_5_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_5_label aria-expanded=false> <label class=md-nav__title for=__nav_5> <span class="md-nav__icon md-icon"></span> API Reference </label> <ul class=md-nav__list data-md-scrollfix> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_2> <div class="md-nav__link md-nav__container"> <a href=../../../../api/adapters/ class="md-nav__link "> <span class=md-ellipsis> Adapters </span> </a> <label class="md-nav__link " for=__nav_5_2 id=__nav_5_2_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_2_label aria-expanded=false> <label class=md-nav__title for=__nav_5_2> <span class="md-nav__icon md-icon"></span> Adapters </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/adapters/Adapter/ class=md-nav__link> <span class=md-ellipsis> Adapter </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/adapters/ChatAdapter/ class=md-nav__link> <span class=md-ellipsis> ChatAdapter </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/adapters/XMLAdapter/ class=md-nav__link> <span class=md-ellipsis> XMLAdapter </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/adapters/JSONAdapter/ class=md-nav__link> <span class=md-ellipsis> JSONAdapter </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_3> <div class="md-nav__link md-nav__container"> <a href=../../../../api/evaluation/ class="md-nav__link "> <span class=md-ellipsis> Evaluation </span> </a> <label class="md-nav__link " for=__nav_5_3 id=__nav_5_3_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_3_label aria-expanded=false> <label class=md-nav__title for=__nav_5_3> <span class="md-nav__icon md-icon"></span> Evaluation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/evaluation/CompleteAndGrounded/ class=md-nav__link> <span class=md-ellipsis> CompleteAndGrounded </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/evaluation/Evaluate/ class=md-nav__link> <span class=md-ellipsis> Evaluate </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/evaluation/EvaluationResult/ class=md-nav__link> <span class=md-ellipsis> EvaluationResult </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/evaluation/SemanticF1/ class=md-nav__link> <span class=md-ellipsis> SemanticF1 </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/evaluation/answer_exact_match/ class=md-nav__link> <span class=md-ellipsis> answer_exact_match </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/evaluation/answer_passage_match/ class=md-nav__link> <span class=md-ellipsis> answer_passage_match </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_4> <div class="md-nav__link md-nav__container"> <a href=../../../../api/experimental/ class="md-nav__link "> <span class=md-ellipsis> Experimental </span> </a> <label class="md-nav__link " for=__nav_5_4 id=__nav_5_4_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_4_label aria-expanded=false> <label class=md-nav__title for=__nav_5_4> <span class="md-nav__icon md-icon"></span> Experimental </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/experimental/Citations/ class=md-nav__link> <span class=md-ellipsis> Citations </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/experimental/DecisionTypes/ class=md-nav__link> <span class=md-ellipsis> Decision types and System One models </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/experimental/Document/ class=md-nav__link> <span class=md-ellipsis> Document </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/experimental/ReAnchor/ class=md-nav__link> <span class=md-ellipsis> ReAnchor </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_5> <div class="md-nav__link md-nav__container"> <a href=../../../../api/models/ class="md-nav__link "> <span class=md-ellipsis> Models </span> </a> <label class="md-nav__link " for=__nav_5_5 id=__nav_5_5_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_5_label aria-expanded=false> <label class=md-nav__title for=__nav_5_5> <span class="md-nav__icon md-icon"></span> Models </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/models/BaseLM/ class=md-nav__link> <span class=md-ellipsis> BaseLM </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/models/Embedder/ class=md-nav__link> <span class=md-ellipsis> Embedder </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/models/LM/ class=md-nav__link> <span class=md-ellipsis> LM </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_6> <div class="md-nav__link md-nav__container"> <a href=../../../../api/modules/ class="md-nav__link "> <span class=md-ellipsis> Modules </span> </a> <label class="md-nav__link " for=__nav_5_6 id=__nav_5_6_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_6_label aria-expanded=false> <label class=md-nav__title for=__nav_5_6> <span class="md-nav__icon md-icon"></span> Modules </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/modules/BestOfN/ class=md-nav__link> <span class=md-ellipsis> BestOfN </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/ChainOfThought/ class=md-nav__link> <span class=md-ellipsis> ChainOfThought </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/Flex/ class=md-nav__link> <span class=md-ellipsis> Flex </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/Module/ class=md-nav__link> <span class=md-ellipsis> Module </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/MultiChainComparison/ class=md-nav__link> <span class=md-ellipsis> MultiChainComparison </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/Parallel/ class=md-nav__link> <span class=md-ellipsis> Parallel </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/Predict/ class=md-nav__link> <span class=md-ellipsis> Predict </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/ReAct/ class=md-nav__link> <span class=md-ellipsis> ReAct </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/ReActV2/ class=md-nav__link> <span class=md-ellipsis> ReActV2 (deprecated) </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/Refine/ class=md-nav__link> <span class=md-ellipsis> Refine </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/modules/RLM/ class=md-nav__link> <span class=md-ellipsis> RLM </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_7> <div class="md-nav__link md-nav__container"> <a href=../../../../api/optimizers/ class="md-nav__link "> <span class=md-ellipsis> Optimizers </span> </a> <label class="md-nav__link " for=__nav_5_7 id=__nav_5_7_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_7_label aria-expanded=false> <label class=md-nav__title for=__nav_5_7> <span class="md-nav__icon md-icon"></span> Optimizers </label> <ul class=md-nav__list data-md-scrollfix> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_7_2> <label class=md-nav__link for=__nav_5_7_2 id=__nav_5_7_2_label tabindex=0> <span class=md-ellipsis> GEPA </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=3 aria-labelledby=__nav_5_7_2_label aria-expanded=false> <label class=md-nav__title for=__nav_5_7_2> <span class="md-nav__icon md-icon"></span> GEPA </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/optimizers/GEPA/overview/ class=md-nav__link> <span class=md-ellipsis> 1. GEPA Overview </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/GEPA/GEPA_Advanced/ class=md-nav__link> <span class=md-ellipsis> 2. GEPA Advanced </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/BetterTogether/ class=md-nav__link> <span class=md-ellipsis> BetterTogether </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/BootstrapFewShot/ class=md-nav__link> <span class=md-ellipsis> BootstrapFewShot </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/BootstrapFewShotWithRandomSearch/ class=md-nav__link> <span class=md-ellipsis> BootstrapFewShotWithRandomSearch </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/BootstrapFinetune/ class=md-nav__link> <span class=md-ellipsis> BootstrapFinetune </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/BootstrapRS/ class=md-nav__link> <span class=md-ellipsis> BootstrapRS </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/COPRO/ class=md-nav__link> <span class=md-ellipsis> COPRO </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/Ensemble/ class=md-nav__link> <span class=md-ellipsis> Ensemble </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/InferRules/ class=md-nav__link> <span class=md-ellipsis> InferRules </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/KNN/ class=md-nav__link> <span class=md-ellipsis> KNN </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/KNNFewShot/ class=md-nav__link> <span class=md-ellipsis> KNNFewShot </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/LabeledFewShot/ class=md-nav__link> <span class=md-ellipsis> LabeledFewShot </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/MIPROv2/ class=md-nav__link> <span class=md-ellipsis> MIPROv2 </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/optimizers/SIMBA/ class=md-nav__link> <span class=md-ellipsis> SIMBA </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_8> <div class="md-nav__link md-nav__container"> <a href=../../../../api/primitives/ class="md-nav__link "> <span class=md-ellipsis> Primitives </span> </a> <label class="md-nav__link " for=__nav_5_8 id=__nav_5_8_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_8_label aria-expanded=false> <label class=md-nav__title for=__nav_5_8> <span class="md-nav__icon md-icon"></span> Primitives </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/primitives/Audio/ class=md-nav__link> <span class=md-ellipsis> Audio </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/BoundingBox/ class=md-nav__link> <span class=md-ellipsis> BoundingBox </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/Code/ class=md-nav__link> <span class=md-ellipsis> Code </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/Example/ class=md-nav__link> <span class=md-ellipsis> Example </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/History/ class=md-nav__link> <span class=md-ellipsis> History </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/Image/ class=md-nav__link> <span class=md-ellipsis> Image </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/Prediction/ class=md-nav__link> <span class=md-ellipsis> Prediction </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/Tool/ class=md-nav__link> <span class=md-ellipsis> Tool </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/primitives/ToolCalls/ class=md-nav__link> <span class=md-ellipsis> ToolCalls </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_9> <div class="md-nav__link md-nav__container"> <a href=../../../../api/signatures/ class="md-nav__link "> <span class=md-ellipsis> Signatures </span> </a> <label class="md-nav__link " for=__nav_5_9 id=__nav_5_9_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_9_label aria-expanded=false> <label class=md-nav__title for=__nav_5_9> <span class="md-nav__icon md-icon"></span> Signatures </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/signatures/InputField/ class=md-nav__link> <span class=md-ellipsis> InputField </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/signatures/OutputField/ class=md-nav__link> <span class=md-ellipsis> OutputField </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/signatures/Signature/ class=md-nav__link> <span class=md-ellipsis> Signature </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_10> <div class="md-nav__link md-nav__container"> <a href=../../../../api/tools/ class="md-nav__link "> <span class=md-ellipsis> Tools </span> </a> <label class="md-nav__link " for=__nav_5_10 id=__nav_5_10_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_10_label aria-expanded=false> <label class=md-nav__title for=__nav_5_10> <span class="md-nav__icon md-icon"></span> Tools </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/tools/ColBERTv2/ class=md-nav__link> <span class=md-ellipsis> ColBERTv2 </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/tools/Embeddings/ class=md-nav__link> <span class=md-ellipsis> Embeddings </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/tools/InterpreterPool/ class=md-nav__link> <span class=md-ellipsis> InterpreterPool </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/tools/LocalInterpreter/ class=md-nav__link> <span class=md-ellipsis> LocalInterpreter </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/tools/PythonInterpreter/ class=md-nav__link> <span class=md-ellipsis> PythonInterpreter </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_5_11> <div class="md-nav__link md-nav__container"> <a href=../../../../api/utils/ class="md-nav__link "> <span class=md-ellipsis> Utils </span> </a> <label class="md-nav__link " for=__nav_5_11 id=__nav_5_11_label tabindex=0> <span class="md-nav__icon md-icon"></span> </label> </div> <nav class=md-nav data-md-level=2 aria-labelledby=__nav_5_11_label aria-expanded=false> <label class=md-nav__title for=__nav_5_11> <span class="md-nav__icon md-icon"></span> Utils </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../api/utils/Errors/ class=md-nav__link> <span class=md-ellipsis> Errors </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/configure/ class=md-nav__link> <span class=md-ellipsis> configure </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/context/ class=md-nav__link> <span class=md-ellipsis> context </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/StatusMessage/ class=md-nav__link> <span class=md-ellipsis> StatusMessage </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/StatusMessageProvider/ class=md-nav__link> <span class=md-ellipsis> StatusMessageProvider </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/StreamListener/ class=md-nav__link> <span class=md-ellipsis> StreamListener </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/asyncify/ class=md-nav__link> <span class=md-ellipsis> asyncify </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/configure_cache/ class=md-nav__link> <span class=md-ellipsis> configure_cache </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/disable_litellm_logging/ class=md-nav__link> <span class=md-ellipsis> disable_litellm_logging </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/disable_logging/ class=md-nav__link> <span class=md-ellipsis> disable_logging </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/enable_litellm_logging/ class=md-nav__link> <span class=md-ellipsis> enable_litellm_logging </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/enable_logging/ class=md-nav__link> <span class=md-ellipsis> enable_logging </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/inspect_history/ class=md-nav__link> <span class=md-ellipsis> inspect_history </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/load/ class=md-nav__link> <span class=md-ellipsis> load </span> </a> </li> <li class=md-nav__item> <a href=../../../../api/utils/streamify/ class=md-nav__link> <span class=md-ellipsis> streamify </span> </a> </li> </ul> </nav> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_6> <label class=md-nav__link for=__nav_6 id=__nav_6_label tabindex=0> <span class=md-ellipsis> Community </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_6_label aria-expanded=false> <label class=md-nav__title for=__nav_6> <span class="md-nav__icon md-icon"></span> Community </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../community/use-cases/ class=md-nav__link> <span class=md-ellipsis> Use Cases </span> </a> </li> <li class=md-nav__item> <a href=../../../../community/built-with-dspy/ class=md-nav__link> <span class=md-ellipsis> Built with DSPy </span> </a> </li> <li class=md-nav__item> <a href=../../../../community/community-resources/ class=md-nav__link> <span class=md-ellipsis> Resources </span> </a> </li> <li class=md-nav__item> <a href=../../../../community/how-to-contribute/ class=md-nav__link> <span class=md-ellipsis> Contributing </span> </a> </li> <li class=md-nav__item> <a href=../../../../community/upgrading-to-3-5/ class=md-nav__link> <span class=md-ellipsis> Upgrading to 3.5 </span> </a> </li> <li class=md-nav__item> <a href=../../../../community/normalized-lm-api-migration/ class=md-nav__link> <span class=md-ellipsis> The LM Contract (lm15) </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type=checkbox id=__nav_7> <label class=md-nav__link for=__nav_7 id=__nav_7_label tabindex=0> <span class=md-ellipsis> FAQ </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_7_label aria-expanded=false> <label class=md-nav__title for=__nav_7> <span class="md-nav__icon md-icon"></span> FAQ </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../../../../faqs/ class=md-nav__link> <span class=md-ellipsis> FAQ </span> </a> </li> <li class=md-nav__item> <a href=../../../../cheatsheet/ class=md-nav__link> <span class=md-ellipsis> Cheatsheet </span> </a> </li> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class="md-sidebar md-sidebar--secondary" data-md-component=sidebar data-md-type=toc> <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--secondary" aria-label="On this page"> <label class=md-nav__title for=__toc> <span class="md-nav__icon md-icon"></span> On this page </label> <ul class=md-nav__list data-md-component=toc data-md-scrollfix> <li class=md-nav__item> <a href=#1-generate-the-dataset class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 1. Generate the dataset </span> </span> </a> </li> <li class=md-nav__item> <a href=#2-imports-and-setup class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 2. Imports and setup </span> </span> </a> </li> <li class=md-nav__item> <a href=#3-load-and-inspect-the-data class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 3. Load and inspect the data </span> </span> </a> </li> <li class=md-nav__item> <a href=#4-wrap-dataframes-for-rlm-sandbox-injection class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 4. Wrap DataFrames for RLM sandbox injection </span> </span> </a> </li> <li class=md-nav__item> <a href=#5-define-the-signature class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 5. Define the signature </span> </span> </a> </li> <li class=md-nav__item> <a href=#6-configure-the-lm-and-run class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 6. Configure the LM and run </span> </span> </a> </li> <li class=md-nav__item> <a href=#7-results class=md-nav__link> <span class=md-ellipsis> <span class=md-typeset> 7. Results </span> </span> </a> </li> </ul> </nav> </div> </div> </div> <div class=md-content data-md-component=content> <article class="md-content__inner md-typeset"> <a id=__skip tabindex=-1></a> <h1 id=cohort-analysis-with-rlm-dataframe>Cohort Analysis with RLM + DataFrame<a class=headerlink href=#cohort-analysis-with-rlm-dataframe title="Permanent link">¶</a></h1> <p>This notebook demonstrates how to pass large DataFrames to a DSPy RLM (Recursive Language Model) for iterative data analysis.</p> <p>We’ll give the RLM three DataFrames from a SaaS product — users, events, and subscriptions — and ask it to investigate why retention is dropping. The RLM will iteratively explore the data, writing and executing Python code in a sandbox, until it identifies the root cause.</p> <p><strong>Expected findings:</strong> - Overall churn rate: ~23-25% - Worst channel: <code>paid_campaign_x</code> (~45% churn vs ~15% organic) - Key insight: churned users from <code>paid_campaign_x</code> never use <code>advanced_reports</code> — early usage of that feature is an activation signal</p> <p><strong>Prerequisites:</strong> 1. Run <code>generate_cohort_data.py</code> to create the parquet files 2. Set your LLM API key (e.g. <code>OPENAI_API_KEY</code> or <code>ANTHROPIC_API_KEY</code>)</p> <h2 id=1-generate-the-dataset>1. Generate the dataset<a class=headerlink href=#1-generate-the-dataset title="Permanent link">¶</a></h2> <p>Run <code>generate_cohort_data.py</code> to create three parquet files with embedded bias signals. You only need to do this once.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-0-1 name=__codelineno-0-1 href=#__codelineno-0-1></a><span class=err>!</span><span class=n>python</span> <span class=n>generate_cohort_data</span><span class=o>.</span><span class=n>py</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Generating users...
-Generating subscriptions...
-Generating events...
-
-Dataset stats:
-  Users:             10,000 rows
-  Subscriptions:     10,000 rows
-  Events:           250,918 rows
-  Total memory:        16.3 MB
-
-Embedded signal:
-  paid_campaign_x churn rate: 45%
-  organic churn rate:         16%
-
-Saved to: users.parquet, subscriptions.parquet, events.parquet
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-17-1 name=__codelineno-17-1 href=#__codelineno-17-1></a>Generating users...
+<a id=__codelineno-17-2 name=__codelineno-17-2 href=#__codelineno-17-2></a>Generating subscriptions...
+<a id=__codelineno-17-3 name=__codelineno-17-3 href=#__codelineno-17-3></a>Generating events...
+<a id=__codelineno-17-4 name=__codelineno-17-4 href=#__codelineno-17-4></a>
+<a id=__codelineno-17-5 name=__codelineno-17-5 href=#__codelineno-17-5></a>Dataset stats:
+<a id=__codelineno-17-6 name=__codelineno-17-6 href=#__codelineno-17-6></a>  Users:             10,000 rows
+<a id=__codelineno-17-7 name=__codelineno-17-7 href=#__codelineno-17-7></a>  Subscriptions:     10,000 rows
+<a id=__codelineno-17-8 name=__codelineno-17-8 href=#__codelineno-17-8></a>  Events:           250,918 rows
+<a id=__codelineno-17-9 name=__codelineno-17-9 href=#__codelineno-17-9></a>  Total memory:        16.3 MB
+<a id=__codelineno-17-10 name=__codelineno-17-10 href=#__codelineno-17-10></a>
+<a id=__codelineno-17-11 name=__codelineno-17-11 href=#__codelineno-17-11></a>Embedded signal:
+<a id=__codelineno-17-12 name=__codelineno-17-12 href=#__codelineno-17-12></a>  paid_campaign_x churn rate: 45%
+<a id=__codelineno-17-13 name=__codelineno-17-13 href=#__codelineno-17-13></a>  organic churn rate:         16%
+<a id=__codelineno-17-14 name=__codelineno-17-14 href=#__codelineno-17-14></a>
+<a id=__codelineno-17-15 name=__codelineno-17-15 href=#__codelineno-17-15></a>Saved to: users.parquet, subscriptions.parquet, events.parquet
 </code></pre></div> <h2 id=2-imports-and-setup>2. Imports and setup<a class=headerlink href=#2-imports-and-setup title="Permanent link">¶</a></h2> <div class=highlight><pre><span></span><code><a id=__codelineno-1-1 name=__codelineno-1-1 href=#__codelineno-1-1></a><span class=kn>import</span><span class=w> </span><span class=nn>pandas</span><span class=w> </span><span class=k>as</span><span class=w> </span><span class=nn>pd</span>
 <a id=__codelineno-1-2 name=__codelineno-1-2 href=#__codelineno-1-2></a>
 <a id=__codelineno-1-3 name=__codelineno-1-3 href=#__codelineno-1-3></a><span class=kn>import</span><span class=w> </span><span class=nn>dspy</span>
@@ -101,9 +101,9 @@ Saved to: users.parquet, subscriptions.parquet, events.parquet
 <a id=__codelineno-2-5 name=__codelineno-2-5 href=#__codelineno-2-5></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Users:         </span><span class=si>{</span><span class=nb>len</span><span class=p>(</span><span class=n>users</span><span class=p>)</span><span class=si>:</span><span class=s2>,</span><span class=si>}</span><span class=s2> rows"</span><span class=p>)</span>
 <a id=__codelineno-2-6 name=__codelineno-2-6 href=#__codelineno-2-6></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Events:        </span><span class=si>{</span><span class=nb>len</span><span class=p>(</span><span class=n>events</span><span class=p>)</span><span class=si>:</span><span class=s2>,</span><span class=si>}</span><span class=s2> rows"</span><span class=p>)</span>
 <a id=__codelineno-2-7 name=__codelineno-2-7 href=#__codelineno-2-7></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Subscriptions: </span><span class=si>{</span><span class=nb>len</span><span class=p>(</span><span class=n>subscriptions</span><span class=p>)</span><span class=si>:</span><span class=s2>,</span><span class=si>}</span><span class=s2> rows"</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Users:         10,000 rows
-Events:        250,918 rows
-Subscriptions: 10,000 rows
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-18-1 name=__codelineno-18-1 href=#__codelineno-18-1></a>Users:         10,000 rows
+<a id=__codelineno-18-2 name=__codelineno-18-2 href=#__codelineno-18-2></a>Events:        250,918 rows
+<a id=__codelineno-18-3 name=__codelineno-18-3 href=#__codelineno-18-3></a>Subscriptions: 10,000 rows
 </code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-3-1 name=__codelineno-3-1 href=#__codelineno-3-1></a><span class=n>users</span><span class=o>.</span><span class=n>head</span><span class=p>()</span>
 </code></pre></div> <div> <style scoped>
     .dataframe tbody tr th:only-of-type {
@@ -136,21 +136,21 @@ Subscriptions: 10,000 rows
 <a id=__codelineno-5-4 name=__codelineno-5-4 href=#__codelineno-5-4></a>
 <a id=__codelineno-5-5 name=__codelineno-5-5 href=#__codelineno-5-5></a><span class=c1># This is what the LLM sees in its prompt:</span>
 <a id=__codelineno-5-6 name=__codelineno-5-6 href=#__codelineno-5-6></a><span class=nb>print</span><span class=p>(</span><span class=n>wrapped_users</span><span class=o>.</span><span class=n>rlm_preview</span><span class=p>())</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>DataFrame: 10,000 rows x 7 columns
-
-Columns:
-  user_id: int64
-  email: str
-  name: str
-  signup_date: datetime64[us]
-  acquisition_channel: str
-  plan_at_signup: str
-  country: str
-
-Sample (first 3 rows):
-   user_id                      email              name signup_date acquisition_channel plan_at_signup country
-0        1  johnsonjoshua@example.org        Brian Yang  2024-01-29             organic           free      US
-1        2   garzaanthony@example.org  Jonathan Johnson  2024-01-27     p...
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-19-1 name=__codelineno-19-1 href=#__codelineno-19-1></a>DataFrame: 10,000 rows x 7 columns
+<a id=__codelineno-19-2 name=__codelineno-19-2 href=#__codelineno-19-2></a>
+<a id=__codelineno-19-3 name=__codelineno-19-3 href=#__codelineno-19-3></a>Columns:
+<a id=__codelineno-19-4 name=__codelineno-19-4 href=#__codelineno-19-4></a>  user_id: int64
+<a id=__codelineno-19-5 name=__codelineno-19-5 href=#__codelineno-19-5></a>  email: str
+<a id=__codelineno-19-6 name=__codelineno-19-6 href=#__codelineno-19-6></a>  name: str
+<a id=__codelineno-19-7 name=__codelineno-19-7 href=#__codelineno-19-7></a>  signup_date: datetime64[us]
+<a id=__codelineno-19-8 name=__codelineno-19-8 href=#__codelineno-19-8></a>  acquisition_channel: str
+<a id=__codelineno-19-9 name=__codelineno-19-9 href=#__codelineno-19-9></a>  plan_at_signup: str
+<a id=__codelineno-19-10 name=__codelineno-19-10 href=#__codelineno-19-10></a>  country: str
+<a id=__codelineno-19-11 name=__codelineno-19-11 href=#__codelineno-19-11></a>
+<a id=__codelineno-19-12 name=__codelineno-19-12 href=#__codelineno-19-12></a>Sample (first 3 rows):
+<a id=__codelineno-19-13 name=__codelineno-19-13 href=#__codelineno-19-13></a>   user_id                      email              name signup_date acquisition_channel plan_at_signup country
+<a id=__codelineno-19-14 name=__codelineno-19-14 href=#__codelineno-19-14></a>0        1  johnsonjoshua@example.org        Brian Yang  2024-01-29             organic           free      US
+<a id=__codelineno-19-15 name=__codelineno-19-15 href=#__codelineno-19-15></a>1        2   garzaanthony@example.org  Jonathan Johnson  2024-01-27     p...
 </code></pre></div> <h2 id=5-define-the-signature>5. Define the signature<a class=headerlink href=#5-define-the-signature title="Permanent link">¶</a></h2> <p>The signature declares three <code>DataFrame</code> inputs and four structured outputs. The docstring becomes the system prompt for the RLM.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-6-1 name=__codelineno-6-1 href=#__codelineno-6-1></a><span class=k>class</span><span class=w> </span><span class=nc>CohortRetentionAnalysis</span><span class=p>(</span><span class=n>dspy</span><span class=o>.</span><span class=n>Signature</span><span class=p>):</span>
 <a id=__codelineno-6-2 name=__codelineno-6-2 href=#__codelineno-6-2></a><span class=w>    </span><span class=sd>"""You are a data analyst investigating why user retention is dropping.</span>
 <a id=__codelineno-6-3 name=__codelineno-6-3 href=#__codelineno-6-3></a>
@@ -185,727 +185,727 @@ Sample (first 3 rows):
 <a id=__codelineno-8-9 name=__codelineno-8-9 href=#__codelineno-8-9></a>    <span class=n>events</span><span class=o>=</span><span class=n>wrapped_events</span><span class=p>,</span>
 <a id=__codelineno-8-10 name=__codelineno-8-10 href=#__codelineno-8-10></a>    <span class=n>subscriptions</span><span class=o>=</span><span class=n>wrapped_subscriptions</span><span class=p>,</span>
 <a id=__codelineno-8-11 name=__codelineno-8-11 href=#__codelineno-8-11></a><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>/Users/kmad/dev/dspy-fresh/.venv/lib/python3.13/site-packages/pydantic/main.py:464: UserWarning: Pydantic serializer warnings:
-  PydanticSerializationUnexpectedValue(Expected 9 fields but got 6: Expected `Message` - serialized value may not be as expected [field_name='choices', input_value=Message(content='[[ ## re...: None}, annotations=[]), input_type=Message])
-  PydanticSerializationUnexpectedValue(Expected `StreamingChoices` - serialized value may not be as expected [field_name='choices', input_value=Choices(finish_reason='st... None}, annotations=[])), input_type=Choices])
-  return self.__pydantic_serializer__.to_python(
-2026/03/08 15:52:10 INFO dspy.predict.rlm: RLM iteration 1/15
-Reasoning: First step is to explore the data structure and key distributions: shapes, date ranges, status values, acquisition channels, plans, nulls, and some sample cancellation reasons/event types. Then I can define churn/retention properly and compute cohort analyses in later steps.
-Code:
-```python
-print("users shape:", users.shape)
-print("events shape:", events.shape)
-print("subscriptions shape:", subscriptions.shape)
-
-print("\nusers dtypes:\n", users.dtypes)
-print("\nsubscriptions dtypes:\n", subscriptions.dtypes)
-print("\nevents dtypes:\n", events.dtypes)
-
-print("\nusers head:\n", users.head(3))
-print("\nsubscriptions head:\n", subscriptions.head(3))
-print("\nevents head:\n", events.head(3))
-
-print("\nDate ranges:")
-print("users signup_date:", users["signup_date"].min(), "to", users["signup_date"].max())
-print("subscriptions start:", subscriptions["subscription_start"].min(), "to", subscriptions["subscription_start"].max())
-print("subscriptions end:", subscriptions["subscription_end"].min(), "to", subscriptions["subscription_end"].max())
-print("events timestamp:", events["timestamp"].min(), "to", events["timestamp"].max())
-
-print("\nAcquisition channels:\n", users["acquisition_channel"].value_counts(dropna=False))
-print("\nPlan at signup:\n", users["plan_at_signup"].value_counts(dropna=False))
-print("\nSubscription status:\n", subscriptions["status"].value_counts(dropna=False))
-print("\nSubscription plan:\n", subscriptions["plan"].value_counts(dropna=False))
-print("\nTop cancellation reasons:\n", subscriptions["cancellation_reason"].value_counts(dropna=False).head(15))
-print("\nTop event types:\n", events["event_type"].value_counts().head(20))
-```
-2026/03/08 15:52:10 INFO dspy.predict.rlm: Output (3,297 chars):
-users shape: (10000, 7)
-events shape: (250918, 5)
-subscriptions shape: (10000, 7)
-
-users dtypes:
- user_id                         int64
-email                          object
-name                           object
-signup_date            datetime64[us]
-acquisition_channel            object
-plan_at_signup                 object
-country                        object
-dtype: object
-
-subscriptions dtypes:
- user_id                         int64
-subscription_start     datetime64[us]
-subscription_end       datetime64[us]
-plan                           object
-mrr                             int64
-status                         object
-cancellation_reason            object
-dtype: object
-
-events dtypes:
- user_id                      int64
-event_type                  object
-timestamp           datetime64[us]
-session_id                  object
-duration_seconds             int64
-dtype: object
-
-users head:
-    user_id                      email  ... plan_at_signup country
-0        1  johnsonjoshua@example.org  ...           free      US
-1        2   garzaanthony@example.org  ...            pro      US
-2        3  jennifermiles@example.com  ...           free      US
-
-[3 rows x 7 columns]
-
-subscriptions head:
-    user_id subscription_start subscription_end  ... mrr  status cancellation_reason
-0        1         2024-01-29              NaT  ...   0  active                None
-1        2         2024-01-27              NaT  ...  79  active                None
-2        3         2024-04-18              NaT  ...   0  active                None
-
-[3 rows x 7 columns]
-
-events head:
-    user_id     event_type           timestamp session_id  duration_seconds
-0     9910  report_export 2024-01-01 02:22:19   97b17398               263
-1     4854    file_upload 2024-01-01 04:24:55   cda2b255                28
-2     2520         search 2024-01-01 04:34:43   f833547a               183
-
-Date ranges:
-users signup_date: 2024-01-01 00:00:00 to 2024-05-30 00:00:00
-subscriptions start: 2024-01-01 00:00:00 to 2024-05-30 00:00:00
-subscriptions end: 2024-01-09 00:00:00 to 2024-06-30 00:00:00
-events timestamp: 2024-01-01 02:22:19 to 2024-06-29 23:59:11
-
-Acquisition channels:
- acquisition_channel
-organic            3030
-paid_campaign_x    2469
-social             1507
-paid_campaign_y    1499
-referral           1495
-Name: count, dtype: int64
-
-Plan at signup:
- plan_at_signup
-free          3936
-starter       2977
-pro           2074
-enterprise    1013
-Name: count, dtype: int64
-
-Subscription status:
- status
-active       7623
-cancelled    2377
-Name: count, dtype: int64
-
-Subscription plan:
- plan
-free          3936
-starter       2977
-pro           2074
-enterprise    1013
-Name: count, dtype: int64
-
-Top cancellation reasons:
- cancellation_reason
-None                   7623
-no_longer_needed        413
-switched_competitor     407
-poor_support            405
-other                   403
-too_expensive           382
-missing_features        367
-Name: count, dtype: int64
-
-Top event types:
- event_type
-api_call              25527
-report_export         25441
-search                25345
-dashboard_view        25266
-integration_setup     25235
-settings_update       25184
-file_upload           25105
-team_invite           25057
-notification_click    25052
-advanced_reports      23706
-Name: count, dtype: int64
-
-2026/03/08 15:52:21 INFO dspy.predict.rlm: RLM iteration 2/15
-Reasoning: Next I should define churn/retention precisely and compute the main aggregates. Since `subscriptions.status` already indicates active vs cancelled, overall churn rate can be cancelled / total users. For retention by cohort, monthly signup cohorts with retained = active likely works, but I should also be careful about censoring because later cohorts have less time to churn. A good first pass is to compute churn/retention by signup month and by acquisition channel, plus a cohort-by-channel pivot. Then I can identify the worst channel and inspect whether its churn differs by plan mix. After that I’ll compare feature usage between retained and churned users, ideally normalizing by account age / pre-churn activity windows. First, compute merged base table, churn by cohort/channel/plan, and some cross-tabs.
-Code:
-```python
-import pandas as pd
-import numpy as np
-
-base = users.merge(subscriptions, on="user_id", how="inner", suffixes=("_user", "_sub"))
-base["is_churned"] = base["status"].eq("cancelled")
-base["is_retained"] = base["status"].eq("active")
-base["signup_month"] = base["signup_date"].dt.to_period("M").astype(str)
-
-overall_churn_rate = base["is_churned"].mean()
-
-print("Overall churn rate:", overall_churn_rate)
-
-channel_stats = (
-    base.groupby("acquisition_channel")
-    .agg(
-        users=("user_id", "count"),
-        churn_rate=("is_churned", "mean"),
-        retained_rate=("is_retained", "mean"),
-        avg_mrr=("mrr", "mean")
-    )
-    .sort_values("churn_rate", ascending=False)
-)
-print("\nChurn by acquisition channel:\n", channel_stats)
-
-cohort_stats = (
-    base.groupby("signup_month")
-    .agg(
-        users=("user_id", "count"),
-        churn_rate=("is_churned", "mean"),
-        retained_rate=("is_retained", "mean")
-    )
-    .sort_index()
-)
-print("\nChurn by signup cohort:\n", cohort_stats)
-
-cohort_channel = (
-    base.groupby(["signup_month", "acquisition_channel"])["is_churned"]
-    .mean()
-    .unstack()
-)
-print("\nCohort x channel churn rate:\n", cohort_channel)
-
-plan_channel = (
-    base.groupby(["acquisition_channel", "plan"])["is_churned"]
-    .agg(["mean", "count"])
-    .sort_values(["acquisition_channel", "mean"], ascending=[True, False])
-)
-print("\nChannel x plan churn:\n", plan_channel)
-
-print("\nOverall churn by plan:\n", base.groupby("plan")["is_churned"].mean().sort_values(ascending=False))
-```
-2026/03/08 15:52:21 INFO dspy.predict.rlm: Output (2,661 chars):
-Overall churn rate: 0.2377
-
-Churn by acquisition channel:
-                      users  churn_rate  retained_rate    avg_mrr
-acquisition_channel                                             
-paid_campaign_x       2469    0.447550       0.552450  50.027542
-social                1507    0.230922       0.769078  51.277372
-organic               3030    0.157756       0.842244  50.890429
-referral              1495    0.151839       0.848161  50.537124
-paid_campaign_y       1499    0.146097       0.853903  47.946631
-
-Churn by signup cohort:
-               users  churn_rate  retained_rate
-signup_month                                  
-2024-01        2030    0.240887       0.759113
-2024-02        1828    0.241247       0.758753
-2024-03        2115    0.214657       0.785343
-2024-04        1991    0.243094       0.756906
-2024-05        2036    0.250000       0.750000
-
-Cohort x channel churn rate:
- acquisition_channel   organic  paid_campaign_x  ...  referral    social
-signup_month                                    ...                    
-2024-01              0.142626         0.456979  ...  0.159509  0.253521
-2024-02              0.176580         0.446009  ...  0.163763  0.245487
-2024-03              0.143077         0.423301  ...  0.124138  0.190031
-2024-04              0.161392         0.425703  ...  0.164875  0.238854
-2024-05              0.168634         0.485207  ...  0.146965  0.231511
-
-[5 rows x 5 columns]
-
-Channel x plan churn:
-                                     mean  count
-acquisition_channel plan                       
-organic             enterprise  0.176101    318
-                    starter     0.159817    876
-                    free        0.155629   1208
-                    pro         0.149682    628
-paid_campaign_x     free        0.456050    967
-                    enterprise  0.447581    248
-                    starter     0.443700    746
-                    pro         0.437008    508
-paid_campaign_y     starter     0.174946    463
-                    pro         0.162338    308
-                    enterprise  0.131387    137
-                    free        0.118443    591
-referral            free        0.181973    588
-                    enterprise  0.141935    155
-                    starter     0.131403    449
-                    pro         0.128713    303
-social              enterprise  0.245161    155
-                    pro         0.235474    327
-                    free        0.230241    582
-                    starter     0.223476    443
-
-Overall churn by plan:
- plan
-enterprise    0.241856
-free          0.238821
-starter       0.238495
-pro           0.232401
-Name: is_churned, dtype: float64
-
-2026/03/08 15:52:45 INFO dspy.predict.rlm: RLM iteration 3/15
-Reasoning: We’ve established overall churn and clearly identified `paid_campaign_x` as the worst acquisition channel, with materially higher churn across every plan and every cohort. Next, I should investigate feature usage differences between retained and churned users, especially whether campaign_x users engage less with key product features. To avoid bias from post-churn inactivity, compare usage in a standardized early-life window (e.g., first 14 days after signup/start) and also check basic activity metrics like number of events, active days, sessions, and feature adoption rates. Then examine cancellation reasons by channel to see if they align with behavior (e.g., missing features, no longer needed, too expensive). This should help identify a concrete root cause and support recommendations.
-Code:
-```python
-import pandas as pd
-import numpy as np
-
-# Build event window relative to subscription/user start
-base_cols = ["user_id", "signup_date", "acquisition_channel", "plan", "mrr", "status", "is_churned", "is_retained", "cancellation_reason"]
-ue = base[base_cols].merge(events, on="user_id", how="left")
-
-ue["days_from_signup"] = (ue["timestamp"] - ue["signup_date"]).dt.days
-early = ue[(ue["days_from_signup"] &gt;= 0) &amp; (ue["days_from_signup"] &lt;= 14)].copy()
-
-# User-level early engagement metrics
-user_early_metrics = (
-    early.groupby("user_id")
-    .agg(
-        early_events=("event_type", "size"),
-        early_active_days=("timestamp", lambda s: s.dt.date.nunique()),
-        early_sessions=("session_id", "nunique"),
-        early_total_duration=("duration_seconds", "sum"),
-        early_unique_features=("event_type", "nunique"),
-    )
-    .reset_index()
-)
-
-# add zeros for users with no events in first 14 days
-user_early_metrics = base[base_cols].merge(user_early_metrics, on="user_id", how="left")
-for c in ["early_events", "early_active_days", "early_sessions", "early_total_duration", "early_unique_features"]:
-    user_early_metrics[c] = user_early_metrics[c].fillna(0)
-
-print("Early engagement by retention status:")
-print(
-    user_early_metrics.groupby("status")[["early_events","early_active_days","early_sessions","early_total_duration","early_unique_features"]]
-    .mean()
-)
-
-print("\nEarly engagement by channel and status:")
-print(
-    user_early_metrics.groupby(["acquisition_channel","status"])[["early_events","early_active_days","early_sessions","early_unique_features"]]
-    .mean()
-)
-
-# Feature adoption rates in first 14 days
-feature_adoption = (
-    early.assign(value=1)
-    .pivot_table(index="user_id", columns="event_type", values="value", aggfunc="max", fill_value=0)
-    .reset_index()
-)
-feature_adoption = base[base_cols].merge(feature_adoption, on="user_id", how="left").fillna(0)
-
-event_cols = [c for c in feature_adoption.columns if c not in base_cols]
-adoption_by_status = feature_adoption.groupby("status")[event_cols].mean().T.sort_values("cancelled")
-adoption_by_status["diff_active_minus_cancelled"] = adoption_by_status.get("active", 0) - adoption_by_status.get("cancelled", 0)
-print("\nFeature adoption rate in first 14 days by status:")
-print(adoption_by_status.sort_values("diff_active_minus_cancelled", ascending=False))
-
-adoption_by_channel_status = feature_adoption.groupby(["acquisition_channel","status"])[event_cols].mean()
-
-print("\nPaid Campaign X early feature adoption vs Organic (all users):")
-compare_channels = feature_adoption.groupby("acquisition_channel")[event_cols].mean().loc[["paid_campaign_x","organic"]].T
-compare_channels["diff_org_minus_pcx"] = compare_channels["organic"] - compare_channels["paid_campaign_x"]
-print(compare_channels.sort_values("diff_org_minus_pcx", ascending=False))
-
-print("\nCancellation reasons by channel (row-normalized):")
-cancel_reasons = (
-    base[base["is_churned"]]
-    .groupby(["acquisition_channel", "cancellation_reason"])
-    .size()
-    .unstack(fill_value=0)
-)
-cancel_reasons_pct = cancel_reasons.div(cancel_reasons.sum(axis=1), axis=0)
-print(cancel_reasons_pct)
-
-# specifically compare campaign_x churn reasons counts
-print("\nCancellation reason counts for paid_campaign_x:")
-print(base[(base["acquisition_channel"]=="paid_campaign_x") &amp; (base["is_churned"])]["cancellation_reason"].value_counts())
-```
-2026/03/08 15:52:47 INFO dspy.predict.rlm: Output (3,543 chars):
-Early engagement by retention status:
-           early_events  ...  early_unique_features
-status                   ...                       
-active         4.071232  ...               3.333202
-cancelled      4.122423  ...               3.350862
-
-[2 rows x 5 columns]
-
-Early engagement by channel and status:
-                               early_events  ...  early_unique_features
-acquisition_channel status                   ...                       
-organic             active         4.116379  ...               3.358934
-                    cancelled      4.175732  ...               3.389121
-paid_campaign_x     active         4.087243  ...               3.332111
-                    cancelled      4.091403  ...               3.286878
-paid_campaign_y     active         4.083594  ...               3.342188
-                    cancelled      4.283105  ...               3.593607
-referral            active         4.022871  ...               3.331230
-                    cancelled      3.911894  ...               3.255507
-social              active         3.992235  ...               3.270060
-                    cancelled      4.183908  ...               3.410920
-
-[10 rows x 4 columns]
-
-Feature adoption rate in first 14 days by status:
-status                active  cancelled  diff_active_minus_cancelled
-advanced_reports    0.341467   0.188894                     0.152573
-settings_update     0.337269   0.332352                     0.004917
-api_call            0.332415   0.341186                    -0.008771
-team_invite         0.329529   0.342448                    -0.012919
-integration_setup   0.328348   0.342869                    -0.014521
-notification_click  0.328348   0.349180                    -0.020831
-search              0.337269   0.362642                    -0.025373
-dashboard_view      0.338187   0.366008                    -0.027821
-report_export       0.332546   0.361380                    -0.028834
-file_upload         0.327824   0.363904                    -0.036080
-
-Paid Campaign X early feature adoption vs Organic (all users):
-acquisition_channel  paid_campaign_x   organic  diff_org_minus_pcx
-advanced_reports            0.187120  0.351815            0.164695
-notification_click          0.333333  0.344554            0.011221
-api_call                    0.338194  0.338944            0.000750
-team_invite                 0.335763  0.330033           -0.005730
-report_export               0.354800  0.343234           -0.011565
-search                      0.358040  0.342904           -0.015135
-settings_update             0.343459  0.324422           -0.019036
-integration_setup           0.346294  0.324422           -0.021872
-file_upload                 0.354800  0.329373           -0.025427
-dashboard_view              0.360065  0.333993           -0.026071
-
-Cancellation reasons by channel (row-normalized):
-cancellation_reason  missing_features  ...  too_expensive
-acquisition_channel                    ...               
-organic                      0.158996  ...       0.156904
-paid_campaign_x              0.149321  ...       0.142986
-paid_campaign_y              0.168950  ...       0.173516
-referral                     0.140969  ...       0.176211
-social                       0.163793  ...       0.204023
-
-[5 rows x 6 columns]
-
-Cancellation reason counts for paid_campaign_x:
-cancellation_reason
-switched_competitor    200
-other                  197
-no_longer_needed       196
-poor_support           189
-missing_features       165
-too_expensive          158
-Name: count, dtype: int64
-
-2026/03/08 15:53:03 INFO dspy.predict.rlm: RLM iteration 4/15
-Reasoning: We know overall churn is 0.2377 and worst channel appears to be paid_campaign_x with consistently high churn across cohorts and plans. Early-life engagement volume is not lower for churned users, so the issue is likely not simple inactivity. A striking pattern is that retained users have much higher advanced_reports adoption, and paid_campaign_x has much lower advanced_reports adoption than organic. To strengthen the root-cause claim, I should quantify this relationship: churn by advanced_reports adoption overall and within channel/plan, and possibly a simple multivariate control (e.g., by channel + plan group rates). Also inspect whether cancellation reasons for users without advanced_reports skew toward missing_features / switched_competitor. Then I can form a solid key finding and recommendations.
-Code:
-```python
-# Quantify relationship between advanced_reports adoption and churn
-fa = feature_adoption.copy()
-fa["used_advanced_reports"] = fa["advanced_reports"] &gt; 0
-
-print("Overall churn by advanced_reports adoption:")
-print(fa.groupby("used_advanced_reports")["is_churned"].agg(["mean", "count"]))
-
-print("\nChurn by channel and advanced_reports adoption:")
-channel_adv = fa.groupby(["acquisition_channel", "used_advanced_reports"])["is_churned"].agg(["mean", "count"]).reset_index()
-print(channel_adv)
-
-print("\nChurn by plan and advanced_reports adoption:")
-plan_adv = fa.groupby(["plan", "used_advanced_reports"])["is_churned"].agg(["mean", "count"]).reset_index()
-print(plan_adv)
-
-print("\nPaid Campaign X churn by plan and advanced_reports adoption:")
-pcx_plan_adv = (
-    fa[fa["acquisition_channel"] == "paid_campaign_x"]
-    .groupby(["plan", "used_advanced_reports"])["is_churned"]
-    .agg(["mean", "count"])
-    .reset_index()
-)
-print(pcx_plan_adv)
-
-print("\nAdvanced_reports adoption by channel:")
-print(fa.groupby("acquisition_channel")["used_advanced_reports"].mean().sort_values())
-
-# Cancellation reasons by advanced_reports usage among churned users
-churned_fa = fa[fa["is_churned"]].copy()
-reason_by_adv = pd.crosstab(churned_fa["used_advanced_reports"], churned_fa["cancellation_reason"], normalize="index")
-print("\nCancellation reasons among churned users by advanced_reports usage:")
-print(reason_by_adv)
-
-print("\nPaid Campaign X cancellation reasons by advanced_reports usage:")
-pcx_reason_by_adv = pd.crosstab(
-    churned_fa[churned_fa["acquisition_channel"]=="paid_campaign_x"]["used_advanced_reports"],
-    churned_fa[churned_fa["acquisition_channel"]=="paid_campaign_x"]["cancellation_reason"],
-    normalize="index"
-)
-print(pcx_reason_by_adv)
-```
-2026/03/08 15:53:03 INFO dspy.predict.rlm: Output (2,852 chars):
-Overall churn by advanced_reports adoption:
-                           mean  count
-used_advanced_reports                 
-False                  0.277490   6948
-True                   0.147117   3052
-
-Churn by channel and advanced_reports adoption:
-  acquisition_channel  used_advanced_reports      mean  count
-0             organic                  False  0.157841   1964
-1             organic                   True  0.157598   1066
-2     paid_campaign_x                  False  0.550573   2007
-3     paid_campaign_x                   True  0.000000    462
-4     paid_campaign_y                  False  0.138693    995
-5     paid_campaign_y                   True  0.160714    504
-6            referral                  False  0.152664    976
-7            referral                   True  0.150289    519
-8              social                  False  0.224652   1006
-9              social                   True  0.243513    501
-
-Churn by plan and advanced_reports adoption:
-         plan  used_advanced_reports      mean  count
-0  enterprise                  False  0.285118    719
-1  enterprise                   True  0.136054    294
-2        free                  False  0.283103   2681
-3        free                   True  0.144223   1255
-4         pro                  False  0.268606   1478
-5         pro                   True  0.142617    596
-6     starter                  False  0.273913   2070
-7     starter                   True  0.157663    907
-
-Paid Campaign X churn by plan and advanced_reports adoption:
-         plan  used_advanced_reports      mean  count
-0  enterprise                  False  0.541463    205
-1  enterprise                   True  0.000000     43
-2        free                  False  0.561783    785
-3        free                   True  0.000000    182
-4         pro                  False  0.529833    419
-5         pro                   True  0.000000     89
-6     starter                  False  0.553512    598
-7     starter                   True  0.000000    148
-
-Advanced_reports adoption by channel:
-acquisition_channel
-paid_campaign_x    0.187120
-social             0.332449
-paid_campaign_y    0.336224
-referral           0.347157
-organic            0.351815
-Name: used_advanced_reports, dtype: float64
-
-Cancellation reasons among churned users by advanced_reports usage:
-cancellation_reason    missing_features  ...  too_expensive
-used_advanced_reports                    ...               
-False                          0.159751  ...       0.154564
-True                           0.131403  ...       0.187082
-
-[2 rows x 6 columns]
-
-Paid Campaign X cancellation reasons by advanced_reports usage:
-cancellation_reason    missing_features  ...  too_expensive
-used_advanced_reports                    ...               
-False                          0.149321  ...       0.142986
-
-[1 rows x 6 columns]
-
-2026/03/08 15:53:15 INFO dspy.predict.rlm: RLM iteration 5/15
-Reasoning: We have a very strong signal, but the perfect 0% churn among paid_campaign_x users who used advanced_reports could be suspicious or still valid. Before submitting, I should verify counts/consistency and formulate a concise key finding. I also want to see if paid_campaign_x differs in advanced_reports adoption over cohorts and whether no users who churned ever used advanced_reports in that channel. Then I can safely submit with overall churn rate, worst channel, root cause, and recommendations focused on acquisition quality/onboarding to advanced_reports.
-Code:
-```python
-# Final verification and compact summary stats for submission
-print("Overall churn rate check:", base["is_churned"].mean())
-
-worst_channel = channel_stats["churn_rate"].idxmax()
-print("Worst channel:", worst_channel)
-print(channel_stats.loc[worst_channel])
-
-# Verify the striking advanced_reports pattern
-pcx = fa[fa["acquisition_channel"] == "paid_campaign_x"].copy()
-print("\nPaid Campaign X advanced_reports usage vs churn crosstab:")
-print(pd.crosstab(pcx["used_advanced_reports"], pcx["status"], margins=True))
-
-print("\nPaid Campaign X advanced_reports adoption by signup cohort:")
-print(
-    pcx.groupby("signup_month")["used_advanced_reports"].mean()
-)
-
-print("\nPaid Campaign X churn by cohort and advanced_reports usage:")
-print(
-    pcx.groupby(["signup_month", "used_advanced_reports"])["is_churned"]
-    .agg(["mean", "count"])
-)
-
-# Compare campaign_x to others on adoption
-adv_by_channel = fa.groupby("acquisition_channel")["used_advanced_reports"].mean().sort_values()
-print("\nAdvanced reports adoption by channel:")
-print(adv_by_channel)
-
-# Prepare outputs
-overall_churn_rate_out = float(base["is_churned"].mean())
-worst_channel_out = str(worst_channel)
-
-key_finding_out = (
-    "Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn "
-    "across every signup cohort and plan. The strongest behavioral signal is early adoption "
-    "of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while "
-    "paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). "
-    "Within paid_campaign_x, churn is concentrated entirely among users who never adopt advanced_reports, "
-    "indicating the drop in retention is primarily an acquisition-quality/onboarding problem rather than "
-    "a broad product usage decline."
-)
-
-recommendations_out = (
-    "1) Audit or pause paid_campaign_x because it is bringing in low-retention users. "
-    "2) Redesign onboarding for campaign_x traffic to drive advanced_reports activation in the first 14 days "
-    "(guided setup, templates, onboarding emails, success prompts). "
-    "3) Make ad messaging and landing pages align with the advanced reporting value proposition so acquired users "
-    "match the product's core use case. "
-    "4) Track activation and retention by channel weekly, using advanced_reports adoption as the primary leading indicator."
-)
-
-print("\nPrepared outputs:")
-print(overall_churn_rate_out)
-print(worst_channel_out)
-print(key_finding_out)
-print(recommendations_out)
-```
-2026/03/08 15:53:24 INFO dspy.predict.rlm: RLM iteration 6/15
-Reasoning: The error happened because `fa`/`feature_adoption` was built from `base_cols`, which did not include `signup_month`. I already have enough evidence for the conclusion, but I should fix the verification step cleanly by adding `signup_month` back from `base` and reprinting the final sanity checks. Then, if the outputs look consistent, submit using variables computed in code to avoid retyping.
-Code:
-```python
-# Fix missing signup_month for verification
-fa = feature_adoption.merge(base[["user_id", "signup_month"]], on="user_id", how="left")
-
-print("Overall churn rate check:", float(base["is_churned"].mean()))
-
-worst_channel = channel_stats["churn_rate"].idxmax()
-print("\nWorst channel:", worst_channel)
-print(channel_stats.loc[worst_channel])
-
-pcx = fa[fa["acquisition_channel"] == "paid_campaign_x"].copy()
-
-print("\nPaid Campaign X advanced_reports usage vs churn crosstab:")
-print(pd.crosstab(pcx["used_advanced_reports"], pcx["status"], margins=True))
-
-print("\nPaid Campaign X advanced_reports adoption by signup cohort:")
-print(pcx.groupby("signup_month")["used_advanced_reports"].mean())
-
-print("\nPaid Campaign X churn by cohort and advanced_reports usage:")
-print(
-    pcx.groupby(["signup_month", "used_advanced_reports"])["is_churned"]
-    .agg(["mean", "count"])
-)
-
-overall_churn_rate_out = float(base["is_churned"].mean())
-worst_channel_out = str(worst_channel)
-
-key_finding_out = (
-    "Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn "
-    "across every signup cohort and plan. The strongest behavioral signal is early adoption "
-    "of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while "
-    "paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). "
-    "Within paid_campaign_x, churn is concentrated among users who never adopt advanced_reports, "
-    "indicating the retention drop is primarily an acquisition-quality/onboarding problem rather than "
-    "a broad product usage decline."
-)
-
-recommendations_out = (
-    "Pause or tighten paid_campaign_x targeting; redesign onboarding for campaign_x users to drive "
-    "advanced_reports activation in the first 14 days; align ad/landing-page messaging to the product's "
-    "core reporting use case; and track weekly activation-to-retention funnels by channel with "
-    "advanced_reports adoption as the leading indicator."
-)
-
-print("\nPrepared outputs:")
-print("overall_churn_rate_out =", overall_churn_rate_out)
-print("worst_channel_out =", worst_channel_out)
-print("key_finding_out =", key_finding_out)
-print("recommendations_out =", recommendations_out)
-
-SUBMIT(overall_churn_rate_out, worst_channel_out, key_finding_out, recommendations_out)
-```
-2026/03/08 15:53:33 INFO dspy.predict.rlm: RLM iteration 7/15
-Reasoning: Need fix because fa overwritten without used_advanced_reports. Recreate from feature_adoption/base including signup_month and used_advanced_reports, print sanity checks, then submit.
-Code:
-```python
-# Rebuild final verification table cleanly
-fa = feature_adoption.merge(
-    base[["user_id", "signup_month", "is_churned", "status", "acquisition_channel", "plan"]],
-    on=["user_id", "is_churned", "status", "acquisition_channel", "plan"],
-    how="left"
-).copy()
-
-fa["used_advanced_reports"] = fa["advanced_reports"] &gt; 0
-
-print("Overall churn rate check:", float(base["is_churned"].mean()))
-
-worst_channel = channel_stats["churn_rate"].idxmax()
-print("\nWorst channel:", worst_channel)
-print(channel_stats.loc[worst_channel])
-
-pcx = fa[fa["acquisition_channel"] == "paid_campaign_x"].copy()
-
-print("\nPaid Campaign X advanced_reports usage vs churn crosstab:")
-print(pd.crosstab(pcx["used_advanced_reports"], pcx["status"], margins=True))
-
-print("\nPaid Campaign X advanced_reports adoption by signup cohort:")
-print(pcx.groupby("signup_month")["used_advanced_reports"].mean())
-
-print("\nPaid Campaign X churn by cohort and advanced_reports usage:")
-print(
-    pcx.groupby(["signup_month", "used_advanced_reports"])["is_churned"]
-    .agg(["mean", "count"])
-)
-
-overall_churn_rate_out = float(base["is_churned"].mean())
-worst_channel_out = str(worst_channel)
-
-key_finding_out = (
-    "Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn "
-    "across every signup cohort and plan. The strongest behavioral signal is early adoption "
-    "of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while "
-    "paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). "
-    "Within paid_campaign_x, churn is concentrated among users who never adopt advanced_reports, "
-    "indicating the retention drop is primarily an acquisition-quality/onboarding problem rather than "
-    "a broad product usage decline."
-)
-
-recommendations_out = (
-    "Pause or tighten paid_campaign_x targeting; redesign onboarding for campaign_x users to drive "
-    "advanced_reports activation in the first 14 days; align ad and landing-page messaging to the product's "
-    "core reporting use case; and track weekly activation-to-retention funnels by channel with "
-    "advanced_reports adoption as the leading indicator."
-)
-
-print("\nPrepared outputs:")
-print("overall_churn_rate_out =", overall_churn_rate_out)
-print("worst_channel_out =", worst_channel_out)
-print("key_finding_out =", key_finding_out)
-print("recommendations_out =", recommendations_out)
-
-SUBMIT(overall_churn_rate_out, worst_channel_out, key_finding_out, recommendations_out)
-```
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-20-1 name=__codelineno-20-1 href=#__codelineno-20-1></a>/Users/kmad/dev/dspy-fresh/.venv/lib/python3.13/site-packages/pydantic/main.py:464: UserWarning: Pydantic serializer warnings:
+<a id=__codelineno-20-2 name=__codelineno-20-2 href=#__codelineno-20-2></a>  PydanticSerializationUnexpectedValue(Expected 9 fields but got 6: Expected `Message` - serialized value may not be as expected [field_name='choices', input_value=Message(content='[[ ## re...: None}, annotations=[]), input_type=Message])
+<a id=__codelineno-20-3 name=__codelineno-20-3 href=#__codelineno-20-3></a>  PydanticSerializationUnexpectedValue(Expected `StreamingChoices` - serialized value may not be as expected [field_name='choices', input_value=Choices(finish_reason='st... None}, annotations=[])), input_type=Choices])
+<a id=__codelineno-20-4 name=__codelineno-20-4 href=#__codelineno-20-4></a>  return self.__pydantic_serializer__.to_python(
+<a id=__codelineno-20-5 name=__codelineno-20-5 href=#__codelineno-20-5></a>2026/03/08 15:52:10 INFO dspy.predict.rlm: RLM iteration 1/15
+<a id=__codelineno-20-6 name=__codelineno-20-6 href=#__codelineno-20-6></a>Reasoning: First step is to explore the data structure and key distributions: shapes, date ranges, status values, acquisition channels, plans, nulls, and some sample cancellation reasons/event types. Then I can define churn/retention properly and compute cohort analyses in later steps.
+<a id=__codelineno-20-7 name=__codelineno-20-7 href=#__codelineno-20-7></a>Code:
+<a id=__codelineno-20-8 name=__codelineno-20-8 href=#__codelineno-20-8></a>```python
+<a id=__codelineno-20-9 name=__codelineno-20-9 href=#__codelineno-20-9></a>print("users shape:", users.shape)
+<a id=__codelineno-20-10 name=__codelineno-20-10 href=#__codelineno-20-10></a>print("events shape:", events.shape)
+<a id=__codelineno-20-11 name=__codelineno-20-11 href=#__codelineno-20-11></a>print("subscriptions shape:", subscriptions.shape)
+<a id=__codelineno-20-12 name=__codelineno-20-12 href=#__codelineno-20-12></a>
+<a id=__codelineno-20-13 name=__codelineno-20-13 href=#__codelineno-20-13></a>print("\nusers dtypes:\n", users.dtypes)
+<a id=__codelineno-20-14 name=__codelineno-20-14 href=#__codelineno-20-14></a>print("\nsubscriptions dtypes:\n", subscriptions.dtypes)
+<a id=__codelineno-20-15 name=__codelineno-20-15 href=#__codelineno-20-15></a>print("\nevents dtypes:\n", events.dtypes)
+<a id=__codelineno-20-16 name=__codelineno-20-16 href=#__codelineno-20-16></a>
+<a id=__codelineno-20-17 name=__codelineno-20-17 href=#__codelineno-20-17></a>print("\nusers head:\n", users.head(3))
+<a id=__codelineno-20-18 name=__codelineno-20-18 href=#__codelineno-20-18></a>print("\nsubscriptions head:\n", subscriptions.head(3))
+<a id=__codelineno-20-19 name=__codelineno-20-19 href=#__codelineno-20-19></a>print("\nevents head:\n", events.head(3))
+<a id=__codelineno-20-20 name=__codelineno-20-20 href=#__codelineno-20-20></a>
+<a id=__codelineno-20-21 name=__codelineno-20-21 href=#__codelineno-20-21></a>print("\nDate ranges:")
+<a id=__codelineno-20-22 name=__codelineno-20-22 href=#__codelineno-20-22></a>print("users signup_date:", users["signup_date"].min(), "to", users["signup_date"].max())
+<a id=__codelineno-20-23 name=__codelineno-20-23 href=#__codelineno-20-23></a>print("subscriptions start:", subscriptions["subscription_start"].min(), "to", subscriptions["subscription_start"].max())
+<a id=__codelineno-20-24 name=__codelineno-20-24 href=#__codelineno-20-24></a>print("subscriptions end:", subscriptions["subscription_end"].min(), "to", subscriptions["subscription_end"].max())
+<a id=__codelineno-20-25 name=__codelineno-20-25 href=#__codelineno-20-25></a>print("events timestamp:", events["timestamp"].min(), "to", events["timestamp"].max())
+<a id=__codelineno-20-26 name=__codelineno-20-26 href=#__codelineno-20-26></a>
+<a id=__codelineno-20-27 name=__codelineno-20-27 href=#__codelineno-20-27></a>print("\nAcquisition channels:\n", users["acquisition_channel"].value_counts(dropna=False))
+<a id=__codelineno-20-28 name=__codelineno-20-28 href=#__codelineno-20-28></a>print("\nPlan at signup:\n", users["plan_at_signup"].value_counts(dropna=False))
+<a id=__codelineno-20-29 name=__codelineno-20-29 href=#__codelineno-20-29></a>print("\nSubscription status:\n", subscriptions["status"].value_counts(dropna=False))
+<a id=__codelineno-20-30 name=__codelineno-20-30 href=#__codelineno-20-30></a>print("\nSubscription plan:\n", subscriptions["plan"].value_counts(dropna=False))
+<a id=__codelineno-20-31 name=__codelineno-20-31 href=#__codelineno-20-31></a>print("\nTop cancellation reasons:\n", subscriptions["cancellation_reason"].value_counts(dropna=False).head(15))
+<a id=__codelineno-20-32 name=__codelineno-20-32 href=#__codelineno-20-32></a>print("\nTop event types:\n", events["event_type"].value_counts().head(20))
+<a id=__codelineno-20-33 name=__codelineno-20-33 href=#__codelineno-20-33></a>```
+<a id=__codelineno-20-34 name=__codelineno-20-34 href=#__codelineno-20-34></a>2026/03/08 15:52:10 INFO dspy.predict.rlm: Output (3,297 chars):
+<a id=__codelineno-20-35 name=__codelineno-20-35 href=#__codelineno-20-35></a>users shape: (10000, 7)
+<a id=__codelineno-20-36 name=__codelineno-20-36 href=#__codelineno-20-36></a>events shape: (250918, 5)
+<a id=__codelineno-20-37 name=__codelineno-20-37 href=#__codelineno-20-37></a>subscriptions shape: (10000, 7)
+<a id=__codelineno-20-38 name=__codelineno-20-38 href=#__codelineno-20-38></a>
+<a id=__codelineno-20-39 name=__codelineno-20-39 href=#__codelineno-20-39></a>users dtypes:
+<a id=__codelineno-20-40 name=__codelineno-20-40 href=#__codelineno-20-40></a> user_id                         int64
+<a id=__codelineno-20-41 name=__codelineno-20-41 href=#__codelineno-20-41></a>email                          object
+<a id=__codelineno-20-42 name=__codelineno-20-42 href=#__codelineno-20-42></a>name                           object
+<a id=__codelineno-20-43 name=__codelineno-20-43 href=#__codelineno-20-43></a>signup_date            datetime64[us]
+<a id=__codelineno-20-44 name=__codelineno-20-44 href=#__codelineno-20-44></a>acquisition_channel            object
+<a id=__codelineno-20-45 name=__codelineno-20-45 href=#__codelineno-20-45></a>plan_at_signup                 object
+<a id=__codelineno-20-46 name=__codelineno-20-46 href=#__codelineno-20-46></a>country                        object
+<a id=__codelineno-20-47 name=__codelineno-20-47 href=#__codelineno-20-47></a>dtype: object
+<a id=__codelineno-20-48 name=__codelineno-20-48 href=#__codelineno-20-48></a>
+<a id=__codelineno-20-49 name=__codelineno-20-49 href=#__codelineno-20-49></a>subscriptions dtypes:
+<a id=__codelineno-20-50 name=__codelineno-20-50 href=#__codelineno-20-50></a> user_id                         int64
+<a id=__codelineno-20-51 name=__codelineno-20-51 href=#__codelineno-20-51></a>subscription_start     datetime64[us]
+<a id=__codelineno-20-52 name=__codelineno-20-52 href=#__codelineno-20-52></a>subscription_end       datetime64[us]
+<a id=__codelineno-20-53 name=__codelineno-20-53 href=#__codelineno-20-53></a>plan                           object
+<a id=__codelineno-20-54 name=__codelineno-20-54 href=#__codelineno-20-54></a>mrr                             int64
+<a id=__codelineno-20-55 name=__codelineno-20-55 href=#__codelineno-20-55></a>status                         object
+<a id=__codelineno-20-56 name=__codelineno-20-56 href=#__codelineno-20-56></a>cancellation_reason            object
+<a id=__codelineno-20-57 name=__codelineno-20-57 href=#__codelineno-20-57></a>dtype: object
+<a id=__codelineno-20-58 name=__codelineno-20-58 href=#__codelineno-20-58></a>
+<a id=__codelineno-20-59 name=__codelineno-20-59 href=#__codelineno-20-59></a>events dtypes:
+<a id=__codelineno-20-60 name=__codelineno-20-60 href=#__codelineno-20-60></a> user_id                      int64
+<a id=__codelineno-20-61 name=__codelineno-20-61 href=#__codelineno-20-61></a>event_type                  object
+<a id=__codelineno-20-62 name=__codelineno-20-62 href=#__codelineno-20-62></a>timestamp           datetime64[us]
+<a id=__codelineno-20-63 name=__codelineno-20-63 href=#__codelineno-20-63></a>session_id                  object
+<a id=__codelineno-20-64 name=__codelineno-20-64 href=#__codelineno-20-64></a>duration_seconds             int64
+<a id=__codelineno-20-65 name=__codelineno-20-65 href=#__codelineno-20-65></a>dtype: object
+<a id=__codelineno-20-66 name=__codelineno-20-66 href=#__codelineno-20-66></a>
+<a id=__codelineno-20-67 name=__codelineno-20-67 href=#__codelineno-20-67></a>users head:
+<a id=__codelineno-20-68 name=__codelineno-20-68 href=#__codelineno-20-68></a>    user_id                      email  ... plan_at_signup country
+<a id=__codelineno-20-69 name=__codelineno-20-69 href=#__codelineno-20-69></a>0        1  johnsonjoshua@example.org  ...           free      US
+<a id=__codelineno-20-70 name=__codelineno-20-70 href=#__codelineno-20-70></a>1        2   garzaanthony@example.org  ...            pro      US
+<a id=__codelineno-20-71 name=__codelineno-20-71 href=#__codelineno-20-71></a>2        3  jennifermiles@example.com  ...           free      US
+<a id=__codelineno-20-72 name=__codelineno-20-72 href=#__codelineno-20-72></a>
+<a id=__codelineno-20-73 name=__codelineno-20-73 href=#__codelineno-20-73></a>[3 rows x 7 columns]
+<a id=__codelineno-20-74 name=__codelineno-20-74 href=#__codelineno-20-74></a>
+<a id=__codelineno-20-75 name=__codelineno-20-75 href=#__codelineno-20-75></a>subscriptions head:
+<a id=__codelineno-20-76 name=__codelineno-20-76 href=#__codelineno-20-76></a>    user_id subscription_start subscription_end  ... mrr  status cancellation_reason
+<a id=__codelineno-20-77 name=__codelineno-20-77 href=#__codelineno-20-77></a>0        1         2024-01-29              NaT  ...   0  active                None
+<a id=__codelineno-20-78 name=__codelineno-20-78 href=#__codelineno-20-78></a>1        2         2024-01-27              NaT  ...  79  active                None
+<a id=__codelineno-20-79 name=__codelineno-20-79 href=#__codelineno-20-79></a>2        3         2024-04-18              NaT  ...   0  active                None
+<a id=__codelineno-20-80 name=__codelineno-20-80 href=#__codelineno-20-80></a>
+<a id=__codelineno-20-81 name=__codelineno-20-81 href=#__codelineno-20-81></a>[3 rows x 7 columns]
+<a id=__codelineno-20-82 name=__codelineno-20-82 href=#__codelineno-20-82></a>
+<a id=__codelineno-20-83 name=__codelineno-20-83 href=#__codelineno-20-83></a>events head:
+<a id=__codelineno-20-84 name=__codelineno-20-84 href=#__codelineno-20-84></a>    user_id     event_type           timestamp session_id  duration_seconds
+<a id=__codelineno-20-85 name=__codelineno-20-85 href=#__codelineno-20-85></a>0     9910  report_export 2024-01-01 02:22:19   97b17398               263
+<a id=__codelineno-20-86 name=__codelineno-20-86 href=#__codelineno-20-86></a>1     4854    file_upload 2024-01-01 04:24:55   cda2b255                28
+<a id=__codelineno-20-87 name=__codelineno-20-87 href=#__codelineno-20-87></a>2     2520         search 2024-01-01 04:34:43   f833547a               183
+<a id=__codelineno-20-88 name=__codelineno-20-88 href=#__codelineno-20-88></a>
+<a id=__codelineno-20-89 name=__codelineno-20-89 href=#__codelineno-20-89></a>Date ranges:
+<a id=__codelineno-20-90 name=__codelineno-20-90 href=#__codelineno-20-90></a>users signup_date: 2024-01-01 00:00:00 to 2024-05-30 00:00:00
+<a id=__codelineno-20-91 name=__codelineno-20-91 href=#__codelineno-20-91></a>subscriptions start: 2024-01-01 00:00:00 to 2024-05-30 00:00:00
+<a id=__codelineno-20-92 name=__codelineno-20-92 href=#__codelineno-20-92></a>subscriptions end: 2024-01-09 00:00:00 to 2024-06-30 00:00:00
+<a id=__codelineno-20-93 name=__codelineno-20-93 href=#__codelineno-20-93></a>events timestamp: 2024-01-01 02:22:19 to 2024-06-29 23:59:11
+<a id=__codelineno-20-94 name=__codelineno-20-94 href=#__codelineno-20-94></a>
+<a id=__codelineno-20-95 name=__codelineno-20-95 href=#__codelineno-20-95></a>Acquisition channels:
+<a id=__codelineno-20-96 name=__codelineno-20-96 href=#__codelineno-20-96></a> acquisition_channel
+<a id=__codelineno-20-97 name=__codelineno-20-97 href=#__codelineno-20-97></a>organic            3030
+<a id=__codelineno-20-98 name=__codelineno-20-98 href=#__codelineno-20-98></a>paid_campaign_x    2469
+<a id=__codelineno-20-99 name=__codelineno-20-99 href=#__codelineno-20-99></a>social             1507
+<a id=__codelineno-20-100 name=__codelineno-20-100 href=#__codelineno-20-100></a>paid_campaign_y    1499
+<a id=__codelineno-20-101 name=__codelineno-20-101 href=#__codelineno-20-101></a>referral           1495
+<a id=__codelineno-20-102 name=__codelineno-20-102 href=#__codelineno-20-102></a>Name: count, dtype: int64
+<a id=__codelineno-20-103 name=__codelineno-20-103 href=#__codelineno-20-103></a>
+<a id=__codelineno-20-104 name=__codelineno-20-104 href=#__codelineno-20-104></a>Plan at signup:
+<a id=__codelineno-20-105 name=__codelineno-20-105 href=#__codelineno-20-105></a> plan_at_signup
+<a id=__codelineno-20-106 name=__codelineno-20-106 href=#__codelineno-20-106></a>free          3936
+<a id=__codelineno-20-107 name=__codelineno-20-107 href=#__codelineno-20-107></a>starter       2977
+<a id=__codelineno-20-108 name=__codelineno-20-108 href=#__codelineno-20-108></a>pro           2074
+<a id=__codelineno-20-109 name=__codelineno-20-109 href=#__codelineno-20-109></a>enterprise    1013
+<a id=__codelineno-20-110 name=__codelineno-20-110 href=#__codelineno-20-110></a>Name: count, dtype: int64
+<a id=__codelineno-20-111 name=__codelineno-20-111 href=#__codelineno-20-111></a>
+<a id=__codelineno-20-112 name=__codelineno-20-112 href=#__codelineno-20-112></a>Subscription status:
+<a id=__codelineno-20-113 name=__codelineno-20-113 href=#__codelineno-20-113></a> status
+<a id=__codelineno-20-114 name=__codelineno-20-114 href=#__codelineno-20-114></a>active       7623
+<a id=__codelineno-20-115 name=__codelineno-20-115 href=#__codelineno-20-115></a>cancelled    2377
+<a id=__codelineno-20-116 name=__codelineno-20-116 href=#__codelineno-20-116></a>Name: count, dtype: int64
+<a id=__codelineno-20-117 name=__codelineno-20-117 href=#__codelineno-20-117></a>
+<a id=__codelineno-20-118 name=__codelineno-20-118 href=#__codelineno-20-118></a>Subscription plan:
+<a id=__codelineno-20-119 name=__codelineno-20-119 href=#__codelineno-20-119></a> plan
+<a id=__codelineno-20-120 name=__codelineno-20-120 href=#__codelineno-20-120></a>free          3936
+<a id=__codelineno-20-121 name=__codelineno-20-121 href=#__codelineno-20-121></a>starter       2977
+<a id=__codelineno-20-122 name=__codelineno-20-122 href=#__codelineno-20-122></a>pro           2074
+<a id=__codelineno-20-123 name=__codelineno-20-123 href=#__codelineno-20-123></a>enterprise    1013
+<a id=__codelineno-20-124 name=__codelineno-20-124 href=#__codelineno-20-124></a>Name: count, dtype: int64
+<a id=__codelineno-20-125 name=__codelineno-20-125 href=#__codelineno-20-125></a>
+<a id=__codelineno-20-126 name=__codelineno-20-126 href=#__codelineno-20-126></a>Top cancellation reasons:
+<a id=__codelineno-20-127 name=__codelineno-20-127 href=#__codelineno-20-127></a> cancellation_reason
+<a id=__codelineno-20-128 name=__codelineno-20-128 href=#__codelineno-20-128></a>None                   7623
+<a id=__codelineno-20-129 name=__codelineno-20-129 href=#__codelineno-20-129></a>no_longer_needed        413
+<a id=__codelineno-20-130 name=__codelineno-20-130 href=#__codelineno-20-130></a>switched_competitor     407
+<a id=__codelineno-20-131 name=__codelineno-20-131 href=#__codelineno-20-131></a>poor_support            405
+<a id=__codelineno-20-132 name=__codelineno-20-132 href=#__codelineno-20-132></a>other                   403
+<a id=__codelineno-20-133 name=__codelineno-20-133 href=#__codelineno-20-133></a>too_expensive           382
+<a id=__codelineno-20-134 name=__codelineno-20-134 href=#__codelineno-20-134></a>missing_features        367
+<a id=__codelineno-20-135 name=__codelineno-20-135 href=#__codelineno-20-135></a>Name: count, dtype: int64
+<a id=__codelineno-20-136 name=__codelineno-20-136 href=#__codelineno-20-136></a>
+<a id=__codelineno-20-137 name=__codelineno-20-137 href=#__codelineno-20-137></a>Top event types:
+<a id=__codelineno-20-138 name=__codelineno-20-138 href=#__codelineno-20-138></a> event_type
+<a id=__codelineno-20-139 name=__codelineno-20-139 href=#__codelineno-20-139></a>api_call              25527
+<a id=__codelineno-20-140 name=__codelineno-20-140 href=#__codelineno-20-140></a>report_export         25441
+<a id=__codelineno-20-141 name=__codelineno-20-141 href=#__codelineno-20-141></a>search                25345
+<a id=__codelineno-20-142 name=__codelineno-20-142 href=#__codelineno-20-142></a>dashboard_view        25266
+<a id=__codelineno-20-143 name=__codelineno-20-143 href=#__codelineno-20-143></a>integration_setup     25235
+<a id=__codelineno-20-144 name=__codelineno-20-144 href=#__codelineno-20-144></a>settings_update       25184
+<a id=__codelineno-20-145 name=__codelineno-20-145 href=#__codelineno-20-145></a>file_upload           25105
+<a id=__codelineno-20-146 name=__codelineno-20-146 href=#__codelineno-20-146></a>team_invite           25057
+<a id=__codelineno-20-147 name=__codelineno-20-147 href=#__codelineno-20-147></a>notification_click    25052
+<a id=__codelineno-20-148 name=__codelineno-20-148 href=#__codelineno-20-148></a>advanced_reports      23706
+<a id=__codelineno-20-149 name=__codelineno-20-149 href=#__codelineno-20-149></a>Name: count, dtype: int64
+<a id=__codelineno-20-150 name=__codelineno-20-150 href=#__codelineno-20-150></a>
+<a id=__codelineno-20-151 name=__codelineno-20-151 href=#__codelineno-20-151></a>2026/03/08 15:52:21 INFO dspy.predict.rlm: RLM iteration 2/15
+<a id=__codelineno-20-152 name=__codelineno-20-152 href=#__codelineno-20-152></a>Reasoning: Next I should define churn/retention precisely and compute the main aggregates. Since `subscriptions.status` already indicates active vs cancelled, overall churn rate can be cancelled / total users. For retention by cohort, monthly signup cohorts with retained = active likely works, but I should also be careful about censoring because later cohorts have less time to churn. A good first pass is to compute churn/retention by signup month and by acquisition channel, plus a cohort-by-channel pivot. Then I can identify the worst channel and inspect whether its churn differs by plan mix. After that I’ll compare feature usage between retained and churned users, ideally normalizing by account age / pre-churn activity windows. First, compute merged base table, churn by cohort/channel/plan, and some cross-tabs.
+<a id=__codelineno-20-153 name=__codelineno-20-153 href=#__codelineno-20-153></a>Code:
+<a id=__codelineno-20-154 name=__codelineno-20-154 href=#__codelineno-20-154></a>```python
+<a id=__codelineno-20-155 name=__codelineno-20-155 href=#__codelineno-20-155></a>import pandas as pd
+<a id=__codelineno-20-156 name=__codelineno-20-156 href=#__codelineno-20-156></a>import numpy as np
+<a id=__codelineno-20-157 name=__codelineno-20-157 href=#__codelineno-20-157></a>
+<a id=__codelineno-20-158 name=__codelineno-20-158 href=#__codelineno-20-158></a>base = users.merge(subscriptions, on="user_id", how="inner", suffixes=("_user", "_sub"))
+<a id=__codelineno-20-159 name=__codelineno-20-159 href=#__codelineno-20-159></a>base["is_churned"] = base["status"].eq("cancelled")
+<a id=__codelineno-20-160 name=__codelineno-20-160 href=#__codelineno-20-160></a>base["is_retained"] = base["status"].eq("active")
+<a id=__codelineno-20-161 name=__codelineno-20-161 href=#__codelineno-20-161></a>base["signup_month"] = base["signup_date"].dt.to_period("M").astype(str)
+<a id=__codelineno-20-162 name=__codelineno-20-162 href=#__codelineno-20-162></a>
+<a id=__codelineno-20-163 name=__codelineno-20-163 href=#__codelineno-20-163></a>overall_churn_rate = base["is_churned"].mean()
+<a id=__codelineno-20-164 name=__codelineno-20-164 href=#__codelineno-20-164></a>
+<a id=__codelineno-20-165 name=__codelineno-20-165 href=#__codelineno-20-165></a>print("Overall churn rate:", overall_churn_rate)
+<a id=__codelineno-20-166 name=__codelineno-20-166 href=#__codelineno-20-166></a>
+<a id=__codelineno-20-167 name=__codelineno-20-167 href=#__codelineno-20-167></a>channel_stats = (
+<a id=__codelineno-20-168 name=__codelineno-20-168 href=#__codelineno-20-168></a>    base.groupby("acquisition_channel")
+<a id=__codelineno-20-169 name=__codelineno-20-169 href=#__codelineno-20-169></a>    .agg(
+<a id=__codelineno-20-170 name=__codelineno-20-170 href=#__codelineno-20-170></a>        users=("user_id", "count"),
+<a id=__codelineno-20-171 name=__codelineno-20-171 href=#__codelineno-20-171></a>        churn_rate=("is_churned", "mean"),
+<a id=__codelineno-20-172 name=__codelineno-20-172 href=#__codelineno-20-172></a>        retained_rate=("is_retained", "mean"),
+<a id=__codelineno-20-173 name=__codelineno-20-173 href=#__codelineno-20-173></a>        avg_mrr=("mrr", "mean")
+<a id=__codelineno-20-174 name=__codelineno-20-174 href=#__codelineno-20-174></a>    )
+<a id=__codelineno-20-175 name=__codelineno-20-175 href=#__codelineno-20-175></a>    .sort_values("churn_rate", ascending=False)
+<a id=__codelineno-20-176 name=__codelineno-20-176 href=#__codelineno-20-176></a>)
+<a id=__codelineno-20-177 name=__codelineno-20-177 href=#__codelineno-20-177></a>print("\nChurn by acquisition channel:\n", channel_stats)
+<a id=__codelineno-20-178 name=__codelineno-20-178 href=#__codelineno-20-178></a>
+<a id=__codelineno-20-179 name=__codelineno-20-179 href=#__codelineno-20-179></a>cohort_stats = (
+<a id=__codelineno-20-180 name=__codelineno-20-180 href=#__codelineno-20-180></a>    base.groupby("signup_month")
+<a id=__codelineno-20-181 name=__codelineno-20-181 href=#__codelineno-20-181></a>    .agg(
+<a id=__codelineno-20-182 name=__codelineno-20-182 href=#__codelineno-20-182></a>        users=("user_id", "count"),
+<a id=__codelineno-20-183 name=__codelineno-20-183 href=#__codelineno-20-183></a>        churn_rate=("is_churned", "mean"),
+<a id=__codelineno-20-184 name=__codelineno-20-184 href=#__codelineno-20-184></a>        retained_rate=("is_retained", "mean")
+<a id=__codelineno-20-185 name=__codelineno-20-185 href=#__codelineno-20-185></a>    )
+<a id=__codelineno-20-186 name=__codelineno-20-186 href=#__codelineno-20-186></a>    .sort_index()
+<a id=__codelineno-20-187 name=__codelineno-20-187 href=#__codelineno-20-187></a>)
+<a id=__codelineno-20-188 name=__codelineno-20-188 href=#__codelineno-20-188></a>print("\nChurn by signup cohort:\n", cohort_stats)
+<a id=__codelineno-20-189 name=__codelineno-20-189 href=#__codelineno-20-189></a>
+<a id=__codelineno-20-190 name=__codelineno-20-190 href=#__codelineno-20-190></a>cohort_channel = (
+<a id=__codelineno-20-191 name=__codelineno-20-191 href=#__codelineno-20-191></a>    base.groupby(["signup_month", "acquisition_channel"])["is_churned"]
+<a id=__codelineno-20-192 name=__codelineno-20-192 href=#__codelineno-20-192></a>    .mean()
+<a id=__codelineno-20-193 name=__codelineno-20-193 href=#__codelineno-20-193></a>    .unstack()
+<a id=__codelineno-20-194 name=__codelineno-20-194 href=#__codelineno-20-194></a>)
+<a id=__codelineno-20-195 name=__codelineno-20-195 href=#__codelineno-20-195></a>print("\nCohort x channel churn rate:\n", cohort_channel)
+<a id=__codelineno-20-196 name=__codelineno-20-196 href=#__codelineno-20-196></a>
+<a id=__codelineno-20-197 name=__codelineno-20-197 href=#__codelineno-20-197></a>plan_channel = (
+<a id=__codelineno-20-198 name=__codelineno-20-198 href=#__codelineno-20-198></a>    base.groupby(["acquisition_channel", "plan"])["is_churned"]
+<a id=__codelineno-20-199 name=__codelineno-20-199 href=#__codelineno-20-199></a>    .agg(["mean", "count"])
+<a id=__codelineno-20-200 name=__codelineno-20-200 href=#__codelineno-20-200></a>    .sort_values(["acquisition_channel", "mean"], ascending=[True, False])
+<a id=__codelineno-20-201 name=__codelineno-20-201 href=#__codelineno-20-201></a>)
+<a id=__codelineno-20-202 name=__codelineno-20-202 href=#__codelineno-20-202></a>print("\nChannel x plan churn:\n", plan_channel)
+<a id=__codelineno-20-203 name=__codelineno-20-203 href=#__codelineno-20-203></a>
+<a id=__codelineno-20-204 name=__codelineno-20-204 href=#__codelineno-20-204></a>print("\nOverall churn by plan:\n", base.groupby("plan")["is_churned"].mean().sort_values(ascending=False))
+<a id=__codelineno-20-205 name=__codelineno-20-205 href=#__codelineno-20-205></a>```
+<a id=__codelineno-20-206 name=__codelineno-20-206 href=#__codelineno-20-206></a>2026/03/08 15:52:21 INFO dspy.predict.rlm: Output (2,661 chars):
+<a id=__codelineno-20-207 name=__codelineno-20-207 href=#__codelineno-20-207></a>Overall churn rate: 0.2377
+<a id=__codelineno-20-208 name=__codelineno-20-208 href=#__codelineno-20-208></a>
+<a id=__codelineno-20-209 name=__codelineno-20-209 href=#__codelineno-20-209></a>Churn by acquisition channel:
+<a id=__codelineno-20-210 name=__codelineno-20-210 href=#__codelineno-20-210></a>                      users  churn_rate  retained_rate    avg_mrr
+<a id=__codelineno-20-211 name=__codelineno-20-211 href=#__codelineno-20-211></a>acquisition_channel                                             
+<a id=__codelineno-20-212 name=__codelineno-20-212 href=#__codelineno-20-212></a>paid_campaign_x       2469    0.447550       0.552450  50.027542
+<a id=__codelineno-20-213 name=__codelineno-20-213 href=#__codelineno-20-213></a>social                1507    0.230922       0.769078  51.277372
+<a id=__codelineno-20-214 name=__codelineno-20-214 href=#__codelineno-20-214></a>organic               3030    0.157756       0.842244  50.890429
+<a id=__codelineno-20-215 name=__codelineno-20-215 href=#__codelineno-20-215></a>referral              1495    0.151839       0.848161  50.537124
+<a id=__codelineno-20-216 name=__codelineno-20-216 href=#__codelineno-20-216></a>paid_campaign_y       1499    0.146097       0.853903  47.946631
+<a id=__codelineno-20-217 name=__codelineno-20-217 href=#__codelineno-20-217></a>
+<a id=__codelineno-20-218 name=__codelineno-20-218 href=#__codelineno-20-218></a>Churn by signup cohort:
+<a id=__codelineno-20-219 name=__codelineno-20-219 href=#__codelineno-20-219></a>               users  churn_rate  retained_rate
+<a id=__codelineno-20-220 name=__codelineno-20-220 href=#__codelineno-20-220></a>signup_month                                  
+<a id=__codelineno-20-221 name=__codelineno-20-221 href=#__codelineno-20-221></a>2024-01        2030    0.240887       0.759113
+<a id=__codelineno-20-222 name=__codelineno-20-222 href=#__codelineno-20-222></a>2024-02        1828    0.241247       0.758753
+<a id=__codelineno-20-223 name=__codelineno-20-223 href=#__codelineno-20-223></a>2024-03        2115    0.214657       0.785343
+<a id=__codelineno-20-224 name=__codelineno-20-224 href=#__codelineno-20-224></a>2024-04        1991    0.243094       0.756906
+<a id=__codelineno-20-225 name=__codelineno-20-225 href=#__codelineno-20-225></a>2024-05        2036    0.250000       0.750000
+<a id=__codelineno-20-226 name=__codelineno-20-226 href=#__codelineno-20-226></a>
+<a id=__codelineno-20-227 name=__codelineno-20-227 href=#__codelineno-20-227></a>Cohort x channel churn rate:
+<a id=__codelineno-20-228 name=__codelineno-20-228 href=#__codelineno-20-228></a> acquisition_channel   organic  paid_campaign_x  ...  referral    social
+<a id=__codelineno-20-229 name=__codelineno-20-229 href=#__codelineno-20-229></a>signup_month                                    ...                    
+<a id=__codelineno-20-230 name=__codelineno-20-230 href=#__codelineno-20-230></a>2024-01              0.142626         0.456979  ...  0.159509  0.253521
+<a id=__codelineno-20-231 name=__codelineno-20-231 href=#__codelineno-20-231></a>2024-02              0.176580         0.446009  ...  0.163763  0.245487
+<a id=__codelineno-20-232 name=__codelineno-20-232 href=#__codelineno-20-232></a>2024-03              0.143077         0.423301  ...  0.124138  0.190031
+<a id=__codelineno-20-233 name=__codelineno-20-233 href=#__codelineno-20-233></a>2024-04              0.161392         0.425703  ...  0.164875  0.238854
+<a id=__codelineno-20-234 name=__codelineno-20-234 href=#__codelineno-20-234></a>2024-05              0.168634         0.485207  ...  0.146965  0.231511
+<a id=__codelineno-20-235 name=__codelineno-20-235 href=#__codelineno-20-235></a>
+<a id=__codelineno-20-236 name=__codelineno-20-236 href=#__codelineno-20-236></a>[5 rows x 5 columns]
+<a id=__codelineno-20-237 name=__codelineno-20-237 href=#__codelineno-20-237></a>
+<a id=__codelineno-20-238 name=__codelineno-20-238 href=#__codelineno-20-238></a>Channel x plan churn:
+<a id=__codelineno-20-239 name=__codelineno-20-239 href=#__codelineno-20-239></a>                                     mean  count
+<a id=__codelineno-20-240 name=__codelineno-20-240 href=#__codelineno-20-240></a>acquisition_channel plan                       
+<a id=__codelineno-20-241 name=__codelineno-20-241 href=#__codelineno-20-241></a>organic             enterprise  0.176101    318
+<a id=__codelineno-20-242 name=__codelineno-20-242 href=#__codelineno-20-242></a>                    starter     0.159817    876
+<a id=__codelineno-20-243 name=__codelineno-20-243 href=#__codelineno-20-243></a>                    free        0.155629   1208
+<a id=__codelineno-20-244 name=__codelineno-20-244 href=#__codelineno-20-244></a>                    pro         0.149682    628
+<a id=__codelineno-20-245 name=__codelineno-20-245 href=#__codelineno-20-245></a>paid_campaign_x     free        0.456050    967
+<a id=__codelineno-20-246 name=__codelineno-20-246 href=#__codelineno-20-246></a>                    enterprise  0.447581    248
+<a id=__codelineno-20-247 name=__codelineno-20-247 href=#__codelineno-20-247></a>                    starter     0.443700    746
+<a id=__codelineno-20-248 name=__codelineno-20-248 href=#__codelineno-20-248></a>                    pro         0.437008    508
+<a id=__codelineno-20-249 name=__codelineno-20-249 href=#__codelineno-20-249></a>paid_campaign_y     starter     0.174946    463
+<a id=__codelineno-20-250 name=__codelineno-20-250 href=#__codelineno-20-250></a>                    pro         0.162338    308
+<a id=__codelineno-20-251 name=__codelineno-20-251 href=#__codelineno-20-251></a>                    enterprise  0.131387    137
+<a id=__codelineno-20-252 name=__codelineno-20-252 href=#__codelineno-20-252></a>                    free        0.118443    591
+<a id=__codelineno-20-253 name=__codelineno-20-253 href=#__codelineno-20-253></a>referral            free        0.181973    588
+<a id=__codelineno-20-254 name=__codelineno-20-254 href=#__codelineno-20-254></a>                    enterprise  0.141935    155
+<a id=__codelineno-20-255 name=__codelineno-20-255 href=#__codelineno-20-255></a>                    starter     0.131403    449
+<a id=__codelineno-20-256 name=__codelineno-20-256 href=#__codelineno-20-256></a>                    pro         0.128713    303
+<a id=__codelineno-20-257 name=__codelineno-20-257 href=#__codelineno-20-257></a>social              enterprise  0.245161    155
+<a id=__codelineno-20-258 name=__codelineno-20-258 href=#__codelineno-20-258></a>                    pro         0.235474    327
+<a id=__codelineno-20-259 name=__codelineno-20-259 href=#__codelineno-20-259></a>                    free        0.230241    582
+<a id=__codelineno-20-260 name=__codelineno-20-260 href=#__codelineno-20-260></a>                    starter     0.223476    443
+<a id=__codelineno-20-261 name=__codelineno-20-261 href=#__codelineno-20-261></a>
+<a id=__codelineno-20-262 name=__codelineno-20-262 href=#__codelineno-20-262></a>Overall churn by plan:
+<a id=__codelineno-20-263 name=__codelineno-20-263 href=#__codelineno-20-263></a> plan
+<a id=__codelineno-20-264 name=__codelineno-20-264 href=#__codelineno-20-264></a>enterprise    0.241856
+<a id=__codelineno-20-265 name=__codelineno-20-265 href=#__codelineno-20-265></a>free          0.238821
+<a id=__codelineno-20-266 name=__codelineno-20-266 href=#__codelineno-20-266></a>starter       0.238495
+<a id=__codelineno-20-267 name=__codelineno-20-267 href=#__codelineno-20-267></a>pro           0.232401
+<a id=__codelineno-20-268 name=__codelineno-20-268 href=#__codelineno-20-268></a>Name: is_churned, dtype: float64
+<a id=__codelineno-20-269 name=__codelineno-20-269 href=#__codelineno-20-269></a>
+<a id=__codelineno-20-270 name=__codelineno-20-270 href=#__codelineno-20-270></a>2026/03/08 15:52:45 INFO dspy.predict.rlm: RLM iteration 3/15
+<a id=__codelineno-20-271 name=__codelineno-20-271 href=#__codelineno-20-271></a>Reasoning: We’ve established overall churn and clearly identified `paid_campaign_x` as the worst acquisition channel, with materially higher churn across every plan and every cohort. Next, I should investigate feature usage differences between retained and churned users, especially whether campaign_x users engage less with key product features. To avoid bias from post-churn inactivity, compare usage in a standardized early-life window (e.g., first 14 days after signup/start) and also check basic activity metrics like number of events, active days, sessions, and feature adoption rates. Then examine cancellation reasons by channel to see if they align with behavior (e.g., missing features, no longer needed, too expensive). This should help identify a concrete root cause and support recommendations.
+<a id=__codelineno-20-272 name=__codelineno-20-272 href=#__codelineno-20-272></a>Code:
+<a id=__codelineno-20-273 name=__codelineno-20-273 href=#__codelineno-20-273></a>```python
+<a id=__codelineno-20-274 name=__codelineno-20-274 href=#__codelineno-20-274></a>import pandas as pd
+<a id=__codelineno-20-275 name=__codelineno-20-275 href=#__codelineno-20-275></a>import numpy as np
+<a id=__codelineno-20-276 name=__codelineno-20-276 href=#__codelineno-20-276></a>
+<a id=__codelineno-20-277 name=__codelineno-20-277 href=#__codelineno-20-277></a># Build event window relative to subscription/user start
+<a id=__codelineno-20-278 name=__codelineno-20-278 href=#__codelineno-20-278></a>base_cols = ["user_id", "signup_date", "acquisition_channel", "plan", "mrr", "status", "is_churned", "is_retained", "cancellation_reason"]
+<a id=__codelineno-20-279 name=__codelineno-20-279 href=#__codelineno-20-279></a>ue = base[base_cols].merge(events, on="user_id", how="left")
+<a id=__codelineno-20-280 name=__codelineno-20-280 href=#__codelineno-20-280></a>
+<a id=__codelineno-20-281 name=__codelineno-20-281 href=#__codelineno-20-281></a>ue["days_from_signup"] = (ue["timestamp"] - ue["signup_date"]).dt.days
+<a id=__codelineno-20-282 name=__codelineno-20-282 href=#__codelineno-20-282></a>early = ue[(ue["days_from_signup"] &gt;= 0) &amp; (ue["days_from_signup"] &lt;= 14)].copy()
+<a id=__codelineno-20-283 name=__codelineno-20-283 href=#__codelineno-20-283></a>
+<a id=__codelineno-20-284 name=__codelineno-20-284 href=#__codelineno-20-284></a># User-level early engagement metrics
+<a id=__codelineno-20-285 name=__codelineno-20-285 href=#__codelineno-20-285></a>user_early_metrics = (
+<a id=__codelineno-20-286 name=__codelineno-20-286 href=#__codelineno-20-286></a>    early.groupby("user_id")
+<a id=__codelineno-20-287 name=__codelineno-20-287 href=#__codelineno-20-287></a>    .agg(
+<a id=__codelineno-20-288 name=__codelineno-20-288 href=#__codelineno-20-288></a>        early_events=("event_type", "size"),
+<a id=__codelineno-20-289 name=__codelineno-20-289 href=#__codelineno-20-289></a>        early_active_days=("timestamp", lambda s: s.dt.date.nunique()),
+<a id=__codelineno-20-290 name=__codelineno-20-290 href=#__codelineno-20-290></a>        early_sessions=("session_id", "nunique"),
+<a id=__codelineno-20-291 name=__codelineno-20-291 href=#__codelineno-20-291></a>        early_total_duration=("duration_seconds", "sum"),
+<a id=__codelineno-20-292 name=__codelineno-20-292 href=#__codelineno-20-292></a>        early_unique_features=("event_type", "nunique"),
+<a id=__codelineno-20-293 name=__codelineno-20-293 href=#__codelineno-20-293></a>    )
+<a id=__codelineno-20-294 name=__codelineno-20-294 href=#__codelineno-20-294></a>    .reset_index()
+<a id=__codelineno-20-295 name=__codelineno-20-295 href=#__codelineno-20-295></a>)
+<a id=__codelineno-20-296 name=__codelineno-20-296 href=#__codelineno-20-296></a>
+<a id=__codelineno-20-297 name=__codelineno-20-297 href=#__codelineno-20-297></a># add zeros for users with no events in first 14 days
+<a id=__codelineno-20-298 name=__codelineno-20-298 href=#__codelineno-20-298></a>user_early_metrics = base[base_cols].merge(user_early_metrics, on="user_id", how="left")
+<a id=__codelineno-20-299 name=__codelineno-20-299 href=#__codelineno-20-299></a>for c in ["early_events", "early_active_days", "early_sessions", "early_total_duration", "early_unique_features"]:
+<a id=__codelineno-20-300 name=__codelineno-20-300 href=#__codelineno-20-300></a>    user_early_metrics[c] = user_early_metrics[c].fillna(0)
+<a id=__codelineno-20-301 name=__codelineno-20-301 href=#__codelineno-20-301></a>
+<a id=__codelineno-20-302 name=__codelineno-20-302 href=#__codelineno-20-302></a>print("Early engagement by retention status:")
+<a id=__codelineno-20-303 name=__codelineno-20-303 href=#__codelineno-20-303></a>print(
+<a id=__codelineno-20-304 name=__codelineno-20-304 href=#__codelineno-20-304></a>    user_early_metrics.groupby("status")[["early_events","early_active_days","early_sessions","early_total_duration","early_unique_features"]]
+<a id=__codelineno-20-305 name=__codelineno-20-305 href=#__codelineno-20-305></a>    .mean()
+<a id=__codelineno-20-306 name=__codelineno-20-306 href=#__codelineno-20-306></a>)
+<a id=__codelineno-20-307 name=__codelineno-20-307 href=#__codelineno-20-307></a>
+<a id=__codelineno-20-308 name=__codelineno-20-308 href=#__codelineno-20-308></a>print("\nEarly engagement by channel and status:")
+<a id=__codelineno-20-309 name=__codelineno-20-309 href=#__codelineno-20-309></a>print(
+<a id=__codelineno-20-310 name=__codelineno-20-310 href=#__codelineno-20-310></a>    user_early_metrics.groupby(["acquisition_channel","status"])[["early_events","early_active_days","early_sessions","early_unique_features"]]
+<a id=__codelineno-20-311 name=__codelineno-20-311 href=#__codelineno-20-311></a>    .mean()
+<a id=__codelineno-20-312 name=__codelineno-20-312 href=#__codelineno-20-312></a>)
+<a id=__codelineno-20-313 name=__codelineno-20-313 href=#__codelineno-20-313></a>
+<a id=__codelineno-20-314 name=__codelineno-20-314 href=#__codelineno-20-314></a># Feature adoption rates in first 14 days
+<a id=__codelineno-20-315 name=__codelineno-20-315 href=#__codelineno-20-315></a>feature_adoption = (
+<a id=__codelineno-20-316 name=__codelineno-20-316 href=#__codelineno-20-316></a>    early.assign(value=1)
+<a id=__codelineno-20-317 name=__codelineno-20-317 href=#__codelineno-20-317></a>    .pivot_table(index="user_id", columns="event_type", values="value", aggfunc="max", fill_value=0)
+<a id=__codelineno-20-318 name=__codelineno-20-318 href=#__codelineno-20-318></a>    .reset_index()
+<a id=__codelineno-20-319 name=__codelineno-20-319 href=#__codelineno-20-319></a>)
+<a id=__codelineno-20-320 name=__codelineno-20-320 href=#__codelineno-20-320></a>feature_adoption = base[base_cols].merge(feature_adoption, on="user_id", how="left").fillna(0)
+<a id=__codelineno-20-321 name=__codelineno-20-321 href=#__codelineno-20-321></a>
+<a id=__codelineno-20-322 name=__codelineno-20-322 href=#__codelineno-20-322></a>event_cols = [c for c in feature_adoption.columns if c not in base_cols]
+<a id=__codelineno-20-323 name=__codelineno-20-323 href=#__codelineno-20-323></a>adoption_by_status = feature_adoption.groupby("status")[event_cols].mean().T.sort_values("cancelled")
+<a id=__codelineno-20-324 name=__codelineno-20-324 href=#__codelineno-20-324></a>adoption_by_status["diff_active_minus_cancelled"] = adoption_by_status.get("active", 0) - adoption_by_status.get("cancelled", 0)
+<a id=__codelineno-20-325 name=__codelineno-20-325 href=#__codelineno-20-325></a>print("\nFeature adoption rate in first 14 days by status:")
+<a id=__codelineno-20-326 name=__codelineno-20-326 href=#__codelineno-20-326></a>print(adoption_by_status.sort_values("diff_active_minus_cancelled", ascending=False))
+<a id=__codelineno-20-327 name=__codelineno-20-327 href=#__codelineno-20-327></a>
+<a id=__codelineno-20-328 name=__codelineno-20-328 href=#__codelineno-20-328></a>adoption_by_channel_status = feature_adoption.groupby(["acquisition_channel","status"])[event_cols].mean()
+<a id=__codelineno-20-329 name=__codelineno-20-329 href=#__codelineno-20-329></a>
+<a id=__codelineno-20-330 name=__codelineno-20-330 href=#__codelineno-20-330></a>print("\nPaid Campaign X early feature adoption vs Organic (all users):")
+<a id=__codelineno-20-331 name=__codelineno-20-331 href=#__codelineno-20-331></a>compare_channels = feature_adoption.groupby("acquisition_channel")[event_cols].mean().loc[["paid_campaign_x","organic"]].T
+<a id=__codelineno-20-332 name=__codelineno-20-332 href=#__codelineno-20-332></a>compare_channels["diff_org_minus_pcx"] = compare_channels["organic"] - compare_channels["paid_campaign_x"]
+<a id=__codelineno-20-333 name=__codelineno-20-333 href=#__codelineno-20-333></a>print(compare_channels.sort_values("diff_org_minus_pcx", ascending=False))
+<a id=__codelineno-20-334 name=__codelineno-20-334 href=#__codelineno-20-334></a>
+<a id=__codelineno-20-335 name=__codelineno-20-335 href=#__codelineno-20-335></a>print("\nCancellation reasons by channel (row-normalized):")
+<a id=__codelineno-20-336 name=__codelineno-20-336 href=#__codelineno-20-336></a>cancel_reasons = (
+<a id=__codelineno-20-337 name=__codelineno-20-337 href=#__codelineno-20-337></a>    base[base["is_churned"]]
+<a id=__codelineno-20-338 name=__codelineno-20-338 href=#__codelineno-20-338></a>    .groupby(["acquisition_channel", "cancellation_reason"])
+<a id=__codelineno-20-339 name=__codelineno-20-339 href=#__codelineno-20-339></a>    .size()
+<a id=__codelineno-20-340 name=__codelineno-20-340 href=#__codelineno-20-340></a>    .unstack(fill_value=0)
+<a id=__codelineno-20-341 name=__codelineno-20-341 href=#__codelineno-20-341></a>)
+<a id=__codelineno-20-342 name=__codelineno-20-342 href=#__codelineno-20-342></a>cancel_reasons_pct = cancel_reasons.div(cancel_reasons.sum(axis=1), axis=0)
+<a id=__codelineno-20-343 name=__codelineno-20-343 href=#__codelineno-20-343></a>print(cancel_reasons_pct)
+<a id=__codelineno-20-344 name=__codelineno-20-344 href=#__codelineno-20-344></a>
+<a id=__codelineno-20-345 name=__codelineno-20-345 href=#__codelineno-20-345></a># specifically compare campaign_x churn reasons counts
+<a id=__codelineno-20-346 name=__codelineno-20-346 href=#__codelineno-20-346></a>print("\nCancellation reason counts for paid_campaign_x:")
+<a id=__codelineno-20-347 name=__codelineno-20-347 href=#__codelineno-20-347></a>print(base[(base["acquisition_channel"]=="paid_campaign_x") &amp; (base["is_churned"])]["cancellation_reason"].value_counts())
+<a id=__codelineno-20-348 name=__codelineno-20-348 href=#__codelineno-20-348></a>```
+<a id=__codelineno-20-349 name=__codelineno-20-349 href=#__codelineno-20-349></a>2026/03/08 15:52:47 INFO dspy.predict.rlm: Output (3,543 chars):
+<a id=__codelineno-20-350 name=__codelineno-20-350 href=#__codelineno-20-350></a>Early engagement by retention status:
+<a id=__codelineno-20-351 name=__codelineno-20-351 href=#__codelineno-20-351></a>           early_events  ...  early_unique_features
+<a id=__codelineno-20-352 name=__codelineno-20-352 href=#__codelineno-20-352></a>status                   ...                       
+<a id=__codelineno-20-353 name=__codelineno-20-353 href=#__codelineno-20-353></a>active         4.071232  ...               3.333202
+<a id=__codelineno-20-354 name=__codelineno-20-354 href=#__codelineno-20-354></a>cancelled      4.122423  ...               3.350862
+<a id=__codelineno-20-355 name=__codelineno-20-355 href=#__codelineno-20-355></a>
+<a id=__codelineno-20-356 name=__codelineno-20-356 href=#__codelineno-20-356></a>[2 rows x 5 columns]
+<a id=__codelineno-20-357 name=__codelineno-20-357 href=#__codelineno-20-357></a>
+<a id=__codelineno-20-358 name=__codelineno-20-358 href=#__codelineno-20-358></a>Early engagement by channel and status:
+<a id=__codelineno-20-359 name=__codelineno-20-359 href=#__codelineno-20-359></a>                               early_events  ...  early_unique_features
+<a id=__codelineno-20-360 name=__codelineno-20-360 href=#__codelineno-20-360></a>acquisition_channel status                   ...                       
+<a id=__codelineno-20-361 name=__codelineno-20-361 href=#__codelineno-20-361></a>organic             active         4.116379  ...               3.358934
+<a id=__codelineno-20-362 name=__codelineno-20-362 href=#__codelineno-20-362></a>                    cancelled      4.175732  ...               3.389121
+<a id=__codelineno-20-363 name=__codelineno-20-363 href=#__codelineno-20-363></a>paid_campaign_x     active         4.087243  ...               3.332111
+<a id=__codelineno-20-364 name=__codelineno-20-364 href=#__codelineno-20-364></a>                    cancelled      4.091403  ...               3.286878
+<a id=__codelineno-20-365 name=__codelineno-20-365 href=#__codelineno-20-365></a>paid_campaign_y     active         4.083594  ...               3.342188
+<a id=__codelineno-20-366 name=__codelineno-20-366 href=#__codelineno-20-366></a>                    cancelled      4.283105  ...               3.593607
+<a id=__codelineno-20-367 name=__codelineno-20-367 href=#__codelineno-20-367></a>referral            active         4.022871  ...               3.331230
+<a id=__codelineno-20-368 name=__codelineno-20-368 href=#__codelineno-20-368></a>                    cancelled      3.911894  ...               3.255507
+<a id=__codelineno-20-369 name=__codelineno-20-369 href=#__codelineno-20-369></a>social              active         3.992235  ...               3.270060
+<a id=__codelineno-20-370 name=__codelineno-20-370 href=#__codelineno-20-370></a>                    cancelled      4.183908  ...               3.410920
+<a id=__codelineno-20-371 name=__codelineno-20-371 href=#__codelineno-20-371></a>
+<a id=__codelineno-20-372 name=__codelineno-20-372 href=#__codelineno-20-372></a>[10 rows x 4 columns]
+<a id=__codelineno-20-373 name=__codelineno-20-373 href=#__codelineno-20-373></a>
+<a id=__codelineno-20-374 name=__codelineno-20-374 href=#__codelineno-20-374></a>Feature adoption rate in first 14 days by status:
+<a id=__codelineno-20-375 name=__codelineno-20-375 href=#__codelineno-20-375></a>status                active  cancelled  diff_active_minus_cancelled
+<a id=__codelineno-20-376 name=__codelineno-20-376 href=#__codelineno-20-376></a>advanced_reports    0.341467   0.188894                     0.152573
+<a id=__codelineno-20-377 name=__codelineno-20-377 href=#__codelineno-20-377></a>settings_update     0.337269   0.332352                     0.004917
+<a id=__codelineno-20-378 name=__codelineno-20-378 href=#__codelineno-20-378></a>api_call            0.332415   0.341186                    -0.008771
+<a id=__codelineno-20-379 name=__codelineno-20-379 href=#__codelineno-20-379></a>team_invite         0.329529   0.342448                    -0.012919
+<a id=__codelineno-20-380 name=__codelineno-20-380 href=#__codelineno-20-380></a>integration_setup   0.328348   0.342869                    -0.014521
+<a id=__codelineno-20-381 name=__codelineno-20-381 href=#__codelineno-20-381></a>notification_click  0.328348   0.349180                    -0.020831
+<a id=__codelineno-20-382 name=__codelineno-20-382 href=#__codelineno-20-382></a>search              0.337269   0.362642                    -0.025373
+<a id=__codelineno-20-383 name=__codelineno-20-383 href=#__codelineno-20-383></a>dashboard_view      0.338187   0.366008                    -0.027821
+<a id=__codelineno-20-384 name=__codelineno-20-384 href=#__codelineno-20-384></a>report_export       0.332546   0.361380                    -0.028834
+<a id=__codelineno-20-385 name=__codelineno-20-385 href=#__codelineno-20-385></a>file_upload         0.327824   0.363904                    -0.036080
+<a id=__codelineno-20-386 name=__codelineno-20-386 href=#__codelineno-20-386></a>
+<a id=__codelineno-20-387 name=__codelineno-20-387 href=#__codelineno-20-387></a>Paid Campaign X early feature adoption vs Organic (all users):
+<a id=__codelineno-20-388 name=__codelineno-20-388 href=#__codelineno-20-388></a>acquisition_channel  paid_campaign_x   organic  diff_org_minus_pcx
+<a id=__codelineno-20-389 name=__codelineno-20-389 href=#__codelineno-20-389></a>advanced_reports            0.187120  0.351815            0.164695
+<a id=__codelineno-20-390 name=__codelineno-20-390 href=#__codelineno-20-390></a>notification_click          0.333333  0.344554            0.011221
+<a id=__codelineno-20-391 name=__codelineno-20-391 href=#__codelineno-20-391></a>api_call                    0.338194  0.338944            0.000750
+<a id=__codelineno-20-392 name=__codelineno-20-392 href=#__codelineno-20-392></a>team_invite                 0.335763  0.330033           -0.005730
+<a id=__codelineno-20-393 name=__codelineno-20-393 href=#__codelineno-20-393></a>report_export               0.354800  0.343234           -0.011565
+<a id=__codelineno-20-394 name=__codelineno-20-394 href=#__codelineno-20-394></a>search                      0.358040  0.342904           -0.015135
+<a id=__codelineno-20-395 name=__codelineno-20-395 href=#__codelineno-20-395></a>settings_update             0.343459  0.324422           -0.019036
+<a id=__codelineno-20-396 name=__codelineno-20-396 href=#__codelineno-20-396></a>integration_setup           0.346294  0.324422           -0.021872
+<a id=__codelineno-20-397 name=__codelineno-20-397 href=#__codelineno-20-397></a>file_upload                 0.354800  0.329373           -0.025427
+<a id=__codelineno-20-398 name=__codelineno-20-398 href=#__codelineno-20-398></a>dashboard_view              0.360065  0.333993           -0.026071
+<a id=__codelineno-20-399 name=__codelineno-20-399 href=#__codelineno-20-399></a>
+<a id=__codelineno-20-400 name=__codelineno-20-400 href=#__codelineno-20-400></a>Cancellation reasons by channel (row-normalized):
+<a id=__codelineno-20-401 name=__codelineno-20-401 href=#__codelineno-20-401></a>cancellation_reason  missing_features  ...  too_expensive
+<a id=__codelineno-20-402 name=__codelineno-20-402 href=#__codelineno-20-402></a>acquisition_channel                    ...               
+<a id=__codelineno-20-403 name=__codelineno-20-403 href=#__codelineno-20-403></a>organic                      0.158996  ...       0.156904
+<a id=__codelineno-20-404 name=__codelineno-20-404 href=#__codelineno-20-404></a>paid_campaign_x              0.149321  ...       0.142986
+<a id=__codelineno-20-405 name=__codelineno-20-405 href=#__codelineno-20-405></a>paid_campaign_y              0.168950  ...       0.173516
+<a id=__codelineno-20-406 name=__codelineno-20-406 href=#__codelineno-20-406></a>referral                     0.140969  ...       0.176211
+<a id=__codelineno-20-407 name=__codelineno-20-407 href=#__codelineno-20-407></a>social                       0.163793  ...       0.204023
+<a id=__codelineno-20-408 name=__codelineno-20-408 href=#__codelineno-20-408></a>
+<a id=__codelineno-20-409 name=__codelineno-20-409 href=#__codelineno-20-409></a>[5 rows x 6 columns]
+<a id=__codelineno-20-410 name=__codelineno-20-410 href=#__codelineno-20-410></a>
+<a id=__codelineno-20-411 name=__codelineno-20-411 href=#__codelineno-20-411></a>Cancellation reason counts for paid_campaign_x:
+<a id=__codelineno-20-412 name=__codelineno-20-412 href=#__codelineno-20-412></a>cancellation_reason
+<a id=__codelineno-20-413 name=__codelineno-20-413 href=#__codelineno-20-413></a>switched_competitor    200
+<a id=__codelineno-20-414 name=__codelineno-20-414 href=#__codelineno-20-414></a>other                  197
+<a id=__codelineno-20-415 name=__codelineno-20-415 href=#__codelineno-20-415></a>no_longer_needed       196
+<a id=__codelineno-20-416 name=__codelineno-20-416 href=#__codelineno-20-416></a>poor_support           189
+<a id=__codelineno-20-417 name=__codelineno-20-417 href=#__codelineno-20-417></a>missing_features       165
+<a id=__codelineno-20-418 name=__codelineno-20-418 href=#__codelineno-20-418></a>too_expensive          158
+<a id=__codelineno-20-419 name=__codelineno-20-419 href=#__codelineno-20-419></a>Name: count, dtype: int64
+<a id=__codelineno-20-420 name=__codelineno-20-420 href=#__codelineno-20-420></a>
+<a id=__codelineno-20-421 name=__codelineno-20-421 href=#__codelineno-20-421></a>2026/03/08 15:53:03 INFO dspy.predict.rlm: RLM iteration 4/15
+<a id=__codelineno-20-422 name=__codelineno-20-422 href=#__codelineno-20-422></a>Reasoning: We know overall churn is 0.2377 and worst channel appears to be paid_campaign_x with consistently high churn across cohorts and plans. Early-life engagement volume is not lower for churned users, so the issue is likely not simple inactivity. A striking pattern is that retained users have much higher advanced_reports adoption, and paid_campaign_x has much lower advanced_reports adoption than organic. To strengthen the root-cause claim, I should quantify this relationship: churn by advanced_reports adoption overall and within channel/plan, and possibly a simple multivariate control (e.g., by channel + plan group rates). Also inspect whether cancellation reasons for users without advanced_reports skew toward missing_features / switched_competitor. Then I can form a solid key finding and recommendations.
+<a id=__codelineno-20-423 name=__codelineno-20-423 href=#__codelineno-20-423></a>Code:
+<a id=__codelineno-20-424 name=__codelineno-20-424 href=#__codelineno-20-424></a>```python
+<a id=__codelineno-20-425 name=__codelineno-20-425 href=#__codelineno-20-425></a># Quantify relationship between advanced_reports adoption and churn
+<a id=__codelineno-20-426 name=__codelineno-20-426 href=#__codelineno-20-426></a>fa = feature_adoption.copy()
+<a id=__codelineno-20-427 name=__codelineno-20-427 href=#__codelineno-20-427></a>fa["used_advanced_reports"] = fa["advanced_reports"] &gt; 0
+<a id=__codelineno-20-428 name=__codelineno-20-428 href=#__codelineno-20-428></a>
+<a id=__codelineno-20-429 name=__codelineno-20-429 href=#__codelineno-20-429></a>print("Overall churn by advanced_reports adoption:")
+<a id=__codelineno-20-430 name=__codelineno-20-430 href=#__codelineno-20-430></a>print(fa.groupby("used_advanced_reports")["is_churned"].agg(["mean", "count"]))
+<a id=__codelineno-20-431 name=__codelineno-20-431 href=#__codelineno-20-431></a>
+<a id=__codelineno-20-432 name=__codelineno-20-432 href=#__codelineno-20-432></a>print("\nChurn by channel and advanced_reports adoption:")
+<a id=__codelineno-20-433 name=__codelineno-20-433 href=#__codelineno-20-433></a>channel_adv = fa.groupby(["acquisition_channel", "used_advanced_reports"])["is_churned"].agg(["mean", "count"]).reset_index()
+<a id=__codelineno-20-434 name=__codelineno-20-434 href=#__codelineno-20-434></a>print(channel_adv)
+<a id=__codelineno-20-435 name=__codelineno-20-435 href=#__codelineno-20-435></a>
+<a id=__codelineno-20-436 name=__codelineno-20-436 href=#__codelineno-20-436></a>print("\nChurn by plan and advanced_reports adoption:")
+<a id=__codelineno-20-437 name=__codelineno-20-437 href=#__codelineno-20-437></a>plan_adv = fa.groupby(["plan", "used_advanced_reports"])["is_churned"].agg(["mean", "count"]).reset_index()
+<a id=__codelineno-20-438 name=__codelineno-20-438 href=#__codelineno-20-438></a>print(plan_adv)
+<a id=__codelineno-20-439 name=__codelineno-20-439 href=#__codelineno-20-439></a>
+<a id=__codelineno-20-440 name=__codelineno-20-440 href=#__codelineno-20-440></a>print("\nPaid Campaign X churn by plan and advanced_reports adoption:")
+<a id=__codelineno-20-441 name=__codelineno-20-441 href=#__codelineno-20-441></a>pcx_plan_adv = (
+<a id=__codelineno-20-442 name=__codelineno-20-442 href=#__codelineno-20-442></a>    fa[fa["acquisition_channel"] == "paid_campaign_x"]
+<a id=__codelineno-20-443 name=__codelineno-20-443 href=#__codelineno-20-443></a>    .groupby(["plan", "used_advanced_reports"])["is_churned"]
+<a id=__codelineno-20-444 name=__codelineno-20-444 href=#__codelineno-20-444></a>    .agg(["mean", "count"])
+<a id=__codelineno-20-445 name=__codelineno-20-445 href=#__codelineno-20-445></a>    .reset_index()
+<a id=__codelineno-20-446 name=__codelineno-20-446 href=#__codelineno-20-446></a>)
+<a id=__codelineno-20-447 name=__codelineno-20-447 href=#__codelineno-20-447></a>print(pcx_plan_adv)
+<a id=__codelineno-20-448 name=__codelineno-20-448 href=#__codelineno-20-448></a>
+<a id=__codelineno-20-449 name=__codelineno-20-449 href=#__codelineno-20-449></a>print("\nAdvanced_reports adoption by channel:")
+<a id=__codelineno-20-450 name=__codelineno-20-450 href=#__codelineno-20-450></a>print(fa.groupby("acquisition_channel")["used_advanced_reports"].mean().sort_values())
+<a id=__codelineno-20-451 name=__codelineno-20-451 href=#__codelineno-20-451></a>
+<a id=__codelineno-20-452 name=__codelineno-20-452 href=#__codelineno-20-452></a># Cancellation reasons by advanced_reports usage among churned users
+<a id=__codelineno-20-453 name=__codelineno-20-453 href=#__codelineno-20-453></a>churned_fa = fa[fa["is_churned"]].copy()
+<a id=__codelineno-20-454 name=__codelineno-20-454 href=#__codelineno-20-454></a>reason_by_adv = pd.crosstab(churned_fa["used_advanced_reports"], churned_fa["cancellation_reason"], normalize="index")
+<a id=__codelineno-20-455 name=__codelineno-20-455 href=#__codelineno-20-455></a>print("\nCancellation reasons among churned users by advanced_reports usage:")
+<a id=__codelineno-20-456 name=__codelineno-20-456 href=#__codelineno-20-456></a>print(reason_by_adv)
+<a id=__codelineno-20-457 name=__codelineno-20-457 href=#__codelineno-20-457></a>
+<a id=__codelineno-20-458 name=__codelineno-20-458 href=#__codelineno-20-458></a>print("\nPaid Campaign X cancellation reasons by advanced_reports usage:")
+<a id=__codelineno-20-459 name=__codelineno-20-459 href=#__codelineno-20-459></a>pcx_reason_by_adv = pd.crosstab(
+<a id=__codelineno-20-460 name=__codelineno-20-460 href=#__codelineno-20-460></a>    churned_fa[churned_fa["acquisition_channel"]=="paid_campaign_x"]["used_advanced_reports"],
+<a id=__codelineno-20-461 name=__codelineno-20-461 href=#__codelineno-20-461></a>    churned_fa[churned_fa["acquisition_channel"]=="paid_campaign_x"]["cancellation_reason"],
+<a id=__codelineno-20-462 name=__codelineno-20-462 href=#__codelineno-20-462></a>    normalize="index"
+<a id=__codelineno-20-463 name=__codelineno-20-463 href=#__codelineno-20-463></a>)
+<a id=__codelineno-20-464 name=__codelineno-20-464 href=#__codelineno-20-464></a>print(pcx_reason_by_adv)
+<a id=__codelineno-20-465 name=__codelineno-20-465 href=#__codelineno-20-465></a>```
+<a id=__codelineno-20-466 name=__codelineno-20-466 href=#__codelineno-20-466></a>2026/03/08 15:53:03 INFO dspy.predict.rlm: Output (2,852 chars):
+<a id=__codelineno-20-467 name=__codelineno-20-467 href=#__codelineno-20-467></a>Overall churn by advanced_reports adoption:
+<a id=__codelineno-20-468 name=__codelineno-20-468 href=#__codelineno-20-468></a>                           mean  count
+<a id=__codelineno-20-469 name=__codelineno-20-469 href=#__codelineno-20-469></a>used_advanced_reports                 
+<a id=__codelineno-20-470 name=__codelineno-20-470 href=#__codelineno-20-470></a>False                  0.277490   6948
+<a id=__codelineno-20-471 name=__codelineno-20-471 href=#__codelineno-20-471></a>True                   0.147117   3052
+<a id=__codelineno-20-472 name=__codelineno-20-472 href=#__codelineno-20-472></a>
+<a id=__codelineno-20-473 name=__codelineno-20-473 href=#__codelineno-20-473></a>Churn by channel and advanced_reports adoption:
+<a id=__codelineno-20-474 name=__codelineno-20-474 href=#__codelineno-20-474></a>  acquisition_channel  used_advanced_reports      mean  count
+<a id=__codelineno-20-475 name=__codelineno-20-475 href=#__codelineno-20-475></a>0             organic                  False  0.157841   1964
+<a id=__codelineno-20-476 name=__codelineno-20-476 href=#__codelineno-20-476></a>1             organic                   True  0.157598   1066
+<a id=__codelineno-20-477 name=__codelineno-20-477 href=#__codelineno-20-477></a>2     paid_campaign_x                  False  0.550573   2007
+<a id=__codelineno-20-478 name=__codelineno-20-478 href=#__codelineno-20-478></a>3     paid_campaign_x                   True  0.000000    462
+<a id=__codelineno-20-479 name=__codelineno-20-479 href=#__codelineno-20-479></a>4     paid_campaign_y                  False  0.138693    995
+<a id=__codelineno-20-480 name=__codelineno-20-480 href=#__codelineno-20-480></a>5     paid_campaign_y                   True  0.160714    504
+<a id=__codelineno-20-481 name=__codelineno-20-481 href=#__codelineno-20-481></a>6            referral                  False  0.152664    976
+<a id=__codelineno-20-482 name=__codelineno-20-482 href=#__codelineno-20-482></a>7            referral                   True  0.150289    519
+<a id=__codelineno-20-483 name=__codelineno-20-483 href=#__codelineno-20-483></a>8              social                  False  0.224652   1006
+<a id=__codelineno-20-484 name=__codelineno-20-484 href=#__codelineno-20-484></a>9              social                   True  0.243513    501
+<a id=__codelineno-20-485 name=__codelineno-20-485 href=#__codelineno-20-485></a>
+<a id=__codelineno-20-486 name=__codelineno-20-486 href=#__codelineno-20-486></a>Churn by plan and advanced_reports adoption:
+<a id=__codelineno-20-487 name=__codelineno-20-487 href=#__codelineno-20-487></a>         plan  used_advanced_reports      mean  count
+<a id=__codelineno-20-488 name=__codelineno-20-488 href=#__codelineno-20-488></a>0  enterprise                  False  0.285118    719
+<a id=__codelineno-20-489 name=__codelineno-20-489 href=#__codelineno-20-489></a>1  enterprise                   True  0.136054    294
+<a id=__codelineno-20-490 name=__codelineno-20-490 href=#__codelineno-20-490></a>2        free                  False  0.283103   2681
+<a id=__codelineno-20-491 name=__codelineno-20-491 href=#__codelineno-20-491></a>3        free                   True  0.144223   1255
+<a id=__codelineno-20-492 name=__codelineno-20-492 href=#__codelineno-20-492></a>4         pro                  False  0.268606   1478
+<a id=__codelineno-20-493 name=__codelineno-20-493 href=#__codelineno-20-493></a>5         pro                   True  0.142617    596
+<a id=__codelineno-20-494 name=__codelineno-20-494 href=#__codelineno-20-494></a>6     starter                  False  0.273913   2070
+<a id=__codelineno-20-495 name=__codelineno-20-495 href=#__codelineno-20-495></a>7     starter                   True  0.157663    907
+<a id=__codelineno-20-496 name=__codelineno-20-496 href=#__codelineno-20-496></a>
+<a id=__codelineno-20-497 name=__codelineno-20-497 href=#__codelineno-20-497></a>Paid Campaign X churn by plan and advanced_reports adoption:
+<a id=__codelineno-20-498 name=__codelineno-20-498 href=#__codelineno-20-498></a>         plan  used_advanced_reports      mean  count
+<a id=__codelineno-20-499 name=__codelineno-20-499 href=#__codelineno-20-499></a>0  enterprise                  False  0.541463    205
+<a id=__codelineno-20-500 name=__codelineno-20-500 href=#__codelineno-20-500></a>1  enterprise                   True  0.000000     43
+<a id=__codelineno-20-501 name=__codelineno-20-501 href=#__codelineno-20-501></a>2        free                  False  0.561783    785
+<a id=__codelineno-20-502 name=__codelineno-20-502 href=#__codelineno-20-502></a>3        free                   True  0.000000    182
+<a id=__codelineno-20-503 name=__codelineno-20-503 href=#__codelineno-20-503></a>4         pro                  False  0.529833    419
+<a id=__codelineno-20-504 name=__codelineno-20-504 href=#__codelineno-20-504></a>5         pro                   True  0.000000     89
+<a id=__codelineno-20-505 name=__codelineno-20-505 href=#__codelineno-20-505></a>6     starter                  False  0.553512    598
+<a id=__codelineno-20-506 name=__codelineno-20-506 href=#__codelineno-20-506></a>7     starter                   True  0.000000    148
+<a id=__codelineno-20-507 name=__codelineno-20-507 href=#__codelineno-20-507></a>
+<a id=__codelineno-20-508 name=__codelineno-20-508 href=#__codelineno-20-508></a>Advanced_reports adoption by channel:
+<a id=__codelineno-20-509 name=__codelineno-20-509 href=#__codelineno-20-509></a>acquisition_channel
+<a id=__codelineno-20-510 name=__codelineno-20-510 href=#__codelineno-20-510></a>paid_campaign_x    0.187120
+<a id=__codelineno-20-511 name=__codelineno-20-511 href=#__codelineno-20-511></a>social             0.332449
+<a id=__codelineno-20-512 name=__codelineno-20-512 href=#__codelineno-20-512></a>paid_campaign_y    0.336224
+<a id=__codelineno-20-513 name=__codelineno-20-513 href=#__codelineno-20-513></a>referral           0.347157
+<a id=__codelineno-20-514 name=__codelineno-20-514 href=#__codelineno-20-514></a>organic            0.351815
+<a id=__codelineno-20-515 name=__codelineno-20-515 href=#__codelineno-20-515></a>Name: used_advanced_reports, dtype: float64
+<a id=__codelineno-20-516 name=__codelineno-20-516 href=#__codelineno-20-516></a>
+<a id=__codelineno-20-517 name=__codelineno-20-517 href=#__codelineno-20-517></a>Cancellation reasons among churned users by advanced_reports usage:
+<a id=__codelineno-20-518 name=__codelineno-20-518 href=#__codelineno-20-518></a>cancellation_reason    missing_features  ...  too_expensive
+<a id=__codelineno-20-519 name=__codelineno-20-519 href=#__codelineno-20-519></a>used_advanced_reports                    ...               
+<a id=__codelineno-20-520 name=__codelineno-20-520 href=#__codelineno-20-520></a>False                          0.159751  ...       0.154564
+<a id=__codelineno-20-521 name=__codelineno-20-521 href=#__codelineno-20-521></a>True                           0.131403  ...       0.187082
+<a id=__codelineno-20-522 name=__codelineno-20-522 href=#__codelineno-20-522></a>
+<a id=__codelineno-20-523 name=__codelineno-20-523 href=#__codelineno-20-523></a>[2 rows x 6 columns]
+<a id=__codelineno-20-524 name=__codelineno-20-524 href=#__codelineno-20-524></a>
+<a id=__codelineno-20-525 name=__codelineno-20-525 href=#__codelineno-20-525></a>Paid Campaign X cancellation reasons by advanced_reports usage:
+<a id=__codelineno-20-526 name=__codelineno-20-526 href=#__codelineno-20-526></a>cancellation_reason    missing_features  ...  too_expensive
+<a id=__codelineno-20-527 name=__codelineno-20-527 href=#__codelineno-20-527></a>used_advanced_reports                    ...               
+<a id=__codelineno-20-528 name=__codelineno-20-528 href=#__codelineno-20-528></a>False                          0.149321  ...       0.142986
+<a id=__codelineno-20-529 name=__codelineno-20-529 href=#__codelineno-20-529></a>
+<a id=__codelineno-20-530 name=__codelineno-20-530 href=#__codelineno-20-530></a>[1 rows x 6 columns]
+<a id=__codelineno-20-531 name=__codelineno-20-531 href=#__codelineno-20-531></a>
+<a id=__codelineno-20-532 name=__codelineno-20-532 href=#__codelineno-20-532></a>2026/03/08 15:53:15 INFO dspy.predict.rlm: RLM iteration 5/15
+<a id=__codelineno-20-533 name=__codelineno-20-533 href=#__codelineno-20-533></a>Reasoning: We have a very strong signal, but the perfect 0% churn among paid_campaign_x users who used advanced_reports could be suspicious or still valid. Before submitting, I should verify counts/consistency and formulate a concise key finding. I also want to see if paid_campaign_x differs in advanced_reports adoption over cohorts and whether no users who churned ever used advanced_reports in that channel. Then I can safely submit with overall churn rate, worst channel, root cause, and recommendations focused on acquisition quality/onboarding to advanced_reports.
+<a id=__codelineno-20-534 name=__codelineno-20-534 href=#__codelineno-20-534></a>Code:
+<a id=__codelineno-20-535 name=__codelineno-20-535 href=#__codelineno-20-535></a>```python
+<a id=__codelineno-20-536 name=__codelineno-20-536 href=#__codelineno-20-536></a># Final verification and compact summary stats for submission
+<a id=__codelineno-20-537 name=__codelineno-20-537 href=#__codelineno-20-537></a>print("Overall churn rate check:", base["is_churned"].mean())
+<a id=__codelineno-20-538 name=__codelineno-20-538 href=#__codelineno-20-538></a>
+<a id=__codelineno-20-539 name=__codelineno-20-539 href=#__codelineno-20-539></a>worst_channel = channel_stats["churn_rate"].idxmax()
+<a id=__codelineno-20-540 name=__codelineno-20-540 href=#__codelineno-20-540></a>print("Worst channel:", worst_channel)
+<a id=__codelineno-20-541 name=__codelineno-20-541 href=#__codelineno-20-541></a>print(channel_stats.loc[worst_channel])
+<a id=__codelineno-20-542 name=__codelineno-20-542 href=#__codelineno-20-542></a>
+<a id=__codelineno-20-543 name=__codelineno-20-543 href=#__codelineno-20-543></a># Verify the striking advanced_reports pattern
+<a id=__codelineno-20-544 name=__codelineno-20-544 href=#__codelineno-20-544></a>pcx = fa[fa["acquisition_channel"] == "paid_campaign_x"].copy()
+<a id=__codelineno-20-545 name=__codelineno-20-545 href=#__codelineno-20-545></a>print("\nPaid Campaign X advanced_reports usage vs churn crosstab:")
+<a id=__codelineno-20-546 name=__codelineno-20-546 href=#__codelineno-20-546></a>print(pd.crosstab(pcx["used_advanced_reports"], pcx["status"], margins=True))
+<a id=__codelineno-20-547 name=__codelineno-20-547 href=#__codelineno-20-547></a>
+<a id=__codelineno-20-548 name=__codelineno-20-548 href=#__codelineno-20-548></a>print("\nPaid Campaign X advanced_reports adoption by signup cohort:")
+<a id=__codelineno-20-549 name=__codelineno-20-549 href=#__codelineno-20-549></a>print(
+<a id=__codelineno-20-550 name=__codelineno-20-550 href=#__codelineno-20-550></a>    pcx.groupby("signup_month")["used_advanced_reports"].mean()
+<a id=__codelineno-20-551 name=__codelineno-20-551 href=#__codelineno-20-551></a>)
+<a id=__codelineno-20-552 name=__codelineno-20-552 href=#__codelineno-20-552></a>
+<a id=__codelineno-20-553 name=__codelineno-20-553 href=#__codelineno-20-553></a>print("\nPaid Campaign X churn by cohort and advanced_reports usage:")
+<a id=__codelineno-20-554 name=__codelineno-20-554 href=#__codelineno-20-554></a>print(
+<a id=__codelineno-20-555 name=__codelineno-20-555 href=#__codelineno-20-555></a>    pcx.groupby(["signup_month", "used_advanced_reports"])["is_churned"]
+<a id=__codelineno-20-556 name=__codelineno-20-556 href=#__codelineno-20-556></a>    .agg(["mean", "count"])
+<a id=__codelineno-20-557 name=__codelineno-20-557 href=#__codelineno-20-557></a>)
+<a id=__codelineno-20-558 name=__codelineno-20-558 href=#__codelineno-20-558></a>
+<a id=__codelineno-20-559 name=__codelineno-20-559 href=#__codelineno-20-559></a># Compare campaign_x to others on adoption
+<a id=__codelineno-20-560 name=__codelineno-20-560 href=#__codelineno-20-560></a>adv_by_channel = fa.groupby("acquisition_channel")["used_advanced_reports"].mean().sort_values()
+<a id=__codelineno-20-561 name=__codelineno-20-561 href=#__codelineno-20-561></a>print("\nAdvanced reports adoption by channel:")
+<a id=__codelineno-20-562 name=__codelineno-20-562 href=#__codelineno-20-562></a>print(adv_by_channel)
+<a id=__codelineno-20-563 name=__codelineno-20-563 href=#__codelineno-20-563></a>
+<a id=__codelineno-20-564 name=__codelineno-20-564 href=#__codelineno-20-564></a># Prepare outputs
+<a id=__codelineno-20-565 name=__codelineno-20-565 href=#__codelineno-20-565></a>overall_churn_rate_out = float(base["is_churned"].mean())
+<a id=__codelineno-20-566 name=__codelineno-20-566 href=#__codelineno-20-566></a>worst_channel_out = str(worst_channel)
+<a id=__codelineno-20-567 name=__codelineno-20-567 href=#__codelineno-20-567></a>
+<a id=__codelineno-20-568 name=__codelineno-20-568 href=#__codelineno-20-568></a>key_finding_out = (
+<a id=__codelineno-20-569 name=__codelineno-20-569 href=#__codelineno-20-569></a>    "Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn "
+<a id=__codelineno-20-570 name=__codelineno-20-570 href=#__codelineno-20-570></a>    "across every signup cohort and plan. The strongest behavioral signal is early adoption "
+<a id=__codelineno-20-571 name=__codelineno-20-571 href=#__codelineno-20-571></a>    "of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while "
+<a id=__codelineno-20-572 name=__codelineno-20-572 href=#__codelineno-20-572></a>    "paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). "
+<a id=__codelineno-20-573 name=__codelineno-20-573 href=#__codelineno-20-573></a>    "Within paid_campaign_x, churn is concentrated entirely among users who never adopt advanced_reports, "
+<a id=__codelineno-20-574 name=__codelineno-20-574 href=#__codelineno-20-574></a>    "indicating the drop in retention is primarily an acquisition-quality/onboarding problem rather than "
+<a id=__codelineno-20-575 name=__codelineno-20-575 href=#__codelineno-20-575></a>    "a broad product usage decline."
+<a id=__codelineno-20-576 name=__codelineno-20-576 href=#__codelineno-20-576></a>)
+<a id=__codelineno-20-577 name=__codelineno-20-577 href=#__codelineno-20-577></a>
+<a id=__codelineno-20-578 name=__codelineno-20-578 href=#__codelineno-20-578></a>recommendations_out = (
+<a id=__codelineno-20-579 name=__codelineno-20-579 href=#__codelineno-20-579></a>    "1) Audit or pause paid_campaign_x because it is bringing in low-retention users. "
+<a id=__codelineno-20-580 name=__codelineno-20-580 href=#__codelineno-20-580></a>    "2) Redesign onboarding for campaign_x traffic to drive advanced_reports activation in the first 14 days "
+<a id=__codelineno-20-581 name=__codelineno-20-581 href=#__codelineno-20-581></a>    "(guided setup, templates, onboarding emails, success prompts). "
+<a id=__codelineno-20-582 name=__codelineno-20-582 href=#__codelineno-20-582></a>    "3) Make ad messaging and landing pages align with the advanced reporting value proposition so acquired users "
+<a id=__codelineno-20-583 name=__codelineno-20-583 href=#__codelineno-20-583></a>    "match the product's core use case. "
+<a id=__codelineno-20-584 name=__codelineno-20-584 href=#__codelineno-20-584></a>    "4) Track activation and retention by channel weekly, using advanced_reports adoption as the primary leading indicator."
+<a id=__codelineno-20-585 name=__codelineno-20-585 href=#__codelineno-20-585></a>)
+<a id=__codelineno-20-586 name=__codelineno-20-586 href=#__codelineno-20-586></a>
+<a id=__codelineno-20-587 name=__codelineno-20-587 href=#__codelineno-20-587></a>print("\nPrepared outputs:")
+<a id=__codelineno-20-588 name=__codelineno-20-588 href=#__codelineno-20-588></a>print(overall_churn_rate_out)
+<a id=__codelineno-20-589 name=__codelineno-20-589 href=#__codelineno-20-589></a>print(worst_channel_out)
+<a id=__codelineno-20-590 name=__codelineno-20-590 href=#__codelineno-20-590></a>print(key_finding_out)
+<a id=__codelineno-20-591 name=__codelineno-20-591 href=#__codelineno-20-591></a>print(recommendations_out)
+<a id=__codelineno-20-592 name=__codelineno-20-592 href=#__codelineno-20-592></a>```
+<a id=__codelineno-20-593 name=__codelineno-20-593 href=#__codelineno-20-593></a>2026/03/08 15:53:24 INFO dspy.predict.rlm: RLM iteration 6/15
+<a id=__codelineno-20-594 name=__codelineno-20-594 href=#__codelineno-20-594></a>Reasoning: The error happened because `fa`/`feature_adoption` was built from `base_cols`, which did not include `signup_month`. I already have enough evidence for the conclusion, but I should fix the verification step cleanly by adding `signup_month` back from `base` and reprinting the final sanity checks. Then, if the outputs look consistent, submit using variables computed in code to avoid retyping.
+<a id=__codelineno-20-595 name=__codelineno-20-595 href=#__codelineno-20-595></a>Code:
+<a id=__codelineno-20-596 name=__codelineno-20-596 href=#__codelineno-20-596></a>```python
+<a id=__codelineno-20-597 name=__codelineno-20-597 href=#__codelineno-20-597></a># Fix missing signup_month for verification
+<a id=__codelineno-20-598 name=__codelineno-20-598 href=#__codelineno-20-598></a>fa = feature_adoption.merge(base[["user_id", "signup_month"]], on="user_id", how="left")
+<a id=__codelineno-20-599 name=__codelineno-20-599 href=#__codelineno-20-599></a>
+<a id=__codelineno-20-600 name=__codelineno-20-600 href=#__codelineno-20-600></a>print("Overall churn rate check:", float(base["is_churned"].mean()))
+<a id=__codelineno-20-601 name=__codelineno-20-601 href=#__codelineno-20-601></a>
+<a id=__codelineno-20-602 name=__codelineno-20-602 href=#__codelineno-20-602></a>worst_channel = channel_stats["churn_rate"].idxmax()
+<a id=__codelineno-20-603 name=__codelineno-20-603 href=#__codelineno-20-603></a>print("\nWorst channel:", worst_channel)
+<a id=__codelineno-20-604 name=__codelineno-20-604 href=#__codelineno-20-604></a>print(channel_stats.loc[worst_channel])
+<a id=__codelineno-20-605 name=__codelineno-20-605 href=#__codelineno-20-605></a>
+<a id=__codelineno-20-606 name=__codelineno-20-606 href=#__codelineno-20-606></a>pcx = fa[fa["acquisition_channel"] == "paid_campaign_x"].copy()
+<a id=__codelineno-20-607 name=__codelineno-20-607 href=#__codelineno-20-607></a>
+<a id=__codelineno-20-608 name=__codelineno-20-608 href=#__codelineno-20-608></a>print("\nPaid Campaign X advanced_reports usage vs churn crosstab:")
+<a id=__codelineno-20-609 name=__codelineno-20-609 href=#__codelineno-20-609></a>print(pd.crosstab(pcx["used_advanced_reports"], pcx["status"], margins=True))
+<a id=__codelineno-20-610 name=__codelineno-20-610 href=#__codelineno-20-610></a>
+<a id=__codelineno-20-611 name=__codelineno-20-611 href=#__codelineno-20-611></a>print("\nPaid Campaign X advanced_reports adoption by signup cohort:")
+<a id=__codelineno-20-612 name=__codelineno-20-612 href=#__codelineno-20-612></a>print(pcx.groupby("signup_month")["used_advanced_reports"].mean())
+<a id=__codelineno-20-613 name=__codelineno-20-613 href=#__codelineno-20-613></a>
+<a id=__codelineno-20-614 name=__codelineno-20-614 href=#__codelineno-20-614></a>print("\nPaid Campaign X churn by cohort and advanced_reports usage:")
+<a id=__codelineno-20-615 name=__codelineno-20-615 href=#__codelineno-20-615></a>print(
+<a id=__codelineno-20-616 name=__codelineno-20-616 href=#__codelineno-20-616></a>    pcx.groupby(["signup_month", "used_advanced_reports"])["is_churned"]
+<a id=__codelineno-20-617 name=__codelineno-20-617 href=#__codelineno-20-617></a>    .agg(["mean", "count"])
+<a id=__codelineno-20-618 name=__codelineno-20-618 href=#__codelineno-20-618></a>)
+<a id=__codelineno-20-619 name=__codelineno-20-619 href=#__codelineno-20-619></a>
+<a id=__codelineno-20-620 name=__codelineno-20-620 href=#__codelineno-20-620></a>overall_churn_rate_out = float(base["is_churned"].mean())
+<a id=__codelineno-20-621 name=__codelineno-20-621 href=#__codelineno-20-621></a>worst_channel_out = str(worst_channel)
+<a id=__codelineno-20-622 name=__codelineno-20-622 href=#__codelineno-20-622></a>
+<a id=__codelineno-20-623 name=__codelineno-20-623 href=#__codelineno-20-623></a>key_finding_out = (
+<a id=__codelineno-20-624 name=__codelineno-20-624 href=#__codelineno-20-624></a>    "Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn "
+<a id=__codelineno-20-625 name=__codelineno-20-625 href=#__codelineno-20-625></a>    "across every signup cohort and plan. The strongest behavioral signal is early adoption "
+<a id=__codelineno-20-626 name=__codelineno-20-626 href=#__codelineno-20-626></a>    "of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while "
+<a id=__codelineno-20-627 name=__codelineno-20-627 href=#__codelineno-20-627></a>    "paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). "
+<a id=__codelineno-20-628 name=__codelineno-20-628 href=#__codelineno-20-628></a>    "Within paid_campaign_x, churn is concentrated among users who never adopt advanced_reports, "
+<a id=__codelineno-20-629 name=__codelineno-20-629 href=#__codelineno-20-629></a>    "indicating the retention drop is primarily an acquisition-quality/onboarding problem rather than "
+<a id=__codelineno-20-630 name=__codelineno-20-630 href=#__codelineno-20-630></a>    "a broad product usage decline."
+<a id=__codelineno-20-631 name=__codelineno-20-631 href=#__codelineno-20-631></a>)
+<a id=__codelineno-20-632 name=__codelineno-20-632 href=#__codelineno-20-632></a>
+<a id=__codelineno-20-633 name=__codelineno-20-633 href=#__codelineno-20-633></a>recommendations_out = (
+<a id=__codelineno-20-634 name=__codelineno-20-634 href=#__codelineno-20-634></a>    "Pause or tighten paid_campaign_x targeting; redesign onboarding for campaign_x users to drive "
+<a id=__codelineno-20-635 name=__codelineno-20-635 href=#__codelineno-20-635></a>    "advanced_reports activation in the first 14 days; align ad/landing-page messaging to the product's "
+<a id=__codelineno-20-636 name=__codelineno-20-636 href=#__codelineno-20-636></a>    "core reporting use case; and track weekly activation-to-retention funnels by channel with "
+<a id=__codelineno-20-637 name=__codelineno-20-637 href=#__codelineno-20-637></a>    "advanced_reports adoption as the leading indicator."
+<a id=__codelineno-20-638 name=__codelineno-20-638 href=#__codelineno-20-638></a>)
+<a id=__codelineno-20-639 name=__codelineno-20-639 href=#__codelineno-20-639></a>
+<a id=__codelineno-20-640 name=__codelineno-20-640 href=#__codelineno-20-640></a>print("\nPrepared outputs:")
+<a id=__codelineno-20-641 name=__codelineno-20-641 href=#__codelineno-20-641></a>print("overall_churn_rate_out =", overall_churn_rate_out)
+<a id=__codelineno-20-642 name=__codelineno-20-642 href=#__codelineno-20-642></a>print("worst_channel_out =", worst_channel_out)
+<a id=__codelineno-20-643 name=__codelineno-20-643 href=#__codelineno-20-643></a>print("key_finding_out =", key_finding_out)
+<a id=__codelineno-20-644 name=__codelineno-20-644 href=#__codelineno-20-644></a>print("recommendations_out =", recommendations_out)
+<a id=__codelineno-20-645 name=__codelineno-20-645 href=#__codelineno-20-645></a>
+<a id=__codelineno-20-646 name=__codelineno-20-646 href=#__codelineno-20-646></a>SUBMIT(overall_churn_rate_out, worst_channel_out, key_finding_out, recommendations_out)
+<a id=__codelineno-20-647 name=__codelineno-20-647 href=#__codelineno-20-647></a>```
+<a id=__codelineno-20-648 name=__codelineno-20-648 href=#__codelineno-20-648></a>2026/03/08 15:53:33 INFO dspy.predict.rlm: RLM iteration 7/15
+<a id=__codelineno-20-649 name=__codelineno-20-649 href=#__codelineno-20-649></a>Reasoning: Need fix because fa overwritten without used_advanced_reports. Recreate from feature_adoption/base including signup_month and used_advanced_reports, print sanity checks, then submit.
+<a id=__codelineno-20-650 name=__codelineno-20-650 href=#__codelineno-20-650></a>Code:
+<a id=__codelineno-20-651 name=__codelineno-20-651 href=#__codelineno-20-651></a>```python
+<a id=__codelineno-20-652 name=__codelineno-20-652 href=#__codelineno-20-652></a># Rebuild final verification table cleanly
+<a id=__codelineno-20-653 name=__codelineno-20-653 href=#__codelineno-20-653></a>fa = feature_adoption.merge(
+<a id=__codelineno-20-654 name=__codelineno-20-654 href=#__codelineno-20-654></a>    base[["user_id", "signup_month", "is_churned", "status", "acquisition_channel", "plan"]],
+<a id=__codelineno-20-655 name=__codelineno-20-655 href=#__codelineno-20-655></a>    on=["user_id", "is_churned", "status", "acquisition_channel", "plan"],
+<a id=__codelineno-20-656 name=__codelineno-20-656 href=#__codelineno-20-656></a>    how="left"
+<a id=__codelineno-20-657 name=__codelineno-20-657 href=#__codelineno-20-657></a>).copy()
+<a id=__codelineno-20-658 name=__codelineno-20-658 href=#__codelineno-20-658></a>
+<a id=__codelineno-20-659 name=__codelineno-20-659 href=#__codelineno-20-659></a>fa["used_advanced_reports"] = fa["advanced_reports"] &gt; 0
+<a id=__codelineno-20-660 name=__codelineno-20-660 href=#__codelineno-20-660></a>
+<a id=__codelineno-20-661 name=__codelineno-20-661 href=#__codelineno-20-661></a>print("Overall churn rate check:", float(base["is_churned"].mean()))
+<a id=__codelineno-20-662 name=__codelineno-20-662 href=#__codelineno-20-662></a>
+<a id=__codelineno-20-663 name=__codelineno-20-663 href=#__codelineno-20-663></a>worst_channel = channel_stats["churn_rate"].idxmax()
+<a id=__codelineno-20-664 name=__codelineno-20-664 href=#__codelineno-20-664></a>print("\nWorst channel:", worst_channel)
+<a id=__codelineno-20-665 name=__codelineno-20-665 href=#__codelineno-20-665></a>print(channel_stats.loc[worst_channel])
+<a id=__codelineno-20-666 name=__codelineno-20-666 href=#__codelineno-20-666></a>
+<a id=__codelineno-20-667 name=__codelineno-20-667 href=#__codelineno-20-667></a>pcx = fa[fa["acquisition_channel"] == "paid_campaign_x"].copy()
+<a id=__codelineno-20-668 name=__codelineno-20-668 href=#__codelineno-20-668></a>
+<a id=__codelineno-20-669 name=__codelineno-20-669 href=#__codelineno-20-669></a>print("\nPaid Campaign X advanced_reports usage vs churn crosstab:")
+<a id=__codelineno-20-670 name=__codelineno-20-670 href=#__codelineno-20-670></a>print(pd.crosstab(pcx["used_advanced_reports"], pcx["status"], margins=True))
+<a id=__codelineno-20-671 name=__codelineno-20-671 href=#__codelineno-20-671></a>
+<a id=__codelineno-20-672 name=__codelineno-20-672 href=#__codelineno-20-672></a>print("\nPaid Campaign X advanced_reports adoption by signup cohort:")
+<a id=__codelineno-20-673 name=__codelineno-20-673 href=#__codelineno-20-673></a>print(pcx.groupby("signup_month")["used_advanced_reports"].mean())
+<a id=__codelineno-20-674 name=__codelineno-20-674 href=#__codelineno-20-674></a>
+<a id=__codelineno-20-675 name=__codelineno-20-675 href=#__codelineno-20-675></a>print("\nPaid Campaign X churn by cohort and advanced_reports usage:")
+<a id=__codelineno-20-676 name=__codelineno-20-676 href=#__codelineno-20-676></a>print(
+<a id=__codelineno-20-677 name=__codelineno-20-677 href=#__codelineno-20-677></a>    pcx.groupby(["signup_month", "used_advanced_reports"])["is_churned"]
+<a id=__codelineno-20-678 name=__codelineno-20-678 href=#__codelineno-20-678></a>    .agg(["mean", "count"])
+<a id=__codelineno-20-679 name=__codelineno-20-679 href=#__codelineno-20-679></a>)
+<a id=__codelineno-20-680 name=__codelineno-20-680 href=#__codelineno-20-680></a>
+<a id=__codelineno-20-681 name=__codelineno-20-681 href=#__codelineno-20-681></a>overall_churn_rate_out = float(base["is_churned"].mean())
+<a id=__codelineno-20-682 name=__codelineno-20-682 href=#__codelineno-20-682></a>worst_channel_out = str(worst_channel)
+<a id=__codelineno-20-683 name=__codelineno-20-683 href=#__codelineno-20-683></a>
+<a id=__codelineno-20-684 name=__codelineno-20-684 href=#__codelineno-20-684></a>key_finding_out = (
+<a id=__codelineno-20-685 name=__codelineno-20-685 href=#__codelineno-20-685></a>    "Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn "
+<a id=__codelineno-20-686 name=__codelineno-20-686 href=#__codelineno-20-686></a>    "across every signup cohort and plan. The strongest behavioral signal is early adoption "
+<a id=__codelineno-20-687 name=__codelineno-20-687 href=#__codelineno-20-687></a>    "of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while "
+<a id=__codelineno-20-688 name=__codelineno-20-688 href=#__codelineno-20-688></a>    "paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). "
+<a id=__codelineno-20-689 name=__codelineno-20-689 href=#__codelineno-20-689></a>    "Within paid_campaign_x, churn is concentrated among users who never adopt advanced_reports, "
+<a id=__codelineno-20-690 name=__codelineno-20-690 href=#__codelineno-20-690></a>    "indicating the retention drop is primarily an acquisition-quality/onboarding problem rather than "
+<a id=__codelineno-20-691 name=__codelineno-20-691 href=#__codelineno-20-691></a>    "a broad product usage decline."
+<a id=__codelineno-20-692 name=__codelineno-20-692 href=#__codelineno-20-692></a>)
+<a id=__codelineno-20-693 name=__codelineno-20-693 href=#__codelineno-20-693></a>
+<a id=__codelineno-20-694 name=__codelineno-20-694 href=#__codelineno-20-694></a>recommendations_out = (
+<a id=__codelineno-20-695 name=__codelineno-20-695 href=#__codelineno-20-695></a>    "Pause or tighten paid_campaign_x targeting; redesign onboarding for campaign_x users to drive "
+<a id=__codelineno-20-696 name=__codelineno-20-696 href=#__codelineno-20-696></a>    "advanced_reports activation in the first 14 days; align ad and landing-page messaging to the product's "
+<a id=__codelineno-20-697 name=__codelineno-20-697 href=#__codelineno-20-697></a>    "core reporting use case; and track weekly activation-to-retention funnels by channel with "
+<a id=__codelineno-20-698 name=__codelineno-20-698 href=#__codelineno-20-698></a>    "advanced_reports adoption as the leading indicator."
+<a id=__codelineno-20-699 name=__codelineno-20-699 href=#__codelineno-20-699></a>)
+<a id=__codelineno-20-700 name=__codelineno-20-700 href=#__codelineno-20-700></a>
+<a id=__codelineno-20-701 name=__codelineno-20-701 href=#__codelineno-20-701></a>print("\nPrepared outputs:")
+<a id=__codelineno-20-702 name=__codelineno-20-702 href=#__codelineno-20-702></a>print("overall_churn_rate_out =", overall_churn_rate_out)
+<a id=__codelineno-20-703 name=__codelineno-20-703 href=#__codelineno-20-703></a>print("worst_channel_out =", worst_channel_out)
+<a id=__codelineno-20-704 name=__codelineno-20-704 href=#__codelineno-20-704></a>print("key_finding_out =", key_finding_out)
+<a id=__codelineno-20-705 name=__codelineno-20-705 href=#__codelineno-20-705></a>print("recommendations_out =", recommendations_out)
+<a id=__codelineno-20-706 name=__codelineno-20-706 href=#__codelineno-20-706></a>
+<a id=__codelineno-20-707 name=__codelineno-20-707 href=#__codelineno-20-707></a>SUBMIT(overall_churn_rate_out, worst_channel_out, key_finding_out, recommendations_out)
+<a id=__codelineno-20-708 name=__codelineno-20-708 href=#__codelineno-20-708></a>```
 </code></pre></div> <h2 id=7-results>7. Results<a class=headerlink href=#7-results title="Permanent link">¶</a></h2> <div class=highlight><pre><span></span><code><a id=__codelineno-16-1 name=__codelineno-16-1 href=#__codelineno-16-1></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Overall Churn Rate: </span><span class=si>{</span><span class=n>result</span><span class=o>.</span><span class=n>overall_churn_rate</span><span class=si>:</span><span class=s2>.1%</span><span class=si>}</span><span class=s2>"</span><span class=p>)</span>
 <a id=__codelineno-16-2 name=__codelineno-16-2 href=#__codelineno-16-2></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Worst Channel:     </span><span class=si>{</span><span class=n>result</span><span class=o>.</span><span class=n>worst_channel</span><span class=si>}</span><span class=s2>"</span><span class=p>)</span>
 <a id=__codelineno-16-3 name=__codelineno-16-3 href=#__codelineno-16-3></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"</span><span class=se>\n</span><span class=s2>Key Finding:</span><span class=se>\n</span><span class=s2>  </span><span class=si>{</span><span class=n>result</span><span class=o>.</span><span class=n>key_finding</span><span class=si>}</span><span class=s2>"</span><span class=p>)</span>
 <a id=__codelineno-16-4 name=__codelineno-16-4 href=#__codelineno-16-4></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"</span><span class=se>\n</span><span class=s2>Recommendations:</span><span class=se>\n</span><span class=s2>  </span><span class=si>{</span><span class=n>result</span><span class=o>.</span><span class=n>recommendations</span><span class=si>}</span><span class=s2>"</span><span class=p>)</span>
 <a id=__codelineno-16-5 name=__codelineno-16-5 href=#__codelineno-16-5></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"</span><span class=se>\n</span><span class=s2>RLM completed in </span><span class=si>{</span><span class=nb>len</span><span class=p>(</span><span class=n>result</span><span class=o>.</span><span class=n>trajectory</span><span class=p>)</span><span class=si>}</span><span class=s2> iterations"</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Overall Churn Rate: 23.8%
-Worst Channel:     paid_campaign_x
-
-Key Finding:
-  Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn across every signup cohort and plan. The strongest behavioral signal is early adoption of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). Within paid_campaign_x, churn is concentrated among users who never adopt advanced_reports, indicating the retention drop is primarily an acquisition-quality/onboarding problem rather than a broad product usage decline.
-
-Recommendations:
-  Pause or tighten paid_campaign_x targeting; redesign onboarding for campaign_x users to drive advanced_reports activation in the first 14 days; align ad and landing-page messaging to the product's core reporting use case; and track weekly activation-to-retention funnels by channel with advanced_reports adoption as the leading indicator.
-
-RLM completed in 7 iterations
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-21-1 name=__codelineno-21-1 href=#__codelineno-21-1></a>Overall Churn Rate: 23.8%
+<a id=__codelineno-21-2 name=__codelineno-21-2 href=#__codelineno-21-2></a>Worst Channel:     paid_campaign_x
+<a id=__codelineno-21-3 name=__codelineno-21-3 href=#__codelineno-21-3></a>
+<a id=__codelineno-21-4 name=__codelineno-21-4 href=#__codelineno-21-4></a>Key Finding:
+<a id=__codelineno-21-5 name=__codelineno-21-5 href=#__codelineno-21-5></a>  Churn is 23.77% overall, and paid_campaign_x is the clear outlier with 44.76% churn across every signup cohort and plan. The strongest behavioral signal is early adoption of advanced_reports: users who adopt it churn far less overall (14.7% vs 27.7%), while paid_campaign_x has by far the lowest advanced_reports adoption (18.7% vs ~33-35% for other channels). Within paid_campaign_x, churn is concentrated among users who never adopt advanced_reports, indicating the retention drop is primarily an acquisition-quality/onboarding problem rather than a broad product usage decline.
+<a id=__codelineno-21-6 name=__codelineno-21-6 href=#__codelineno-21-6></a>
+<a id=__codelineno-21-7 name=__codelineno-21-7 href=#__codelineno-21-7></a>Recommendations:
+<a id=__codelineno-21-8 name=__codelineno-21-8 href=#__codelineno-21-8></a>  Pause or tighten paid_campaign_x targeting; redesign onboarding for campaign_x users to drive advanced_reports activation in the first 14 days; align ad and landing-page messaging to the product's core reporting use case; and track weekly activation-to-retention funnels by channel with advanced_reports adoption as the leading indicator.
+<a id=__codelineno-21-9 name=__codelineno-21-9 href=#__codelineno-21-9></a>
+<a id=__codelineno-21-10 name=__codelineno-21-10 href=#__codelineno-21-10></a>RLM completed in 7 iterations
 </code></pre></div> <aside class=md-source-file> <span class=md-source-file__fact> <span class=md-icon title="Last update"> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg> </span> June 15, 2026 </span> </aside> </article> </div> <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script> <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script> </div> <button type=button class="md-top md-icon" data-md-component=top hidden> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg> Back to top </button> </main> <footer class=md-footer> <div class="md-footer-meta md-typeset"> <div class="md-footer-meta__inner md-grid"> <div class=md-copyright> <div class=md-copyright__highlight> © 2026 <a href=https://github.com/stanfordnlp target=_blank rel=noopener>DSPy</a> </div> Made with <a href=https://zensical.org/ target=_blank rel=noopener> Zensical </a> </div> <div class=md-social> <a href=https://github.com/stanfordnlp/dspy target=_blank rel=noopener title=github.com class=md-social__link> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill=currentColor d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg> </a> <a href=https://discord.gg/XCGy2WDCQB target=_blank rel=noopener title=discord.gg class=md-social__link> <svg xmlns=http://www.w3.org/2000/svg viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill=currentColor d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg> </a> </div> </div> </div> </footer> </div> <div class=md-dialog data-md-component=dialog role=status aria-atomic=true> <div class="md-dialog__inner md-typeset"></div> </div> <script id=__config type=application/json>{"annotate":null,"base":"../../../..","features":["navigation.tabs","navigation.path","navigation.indexes","navigation.expand","toc.follow","navigation.top","search.suggest","search.highlight","content.tabs.link","content.code.annotation","content.code.copy","navigation.footer"],"redirect":"../../../../redirect.json","search":"../../../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"provider":"mike"}}</script> <script src=../../../../assets/javascripts/bundle.8b1c90bd.min.js></script> <script src=../../../../js/runllm-widget.js></script> <script src=../../../../js/tutorial-nav.js></script> <script src=../../../../js/hero-interactive.js></script> </body> </html>

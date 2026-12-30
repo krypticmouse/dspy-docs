@@ -240,55 +240,55 @@
 <a id=__codelineno-13-5 name=__codelineno-13-5 href=#__codelineno-13-5></a><span class=nb>print</span><span class=p>(</span><span class=n>audio_similarity_metric</span><span class=p>(</span><span class=n>testset</span><span class=p>[</span><span class=mi>1</span><span class=p>],</span> <span class=n>pred</span><span class=p>))</span> <span class=c1>#0.5725605487823486</span>
 <a id=__codelineno-13-6 name=__codelineno-13-6 href=#__codelineno-13-6></a>
 <a id=__codelineno-13-7 name=__codelineno-13-7 href=#__codelineno-13-7></a><span class=n>dspy</span><span class=o>.</span><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=o>=</span><span class=mi>1</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>[34m[2025-05-15T22:01:22.667596][0m
-
-[31mSystem message:[0m
-
-Your input fields are:
-1. `raw_line` (str)
-2. `target_style` (str)
-Your output fields are:
-1. `reasoning` (str)
-2. `openai_instruction` (str)
-All interactions will be structured in the following way, with the appropriate values filled in.
-
-[[ ## raw_line ## ]]
-{raw_line}
-
-[[ ## target_style ## ]]
-{target_style}
-
-[[ ## reasoning ## ]]
-{reasoning}
-
-[[ ## openai_instruction ## ]]
-{openai_instruction}
-
-[[ ## completed ## ]]
-In adhering to this structure, your objective is: 
-        Generate an OpenAI TTS instruction that makes the TTS model speak the given line with the target emotion or style.
-
-
-[31mUser message:[0m
-
-[[ ## raw_line ## ]]
-It's eleven o'clock
-
-[[ ## target_style ## ]]
-disgust
-
-Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## openai_instruction ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mResponse:[0m
-
-[32m[[ ## reasoning ## ]]
-To generate the OpenAI TTS instruction, we need to specify the target emotion or style, which in this case is 'disgust'. We will use the OpenAI TTS instruction format, which includes the text to be spoken and the desired emotion or style.
-
-[[ ## openai_instruction ## ]]
-"Speak the following line with a tone of disgust: It's eleven o'clock"
-
-[[ ## completed ## ]][0m
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-21-1 name=__codelineno-21-1 href=#__codelineno-21-1></a>[34m[2025-05-15T22:01:22.667596][0m
+<a id=__codelineno-21-2 name=__codelineno-21-2 href=#__codelineno-21-2></a>
+<a id=__codelineno-21-3 name=__codelineno-21-3 href=#__codelineno-21-3></a>[31mSystem message:[0m
+<a id=__codelineno-21-4 name=__codelineno-21-4 href=#__codelineno-21-4></a>
+<a id=__codelineno-21-5 name=__codelineno-21-5 href=#__codelineno-21-5></a>Your input fields are:
+<a id=__codelineno-21-6 name=__codelineno-21-6 href=#__codelineno-21-6></a>1. `raw_line` (str)
+<a id=__codelineno-21-7 name=__codelineno-21-7 href=#__codelineno-21-7></a>2. `target_style` (str)
+<a id=__codelineno-21-8 name=__codelineno-21-8 href=#__codelineno-21-8></a>Your output fields are:
+<a id=__codelineno-21-9 name=__codelineno-21-9 href=#__codelineno-21-9></a>1. `reasoning` (str)
+<a id=__codelineno-21-10 name=__codelineno-21-10 href=#__codelineno-21-10></a>2. `openai_instruction` (str)
+<a id=__codelineno-21-11 name=__codelineno-21-11 href=#__codelineno-21-11></a>All interactions will be structured in the following way, with the appropriate values filled in.
+<a id=__codelineno-21-12 name=__codelineno-21-12 href=#__codelineno-21-12></a>
+<a id=__codelineno-21-13 name=__codelineno-21-13 href=#__codelineno-21-13></a>[[ ## raw_line ## ]]
+<a id=__codelineno-21-14 name=__codelineno-21-14 href=#__codelineno-21-14></a>{raw_line}
+<a id=__codelineno-21-15 name=__codelineno-21-15 href=#__codelineno-21-15></a>
+<a id=__codelineno-21-16 name=__codelineno-21-16 href=#__codelineno-21-16></a>[[ ## target_style ## ]]
+<a id=__codelineno-21-17 name=__codelineno-21-17 href=#__codelineno-21-17></a>{target_style}
+<a id=__codelineno-21-18 name=__codelineno-21-18 href=#__codelineno-21-18></a>
+<a id=__codelineno-21-19 name=__codelineno-21-19 href=#__codelineno-21-19></a>[[ ## reasoning ## ]]
+<a id=__codelineno-21-20 name=__codelineno-21-20 href=#__codelineno-21-20></a>{reasoning}
+<a id=__codelineno-21-21 name=__codelineno-21-21 href=#__codelineno-21-21></a>
+<a id=__codelineno-21-22 name=__codelineno-21-22 href=#__codelineno-21-22></a>[[ ## openai_instruction ## ]]
+<a id=__codelineno-21-23 name=__codelineno-21-23 href=#__codelineno-21-23></a>{openai_instruction}
+<a id=__codelineno-21-24 name=__codelineno-21-24 href=#__codelineno-21-24></a>
+<a id=__codelineno-21-25 name=__codelineno-21-25 href=#__codelineno-21-25></a>[[ ## completed ## ]]
+<a id=__codelineno-21-26 name=__codelineno-21-26 href=#__codelineno-21-26></a>In adhering to this structure, your objective is: 
+<a id=__codelineno-21-27 name=__codelineno-21-27 href=#__codelineno-21-27></a>        Generate an OpenAI TTS instruction that makes the TTS model speak the given line with the target emotion or style.
+<a id=__codelineno-21-28 name=__codelineno-21-28 href=#__codelineno-21-28></a>
+<a id=__codelineno-21-29 name=__codelineno-21-29 href=#__codelineno-21-29></a>
+<a id=__codelineno-21-30 name=__codelineno-21-30 href=#__codelineno-21-30></a>[31mUser message:[0m
+<a id=__codelineno-21-31 name=__codelineno-21-31 href=#__codelineno-21-31></a>
+<a id=__codelineno-21-32 name=__codelineno-21-32 href=#__codelineno-21-32></a>[[ ## raw_line ## ]]
+<a id=__codelineno-21-33 name=__codelineno-21-33 href=#__codelineno-21-33></a>It's eleven o'clock
+<a id=__codelineno-21-34 name=__codelineno-21-34 href=#__codelineno-21-34></a>
+<a id=__codelineno-21-35 name=__codelineno-21-35 href=#__codelineno-21-35></a>[[ ## target_style ## ]]
+<a id=__codelineno-21-36 name=__codelineno-21-36 href=#__codelineno-21-36></a>disgust
+<a id=__codelineno-21-37 name=__codelineno-21-37 href=#__codelineno-21-37></a>
+<a id=__codelineno-21-38 name=__codelineno-21-38 href=#__codelineno-21-38></a>Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## openai_instruction ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-21-39 name=__codelineno-21-39 href=#__codelineno-21-39></a>
+<a id=__codelineno-21-40 name=__codelineno-21-40 href=#__codelineno-21-40></a>
+<a id=__codelineno-21-41 name=__codelineno-21-41 href=#__codelineno-21-41></a>[31mResponse:[0m
+<a id=__codelineno-21-42 name=__codelineno-21-42 href=#__codelineno-21-42></a>
+<a id=__codelineno-21-43 name=__codelineno-21-43 href=#__codelineno-21-43></a>[32m[[ ## reasoning ## ]]
+<a id=__codelineno-21-44 name=__codelineno-21-44 href=#__codelineno-21-44></a>To generate the OpenAI TTS instruction, we need to specify the target emotion or style, which in this case is 'disgust'. We will use the OpenAI TTS instruction format, which includes the text to be spoken and the desired emotion or style.
+<a id=__codelineno-21-45 name=__codelineno-21-45 href=#__codelineno-21-45></a>
+<a id=__codelineno-21-46 name=__codelineno-21-46 href=#__codelineno-21-46></a>[[ ## openai_instruction ## ]]
+<a id=__codelineno-21-47 name=__codelineno-21-47 href=#__codelineno-21-47></a>"Speak the following line with a tone of disgust: It's eleven o'clock"
+<a id=__codelineno-21-48 name=__codelineno-21-48 href=#__codelineno-21-48></a>
+<a id=__codelineno-21-49 name=__codelineno-21-49 href=#__codelineno-21-49></a>[[ ## completed ## ]][0m
 </code></pre></div> <p>TTS Instruction: <div class=highlight><pre><span></span><code><a id=__codelineno-14-1 name=__codelineno-14-1 href=#__codelineno-14-1></a>Speak the following line with a tone of disgust: It's eleven o'clock
 </code></pre></div></p> <div class=highlight><pre><span></span><code><a id=__codelineno-15-1 name=__codelineno-15-1 href=#__codelineno-15-1></a><span class=kn>from</span><span class=w> </span><span class=nn>IPython.display</span><span class=w> </span><span class=kn>import</span> <span class=n>Audio</span>
 <a id=__codelineno-15-2 name=__codelineno-15-2 href=#__codelineno-15-2></a>
@@ -307,60 +307,60 @@ To generate the OpenAI TTS instruction, we need to specify the target emotion or
 <a id=__codelineno-17-3 name=__codelineno-17-3 href=#__codelineno-17-3></a><span class=nb>print</span><span class=p>(</span><span class=n>audio_similarity_metric</span><span class=p>(</span><span class=n>testset</span><span class=p>[</span><span class=mi>1</span><span class=p>],</span> <span class=n>pred</span><span class=p>))</span> <span class=c1>#0.6691027879714966</span>
 <a id=__codelineno-17-4 name=__codelineno-17-4 href=#__codelineno-17-4></a>
 <a id=__codelineno-17-5 name=__codelineno-17-5 href=#__codelineno-17-5></a><span class=n>dspy</span><span class=o>.</span><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=o>=</span><span class=mi>1</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>[34m[2025-05-15T22:09:40.088592][0m
-
-[31mSystem message:[0m
-
-Your input fields are:
-1. `raw_line` (str)
-2. `target_style` (str)
-Your output fields are:
-1. `reasoning` (str)
-2. `openai_instruction` (str)
-All interactions will be structured in the following way, with the appropriate values filled in.
-
-[[ ## raw_line ## ]]
-{raw_line}
-
-[[ ## target_style ## ]]
-{target_style}
-
-[[ ## reasoning ## ]]
-{reasoning}
-
-[[ ## openai_instruction ## ]]
-{openai_instruction}
-
-[[ ## completed ## ]]
-In adhering to this structure, your objective is: 
-        Generate an OpenAI TTS instruction that makes the TTS model speak the given line with the target emotion or style, as if the speaker is a [insert persona relevant to the task, e.g. "irate customer", "angry boss", etc.]. The instruction should specify the tone, pitch, and other characteristics of the speaker's voice to convey the target emotion.
-
-
-[31mUser message:[0m
-
-[[ ## raw_line ## ]]
-It's eleven o'clock
-
-[[ ## target_style ## ]]
-disgust
-
-Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## openai_instruction ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mResponse:[0m
-
-[32m[[ ## reasoning ## ]]
-To convey disgust, the speaker's voice should be characterized by a high-pitched tone, a slightly nasal quality, and a sense of revulsion. The speaker's words should be delivered with a sense of distaste and aversion, as if the speaker is trying to convey their strong negative emotions.
-
-[[ ## openai_instruction ## ]]
-Generate a text-to-speech synthesis of the input text "It's eleven o'clock" with the following characteristics: 
-- Tone: Disgusted
-- Pitch: High-pitched, slightly nasal
-- Emphasis: Emphasize the words to convey a sense of distaste and aversion
-- Volume: Moderate to loud, with a sense of rising inflection at the end to convey the speaker's strong negative emotions
-- Speaker: A person who is visibly and audibly disgusted, such as a character who has just been served a spoiled meal.
-
-[[ ## completed ## ]][0m
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-22-1 name=__codelineno-22-1 href=#__codelineno-22-1></a>[34m[2025-05-15T22:09:40.088592][0m
+<a id=__codelineno-22-2 name=__codelineno-22-2 href=#__codelineno-22-2></a>
+<a id=__codelineno-22-3 name=__codelineno-22-3 href=#__codelineno-22-3></a>[31mSystem message:[0m
+<a id=__codelineno-22-4 name=__codelineno-22-4 href=#__codelineno-22-4></a>
+<a id=__codelineno-22-5 name=__codelineno-22-5 href=#__codelineno-22-5></a>Your input fields are:
+<a id=__codelineno-22-6 name=__codelineno-22-6 href=#__codelineno-22-6></a>1. `raw_line` (str)
+<a id=__codelineno-22-7 name=__codelineno-22-7 href=#__codelineno-22-7></a>2. `target_style` (str)
+<a id=__codelineno-22-8 name=__codelineno-22-8 href=#__codelineno-22-8></a>Your output fields are:
+<a id=__codelineno-22-9 name=__codelineno-22-9 href=#__codelineno-22-9></a>1. `reasoning` (str)
+<a id=__codelineno-22-10 name=__codelineno-22-10 href=#__codelineno-22-10></a>2. `openai_instruction` (str)
+<a id=__codelineno-22-11 name=__codelineno-22-11 href=#__codelineno-22-11></a>All interactions will be structured in the following way, with the appropriate values filled in.
+<a id=__codelineno-22-12 name=__codelineno-22-12 href=#__codelineno-22-12></a>
+<a id=__codelineno-22-13 name=__codelineno-22-13 href=#__codelineno-22-13></a>[[ ## raw_line ## ]]
+<a id=__codelineno-22-14 name=__codelineno-22-14 href=#__codelineno-22-14></a>{raw_line}
+<a id=__codelineno-22-15 name=__codelineno-22-15 href=#__codelineno-22-15></a>
+<a id=__codelineno-22-16 name=__codelineno-22-16 href=#__codelineno-22-16></a>[[ ## target_style ## ]]
+<a id=__codelineno-22-17 name=__codelineno-22-17 href=#__codelineno-22-17></a>{target_style}
+<a id=__codelineno-22-18 name=__codelineno-22-18 href=#__codelineno-22-18></a>
+<a id=__codelineno-22-19 name=__codelineno-22-19 href=#__codelineno-22-19></a>[[ ## reasoning ## ]]
+<a id=__codelineno-22-20 name=__codelineno-22-20 href=#__codelineno-22-20></a>{reasoning}
+<a id=__codelineno-22-21 name=__codelineno-22-21 href=#__codelineno-22-21></a>
+<a id=__codelineno-22-22 name=__codelineno-22-22 href=#__codelineno-22-22></a>[[ ## openai_instruction ## ]]
+<a id=__codelineno-22-23 name=__codelineno-22-23 href=#__codelineno-22-23></a>{openai_instruction}
+<a id=__codelineno-22-24 name=__codelineno-22-24 href=#__codelineno-22-24></a>
+<a id=__codelineno-22-25 name=__codelineno-22-25 href=#__codelineno-22-25></a>[[ ## completed ## ]]
+<a id=__codelineno-22-26 name=__codelineno-22-26 href=#__codelineno-22-26></a>In adhering to this structure, your objective is: 
+<a id=__codelineno-22-27 name=__codelineno-22-27 href=#__codelineno-22-27></a>        Generate an OpenAI TTS instruction that makes the TTS model speak the given line with the target emotion or style, as if the speaker is a [insert persona relevant to the task, e.g. "irate customer", "angry boss", etc.]. The instruction should specify the tone, pitch, and other characteristics of the speaker's voice to convey the target emotion.
+<a id=__codelineno-22-28 name=__codelineno-22-28 href=#__codelineno-22-28></a>
+<a id=__codelineno-22-29 name=__codelineno-22-29 href=#__codelineno-22-29></a>
+<a id=__codelineno-22-30 name=__codelineno-22-30 href=#__codelineno-22-30></a>[31mUser message:[0m
+<a id=__codelineno-22-31 name=__codelineno-22-31 href=#__codelineno-22-31></a>
+<a id=__codelineno-22-32 name=__codelineno-22-32 href=#__codelineno-22-32></a>[[ ## raw_line ## ]]
+<a id=__codelineno-22-33 name=__codelineno-22-33 href=#__codelineno-22-33></a>It's eleven o'clock
+<a id=__codelineno-22-34 name=__codelineno-22-34 href=#__codelineno-22-34></a>
+<a id=__codelineno-22-35 name=__codelineno-22-35 href=#__codelineno-22-35></a>[[ ## target_style ## ]]
+<a id=__codelineno-22-36 name=__codelineno-22-36 href=#__codelineno-22-36></a>disgust
+<a id=__codelineno-22-37 name=__codelineno-22-37 href=#__codelineno-22-37></a>
+<a id=__codelineno-22-38 name=__codelineno-22-38 href=#__codelineno-22-38></a>Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## openai_instruction ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-22-39 name=__codelineno-22-39 href=#__codelineno-22-39></a>
+<a id=__codelineno-22-40 name=__codelineno-22-40 href=#__codelineno-22-40></a>
+<a id=__codelineno-22-41 name=__codelineno-22-41 href=#__codelineno-22-41></a>[31mResponse:[0m
+<a id=__codelineno-22-42 name=__codelineno-22-42 href=#__codelineno-22-42></a>
+<a id=__codelineno-22-43 name=__codelineno-22-43 href=#__codelineno-22-43></a>[32m[[ ## reasoning ## ]]
+<a id=__codelineno-22-44 name=__codelineno-22-44 href=#__codelineno-22-44></a>To convey disgust, the speaker's voice should be characterized by a high-pitched tone, a slightly nasal quality, and a sense of revulsion. The speaker's words should be delivered with a sense of distaste and aversion, as if the speaker is trying to convey their strong negative emotions.
+<a id=__codelineno-22-45 name=__codelineno-22-45 href=#__codelineno-22-45></a>
+<a id=__codelineno-22-46 name=__codelineno-22-46 href=#__codelineno-22-46></a>[[ ## openai_instruction ## ]]
+<a id=__codelineno-22-47 name=__codelineno-22-47 href=#__codelineno-22-47></a>Generate a text-to-speech synthesis of the input text "It's eleven o'clock" with the following characteristics: 
+<a id=__codelineno-22-48 name=__codelineno-22-48 href=#__codelineno-22-48></a>- Tone: Disgusted
+<a id=__codelineno-22-49 name=__codelineno-22-49 href=#__codelineno-22-49></a>- Pitch: High-pitched, slightly nasal
+<a id=__codelineno-22-50 name=__codelineno-22-50 href=#__codelineno-22-50></a>- Emphasis: Emphasize the words to convey a sense of distaste and aversion
+<a id=__codelineno-22-51 name=__codelineno-22-51 href=#__codelineno-22-51></a>- Volume: Moderate to loud, with a sense of rising inflection at the end to convey the speaker's strong negative emotions
+<a id=__codelineno-22-52 name=__codelineno-22-52 href=#__codelineno-22-52></a>- Speaker: A person who is visibly and audibly disgusted, such as a character who has just been served a spoiled meal.
+<a id=__codelineno-22-53 name=__codelineno-22-53 href=#__codelineno-22-53></a>
+<a id=__codelineno-22-54 name=__codelineno-22-54 href=#__codelineno-22-54></a>[[ ## completed ## ]][0m
 </code></pre></div> <p>MIPROv2 Optimized Program Instruction: <div class=highlight><pre><span></span><code><a id=__codelineno-18-1 name=__codelineno-18-1 href=#__codelineno-18-1></a>Generate an OpenAI TTS instruction that makes the TTS model speak the given line with the target emotion or style, as if the speaker is a [insert persona relevant to the task, e.g. "irate customer", "angry boss", etc.]. The instruction should specify the tone, pitch, and other characteristics of the speaker's voice to convey the target emotion.
 </code></pre></div></p> <p>TTS Instruction: <div class=highlight><pre><span></span><code><a id=__codelineno-19-1 name=__codelineno-19-1 href=#__codelineno-19-1></a>Generate a text-to-speech synthesis of the input text "It's eleven o'clock" with the following characteristics: 
 <a id=__codelineno-19-2 name=__codelineno-19-2 href=#__codelineno-19-2></a>- Tone: Disgusted

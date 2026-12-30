@@ -87,64 +87,64 @@
 <a id=__codelineno-5-2 name=__codelineno-5-2 href=#__codelineno-5-2></a><span class=n>response</span> <span class=o>=</span> <span class=n>qa</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"what are high memory and low memory on linux?"</span><span class=p>)</span>
 <a id=__codelineno-5-3 name=__codelineno-5-3 href=#__codelineno-5-3></a>
 <a id=__codelineno-5-4 name=__codelineno-5-4 href=#__codelineno-5-4></a><span class=nb>print</span><span class=p>(</span><span class=n>response</span><span class=o>.</span><span class=n>response</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>In Linux, "high memory" and "low memory" refer to different regions of the system's memory address space, particularly in the context of 32-bit architectures.
-
-- **Low Memory**: This typically refers to the memory that is directly accessible by the kernel. In a 32-bit system, this is usually the first 896 MB of RAM (from 0 to 896 MB). The kernel can directly map this memory, making it faster for the kernel to access and manage. Low memory is used for kernel data structures and for user processes that require direct access to memory.
-
-- **High Memory**: This refers to the memory above the low memory limit, which is not directly accessible by the kernel in a 32-bit system. This area is typically above 896 MB. The kernel cannot directly access this memory without using special mechanisms, such as mapping it into the kernel's address space when needed. High memory is used for user processes that require more memory than what is available in low memory.
-
-In summary, low memory is directly accessible by the kernel, while high memory requires additional steps for the kernel to access it, especially in 32-bit systems. In 64-bit systems, this distinction is less significant as the kernel can address a much larger memory space directly.
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-31-1 name=__codelineno-31-1 href=#__codelineno-31-1></a>In Linux, "high memory" and "low memory" refer to different regions of the system's memory address space, particularly in the context of 32-bit architectures.
+<a id=__codelineno-31-2 name=__codelineno-31-2 href=#__codelineno-31-2></a>
+<a id=__codelineno-31-3 name=__codelineno-31-3 href=#__codelineno-31-3></a>- **Low Memory**: This typically refers to the memory that is directly accessible by the kernel. In a 32-bit system, this is usually the first 896 MB of RAM (from 0 to 896 MB). The kernel can directly map this memory, making it faster for the kernel to access and manage. Low memory is used for kernel data structures and for user processes that require direct access to memory.
+<a id=__codelineno-31-4 name=__codelineno-31-4 href=#__codelineno-31-4></a>
+<a id=__codelineno-31-5 name=__codelineno-31-5 href=#__codelineno-31-5></a>- **High Memory**: This refers to the memory above the low memory limit, which is not directly accessible by the kernel in a 32-bit system. This area is typically above 896 MB. The kernel cannot directly access this memory without using special mechanisms, such as mapping it into the kernel's address space when needed. High memory is used for user processes that require more memory than what is available in low memory.
+<a id=__codelineno-31-6 name=__codelineno-31-6 href=#__codelineno-31-6></a>
+<a id=__codelineno-31-7 name=__codelineno-31-7 href=#__codelineno-31-7></a>In summary, low memory is directly accessible by the kernel, while high memory requires additional steps for the kernel to access it, especially in 32-bit systems. In 64-bit systems, this distinction is less significant as the kernel can address a much larger memory space directly.
 </code></pre></div> <p>Notice how the variable names we specified in the signature defined our input and output argument names and their role.</p> <p>Now, what did DSPy do to build this <code>qa</code> module? Nothing fancy in this example, yet. The module passed your signature, LM, and inputs to an Adapter, which is a layer that handles structuring the inputs and parsing structured outputs to fit your signature.</p> <p>Let’s see it directly. You can inspect the <code>n</code> last prompts sent by DSPy easily. Alternatively, if you enabled MLflow Tracing above, you can see the full LLM interactions for each program execution in a tree view.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-6-1 name=__codelineno-6-1 href=#__codelineno-6-1></a><span class=n>dspy</span><span class=o>.</span><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=o>=</span><span class=mi>1</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>[34m[2024-11-23T23:16:35.966534][0m
-
-[31mSystem message:[0m
-
-Your input fields are:
-1. `question` (str)
-
-Your output fields are:
-1. `response` (str)
-
-All interactions will be structured in the following way, with the appropriate values filled in.
-
-[[ ## question ## ]]
-{question}
-
-[[ ## response ## ]]
-{response}
-
-[[ ## completed ## ]]
-
-In adhering to this structure, your objective is: 
-        Given the fields `question`, produce the fields `response`.
-
-
-[31mUser message:[0m
-
-[[ ## question ## ]]
-what are high memory and low memory on linux?
-
-Respond with the corresponding output fields, starting with the field `[[ ## response ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mResponse:[0m
-
-[32m[[ ## response ## ]]
-In Linux, "high memory" and "low memory" refer to different regions of the system's memory address space, particularly in the context of 32-bit architectures.
-
-- **Low Memory**: This typically refers to the memory that is directly accessible by the kernel. In a 32-bit system, this is usually the first 896 MB of RAM (from 0 to 896 MB). The kernel can directly map this memory, making it faster for the kernel to access and manage. Low memory is used for kernel data structures and for user processes that require direct access to memory.
-
-- **High Memory**: This refers to the memory above the low memory limit, which is not directly accessible by the kernel in a 32-bit system. This area is typically above 896 MB. The kernel cannot directly access this memory without using special mechanisms, such as mapping it into the kernel's address space when needed. High memory is used for user processes that require more memory than what is available in low memory.
-
-In summary, low memory is directly accessible by the kernel, while high memory requires additional steps for the kernel to access it, especially in 32-bit systems. In 64-bit systems, this distinction is less significant as the kernel can address a much larger memory space directly.
-
-[[ ## completed ## ]][0m
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-32-1 name=__codelineno-32-1 href=#__codelineno-32-1></a>[34m[2024-11-23T23:16:35.966534][0m
+<a id=__codelineno-32-2 name=__codelineno-32-2 href=#__codelineno-32-2></a>
+<a id=__codelineno-32-3 name=__codelineno-32-3 href=#__codelineno-32-3></a>[31mSystem message:[0m
+<a id=__codelineno-32-4 name=__codelineno-32-4 href=#__codelineno-32-4></a>
+<a id=__codelineno-32-5 name=__codelineno-32-5 href=#__codelineno-32-5></a>Your input fields are:
+<a id=__codelineno-32-6 name=__codelineno-32-6 href=#__codelineno-32-6></a>1. `question` (str)
+<a id=__codelineno-32-7 name=__codelineno-32-7 href=#__codelineno-32-7></a>
+<a id=__codelineno-32-8 name=__codelineno-32-8 href=#__codelineno-32-8></a>Your output fields are:
+<a id=__codelineno-32-9 name=__codelineno-32-9 href=#__codelineno-32-9></a>1. `response` (str)
+<a id=__codelineno-32-10 name=__codelineno-32-10 href=#__codelineno-32-10></a>
+<a id=__codelineno-32-11 name=__codelineno-32-11 href=#__codelineno-32-11></a>All interactions will be structured in the following way, with the appropriate values filled in.
+<a id=__codelineno-32-12 name=__codelineno-32-12 href=#__codelineno-32-12></a>
+<a id=__codelineno-32-13 name=__codelineno-32-13 href=#__codelineno-32-13></a>[[ ## question ## ]]
+<a id=__codelineno-32-14 name=__codelineno-32-14 href=#__codelineno-32-14></a>{question}
+<a id=__codelineno-32-15 name=__codelineno-32-15 href=#__codelineno-32-15></a>
+<a id=__codelineno-32-16 name=__codelineno-32-16 href=#__codelineno-32-16></a>[[ ## response ## ]]
+<a id=__codelineno-32-17 name=__codelineno-32-17 href=#__codelineno-32-17></a>{response}
+<a id=__codelineno-32-18 name=__codelineno-32-18 href=#__codelineno-32-18></a>
+<a id=__codelineno-32-19 name=__codelineno-32-19 href=#__codelineno-32-19></a>[[ ## completed ## ]]
+<a id=__codelineno-32-20 name=__codelineno-32-20 href=#__codelineno-32-20></a>
+<a id=__codelineno-32-21 name=__codelineno-32-21 href=#__codelineno-32-21></a>In adhering to this structure, your objective is: 
+<a id=__codelineno-32-22 name=__codelineno-32-22 href=#__codelineno-32-22></a>        Given the fields `question`, produce the fields `response`.
+<a id=__codelineno-32-23 name=__codelineno-32-23 href=#__codelineno-32-23></a>
+<a id=__codelineno-32-24 name=__codelineno-32-24 href=#__codelineno-32-24></a>
+<a id=__codelineno-32-25 name=__codelineno-32-25 href=#__codelineno-32-25></a>[31mUser message:[0m
+<a id=__codelineno-32-26 name=__codelineno-32-26 href=#__codelineno-32-26></a>
+<a id=__codelineno-32-27 name=__codelineno-32-27 href=#__codelineno-32-27></a>[[ ## question ## ]]
+<a id=__codelineno-32-28 name=__codelineno-32-28 href=#__codelineno-32-28></a>what are high memory and low memory on linux?
+<a id=__codelineno-32-29 name=__codelineno-32-29 href=#__codelineno-32-29></a>
+<a id=__codelineno-32-30 name=__codelineno-32-30 href=#__codelineno-32-30></a>Respond with the corresponding output fields, starting with the field `[[ ## response ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-32-31 name=__codelineno-32-31 href=#__codelineno-32-31></a>
+<a id=__codelineno-32-32 name=__codelineno-32-32 href=#__codelineno-32-32></a>
+<a id=__codelineno-32-33 name=__codelineno-32-33 href=#__codelineno-32-33></a>[31mResponse:[0m
+<a id=__codelineno-32-34 name=__codelineno-32-34 href=#__codelineno-32-34></a>
+<a id=__codelineno-32-35 name=__codelineno-32-35 href=#__codelineno-32-35></a>[32m[[ ## response ## ]]
+<a id=__codelineno-32-36 name=__codelineno-32-36 href=#__codelineno-32-36></a>In Linux, "high memory" and "low memory" refer to different regions of the system's memory address space, particularly in the context of 32-bit architectures.
+<a id=__codelineno-32-37 name=__codelineno-32-37 href=#__codelineno-32-37></a>
+<a id=__codelineno-32-38 name=__codelineno-32-38 href=#__codelineno-32-38></a>- **Low Memory**: This typically refers to the memory that is directly accessible by the kernel. In a 32-bit system, this is usually the first 896 MB of RAM (from 0 to 896 MB). The kernel can directly map this memory, making it faster for the kernel to access and manage. Low memory is used for kernel data structures and for user processes that require direct access to memory.
+<a id=__codelineno-32-39 name=__codelineno-32-39 href=#__codelineno-32-39></a>
+<a id=__codelineno-32-40 name=__codelineno-32-40 href=#__codelineno-32-40></a>- **High Memory**: This refers to the memory above the low memory limit, which is not directly accessible by the kernel in a 32-bit system. This area is typically above 896 MB. The kernel cannot directly access this memory without using special mechanisms, such as mapping it into the kernel's address space when needed. High memory is used for user processes that require more memory than what is available in low memory.
+<a id=__codelineno-32-41 name=__codelineno-32-41 href=#__codelineno-32-41></a>
+<a id=__codelineno-32-42 name=__codelineno-32-42 href=#__codelineno-32-42></a>In summary, low memory is directly accessible by the kernel, while high memory requires additional steps for the kernel to access it, especially in 32-bit systems. In 64-bit systems, this distinction is less significant as the kernel can address a much larger memory space directly.
+<a id=__codelineno-32-43 name=__codelineno-32-43 href=#__codelineno-32-43></a>
+<a id=__codelineno-32-44 name=__codelineno-32-44 href=#__codelineno-32-44></a>[[ ## completed ## ]][0m
 </code></pre></div> <p>DSPy has various built-in modules, e.g. <code>dspy.ChainOfThought</code>, <code>dspy.RLM</code>, and <code>dspy.ReAct</code>. These are interchangeable with basic <code>dspy.Predict</code>: they take your signature, which is specific to your task, and they apply general-purpose prompting techniques and inference-time strategies to it.</p> <p>For example, <code>dspy.ChainOfThought</code> is an easy way to elicit <code>reasoning</code> out of your LM before it commits to the outputs requested in your signature.</p> <p>In the example below, we’ll omit <code>str</code> types (as the default type is string). You should feel free to experiment with other fields and types, e.g. try <code>topics: list[str]</code> or <code>is_realistic: bool</code>.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-7-1 name=__codelineno-7-1 href=#__codelineno-7-1></a><span class=n>cot</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>ChainOfThought</span><span class=p>(</span><span class=s1>'question -&gt; response'</span><span class=p>)</span>
 <a id=__codelineno-7-2 name=__codelineno-7-2 href=#__codelineno-7-2></a><span class=n>cot</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"should curly braces appear on their own line?"</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Prediction(
-    reasoning='The placement of curly braces on their own line depends on the coding style and conventions being followed. In some programming languages and style guides, such as the Allman style, curly braces are placed on their own line to enhance readability. In contrast, other styles, like K&amp;R style, place the opening brace on the same line as the control statement. Ultimately, it is a matter of personal or team preference, and consistency within a project is key.',
-    response='Curly braces can appear on their own line depending on the coding style you are following. If you prefer a style that enhances readability, such as the Allman style, then yes, they should be on their own line. However, if you are following a different style, like K&amp;R, they may not need to be. Consistency is important, so choose a style and stick with it.'
-)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-33-1 name=__codelineno-33-1 href=#__codelineno-33-1></a>Prediction(
+<a id=__codelineno-33-2 name=__codelineno-33-2 href=#__codelineno-33-2></a>    reasoning='The placement of curly braces on their own line depends on the coding style and conventions being followed. In some programming languages and style guides, such as the Allman style, curly braces are placed on their own line to enhance readability. In contrast, other styles, like K&amp;R style, place the opening brace on the same line as the control statement. Ultimately, it is a matter of personal or team preference, and consistency within a project is key.',
+<a id=__codelineno-33-3 name=__codelineno-33-3 href=#__codelineno-33-3></a>    response='Curly braces can appear on their own line depending on the coding style you are following. If you prefer a style that enhances readability, such as the Allman style, then yes, they should be on their own line. However, if you are following a different style, like K&amp;R, they may not need to be. Consistency is important, so choose a style and stick with it.'
+<a id=__codelineno-33-4 name=__codelineno-33-4 href=#__codelineno-33-4></a>)
 </code></pre></div> <p>Interestingly, asking for reasoning can make the output <code>response</code> shorter in this case. Is this a good thing or a bad thing? It depends on what you need: there’s no free lunch, but DSPy gives you the tools to experiment with different strategies extremely quickly.</p> <p>By the way, <code>dspy.ChainOfThought</code> is implemented in DSPy, using <code>dspy.Predict</code>. This is a good place to <code>dspy.inspect_history</code> if you’re curious.</p> <h2 id=using-dspy-well-involves-evaluation-and-iterative-development>Using DSPy well involves evaluation and iterative development.<a class=headerlink href=#using-dspy-well-involves-evaluation-and-iterative-development title="Permanent link">¶</a></h2> <p>You already know a lot about DSPy at this point. If all you want is quick scripting, this much of DSPy already enables a lot. Sprinkling DSPy signatures and modules into your Python control flow is a pretty ergonomic way to just get stuff done with LMs.</p> <p>That said, you’re likely here because you want to build a high-quality system and improve it over time. The way to do that in DSPy is to iterate fast by evaluating the quality of your system and using DSPy’s powerful tools, e.g. Optimizers.</p> <h2 id=manipulating-examples-in-dspy>Manipulating Examples in DSPy.<a class=headerlink href=#manipulating-examples-in-dspy title="Permanent link">¶</a></h2> <p>To measure the quality of your DSPy system, you need (1) a bunch of input values, like <code>question</code>s for example, and (2) a <code>metric</code> that can score the quality of an output from your system. Metrics vary widely. Some metrics need ground-truth labels of ideal outputs, e.g. for classification or question answering. Other metrics are self-supervised, e.g. checking faithfulness or lack of hallucination, perhaps using a DSPy program as a judge of these qualities.</p> <p>Let’s load a dataset of questions and their (pretty long) gold answers. Since we started this notebook with the goal of building <strong>a system for answering Tech questions</strong>, we obtained a bunch of StackExchange-based questions and their correct answers from the <a href=https://arxiv.org/abs/2407.13998>RAG-QA Arena</a> dataset.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-8-1 name=__codelineno-8-1 href=#__codelineno-8-1></a><span class=kn>import</span><span class=w> </span><span class=nn>json</span>
 <a id=__codelineno-8-2 name=__codelineno-8-2 href=#__codelineno-8-2></a><span class=kn>from</span><span class=w> </span><span class=nn>dspy.utils</span><span class=w> </span><span class=kn>import</span> <span class=n>download</span>
 <a id=__codelineno-8-3 name=__codelineno-8-3 href=#__codelineno-8-3></a>
@@ -155,22 +155,22 @@ In summary, low memory is directly accessible by the kernel, while high memory r
 <a id=__codelineno-8-8 name=__codelineno-8-8 href=#__codelineno-8-8></a>    <span class=n>data</span> <span class=o>=</span> <span class=p>[</span><span class=n>json</span><span class=o>.</span><span class=n>loads</span><span class=p>(</span><span class=n>line</span><span class=p>)</span> <span class=k>for</span> <span class=n>line</span> <span class=ow>in</span> <span class=n>f</span><span class=p>]</span>
 </code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-9-1 name=__codelineno-9-1 href=#__codelineno-9-1></a><span class=c1># Inspect one datapoint.</span>
 <a id=__codelineno-9-2 name=__codelineno-9-2 href=#__codelineno-9-2></a><span class=n>data</span><span class=p>[</span><span class=mi>0</span><span class=p>]</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>{'question': 'why igp is used in mpls?',
- 'response': "An IGP exchanges routing prefixes between gateways/routers.  \nWithout a routing protocol, you'd have to configure each route on every router and you'd have no dynamic updates when routes change because of link failures. \nFuthermore, within an MPLS network, an IGP is vital for advertising the internal topology and ensuring connectivity for MP-BGP inside the network.",
- 'gold_doc_ids': [2822, 2823]}
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-34-1 name=__codelineno-34-1 href=#__codelineno-34-1></a>{'question': 'why igp is used in mpls?',
+<a id=__codelineno-34-2 name=__codelineno-34-2 href=#__codelineno-34-2></a> 'response': "An IGP exchanges routing prefixes between gateways/routers.  \nWithout a routing protocol, you'd have to configure each route on every router and you'd have no dynamic updates when routes change because of link failures. \nFuthermore, within an MPLS network, an IGP is vital for advertising the internal topology and ensuring connectivity for MP-BGP inside the network.",
+<a id=__codelineno-34-3 name=__codelineno-34-3 href=#__codelineno-34-3></a> 'gold_doc_ids': [2822, 2823]}
 </code></pre></div> <p>Given a simple dict like this, let’s create a list of <code>dspy.Example</code>s, which is the datatype that carries training (or test) datapoints in DSPy.</p> <p>When you build a <code>dspy.Example</code>, you should generally specify <code>.with_inputs("field1", "field2", ...)</code> to indicate which fields are inputs. The other fields are treated as labels or metadata.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-10-1 name=__codelineno-10-1 href=#__codelineno-10-1></a><span class=n>data</span> <span class=o>=</span> <span class=p>[</span><span class=n>dspy</span><span class=o>.</span><span class=n>Example</span><span class=p>(</span><span class=o>**</span><span class=n>d</span><span class=p>)</span><span class=o>.</span><span class=n>with_inputs</span><span class=p>(</span><span class=s1>'question'</span><span class=p>)</span> <span class=k>for</span> <span class=n>d</span> <span class=ow>in</span> <span class=n>data</span><span class=p>]</span>
 <a id=__codelineno-10-2 name=__codelineno-10-2 href=#__codelineno-10-2></a>
 <a id=__codelineno-10-3 name=__codelineno-10-3 href=#__codelineno-10-3></a><span class=c1># Let's pick an `example` here from the data.</span>
 <a id=__codelineno-10-4 name=__codelineno-10-4 href=#__codelineno-10-4></a><span class=n>example</span> <span class=o>=</span> <span class=n>data</span><span class=p>[</span><span class=mi>2</span><span class=p>]</span>
 <a id=__codelineno-10-5 name=__codelineno-10-5 href=#__codelineno-10-5></a><span class=n>example</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Example({'question': 'why are my text messages coming up as maybe?', 'response': 'This is part of the Proactivity features new with iOS 9: It looks at info in emails to see if anyone with this number sent you an email and if it finds the phone number associated with a contact from your email, it will show you "Maybe". \n\nHowever, it has been suggested there is a bug in iOS 11.2 that can result in "Maybe" being displayed even when "Find Contacts in Other Apps" is disabled.', 'gold_doc_ids': [3956, 3957, 8034]}) (input_keys={'question'})
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-35-1 name=__codelineno-35-1 href=#__codelineno-35-1></a>Example({'question': 'why are my text messages coming up as maybe?', 'response': 'This is part of the Proactivity features new with iOS 9: It looks at info in emails to see if anyone with this number sent you an email and if it finds the phone number associated with a contact from your email, it will show you "Maybe". \n\nHowever, it has been suggested there is a bug in iOS 11.2 that can result in "Maybe" being displayed even when "Find Contacts in Other Apps" is disabled.', 'gold_doc_ids': [3956, 3957, 8034]}) (input_keys={'question'})
 </code></pre></div> <p>Now, let’s divide the data into:</p> <ul> <li> <p>Training (and with it Validation) set:</p> <ul> <li>These are the splits you typically give to DSPy optimizers.</li> <li>Optimizers typically learn directly from the training examples and check their progress using the validation examples.</li> <li>It’s good to have 30–300 examples for training and validation each.</li> <li>For prompt optimizers in particular, it’s often better to pass <em>more</em> validation than training.</li> <li>Below, we’ll use 200 in total. MIPROv2 will split them into 20% training and 80% validation if you don’t pass a valset.</li> </ul> </li> <li> <p>Development and Test sets: The rest, typically on the order of 30–1000, can be used for:</p> <ul> <li>development (i.e., you can inspect them as you iterate on your system) and</li> <li>testing (final held-out evaluation).</li> </ul> </li> </ul> <div class=highlight><pre><span></span><code><a id=__codelineno-11-1 name=__codelineno-11-1 href=#__codelineno-11-1></a><span class=kn>import</span><span class=w> </span><span class=nn>random</span>
 <a id=__codelineno-11-2 name=__codelineno-11-2 href=#__codelineno-11-2></a>
 <a id=__codelineno-11-3 name=__codelineno-11-3 href=#__codelineno-11-3></a><span class=n>random</span><span class=o>.</span><span class=n>Random</span><span class=p>(</span><span class=mi>0</span><span class=p>)</span><span class=o>.</span><span class=n>shuffle</span><span class=p>(</span><span class=n>data</span><span class=p>)</span>
 <a id=__codelineno-11-4 name=__codelineno-11-4 href=#__codelineno-11-4></a><span class=n>trainset</span><span class=p>,</span> <span class=n>devset</span><span class=p>,</span> <span class=n>testset</span> <span class=o>=</span> <span class=n>data</span><span class=p>[:</span><span class=mi>200</span><span class=p>],</span> <span class=n>data</span><span class=p>[</span><span class=mi>200</span><span class=p>:</span><span class=mi>500</span><span class=p>],</span> <span class=n>data</span><span class=p>[</span><span class=mi>500</span><span class=p>:</span><span class=mi>1000</span><span class=p>]</span>
 <a id=__codelineno-11-5 name=__codelineno-11-5 href=#__codelineno-11-5></a>
 <a id=__codelineno-11-6 name=__codelineno-11-6 href=#__codelineno-11-6></a><span class=nb>len</span><span class=p>(</span><span class=n>trainset</span><span class=p>),</span> <span class=nb>len</span><span class=p>(</span><span class=n>devset</span><span class=p>),</span> <span class=nb>len</span><span class=p>(</span><span class=n>testset</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>(200, 300, 500)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-36-1 name=__codelineno-36-1 href=#__codelineno-36-1></a>(200, 300, 500)
 </code></pre></div> <h2 id=evaluation-in-dspy>Evaluation in DSPy.<a class=headerlink href=#evaluation-in-dspy title="Permanent link">¶</a></h2> <p>What kind of metric can suit our question-answering task? There are many choices, but since the answers are long, we may ask: How well does the system response <em>cover</em> all key facts in the gold response? And the other way around, how well is the system response <em>not saying things</em> that aren’t in the gold response?</p> <p>That metric is essentially a <strong>semantic F1</strong>, so let’s load a <code>SemanticF1</code> metric from DSPy. This metric is actually implemented as a <a href=https://github.com/stanfordnlp/dspy/blob/main/dspy/evaluate/auto_evaluation.py#L21>very simple DSPy module</a> using whatever LM we’re working with.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-12-1 name=__codelineno-12-1 href=#__codelineno-12-1></a><span class=kn>from</span><span class=w> </span><span class=nn>dspy.evaluate</span><span class=w> </span><span class=kn>import</span> <span class=n>SemanticF1</span>
 <a id=__codelineno-12-2 name=__codelineno-12-2 href=#__codelineno-12-2></a>
 <a id=__codelineno-12-3 name=__codelineno-12-3 href=#__codelineno-12-3></a><span class=c1># Instantiate the metric.</span>
@@ -186,120 +186,120 @@ In summary, low memory is directly accessible by the kernel, while high memory r
 <a id=__codelineno-12-13 name=__codelineno-12-13 href=#__codelineno-12-13></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Gold Response: </span><span class=se>\t</span><span class=s2> </span><span class=si>{</span><span class=n>example</span><span class=o>.</span><span class=n>response</span><span class=si>}</span><span class=se>\n</span><span class=s2>"</span><span class=p>)</span>
 <a id=__codelineno-12-14 name=__codelineno-12-14 href=#__codelineno-12-14></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Predicted Response: </span><span class=se>\t</span><span class=s2> </span><span class=si>{</span><span class=n>pred</span><span class=o>.</span><span class=n>response</span><span class=si>}</span><span class=se>\n</span><span class=s2>"</span><span class=p>)</span>
 <a id=__codelineno-12-15 name=__codelineno-12-15 href=#__codelineno-12-15></a><span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s2>"Semantic F1 Score: </span><span class=si>{</span><span class=n>score</span><span class=si>:</span><span class=s2>.2f</span><span class=si>}</span><span class=s2>"</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Question:    why are my text messages coming up as maybe?
-
-Gold Response:   This is part of the Proactivity features new with iOS 9: It looks at info in emails to see if anyone with this number sent you an email and if it finds the phone number associated with a contact from your email, it will show you "Maybe".
-
-However, it has been suggested there is a bug in iOS 11.2 that can result in "Maybe" being displayed even when "Find Contacts in Other Apps" is disabled.
-
-Predicted Response:      Your text messages are showing up as "maybe" because your messaging app is uncertain about the sender's identity. This typically occurs when the sender's number is not saved in your contacts or if the message is from an unknown number. To resolve this, you can save the contact in your address book or check the message settings in your app.
-
-Semantic F1 Score: 0.33
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-37-1 name=__codelineno-37-1 href=#__codelineno-37-1></a>Question:    why are my text messages coming up as maybe?
+<a id=__codelineno-37-2 name=__codelineno-37-2 href=#__codelineno-37-2></a>
+<a id=__codelineno-37-3 name=__codelineno-37-3 href=#__codelineno-37-3></a>Gold Response:   This is part of the Proactivity features new with iOS 9: It looks at info in emails to see if anyone with this number sent you an email and if it finds the phone number associated with a contact from your email, it will show you "Maybe".
+<a id=__codelineno-37-4 name=__codelineno-37-4 href=#__codelineno-37-4></a>
+<a id=__codelineno-37-5 name=__codelineno-37-5 href=#__codelineno-37-5></a>However, it has been suggested there is a bug in iOS 11.2 that can result in "Maybe" being displayed even when "Find Contacts in Other Apps" is disabled.
+<a id=__codelineno-37-6 name=__codelineno-37-6 href=#__codelineno-37-6></a>
+<a id=__codelineno-37-7 name=__codelineno-37-7 href=#__codelineno-37-7></a>Predicted Response:      Your text messages are showing up as "maybe" because your messaging app is uncertain about the sender's identity. This typically occurs when the sender's number is not saved in your contacts or if the message is from an unknown number. To resolve this, you can save the contact in your address book or check the message settings in your app.
+<a id=__codelineno-37-8 name=__codelineno-37-8 href=#__codelineno-37-8></a>
+<a id=__codelineno-37-9 name=__codelineno-37-9 href=#__codelineno-37-9></a>Semantic F1 Score: 0.33
 </code></pre></div> <p>The final DSPy module call above actually happens inside <code>metric</code>. You might be curious how it measured the semantic F1 for this example.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-13-1 name=__codelineno-13-1 href=#__codelineno-13-1></a><span class=n>dspy</span><span class=o>.</span><span class=n>inspect_history</span><span class=p>(</span><span class=n>n</span><span class=o>=</span><span class=mi>1</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>[34m[2024-11-23T23:16:36.149518][0m
-
-[31mSystem message:[0m
-
-Your input fields are:
-1. `question` (str)
-2. `ground_truth` (str)
-3. `system_response` (str)
-
-Your output fields are:
-1. `reasoning` (str)
-2. `ground_truth_key_ideas` (str): enumeration of key ideas in the ground truth
-3. `system_response_key_ideas` (str): enumeration of key ideas in the system response
-4. `discussion` (str): discussion of the overlap between ground truth and system response
-5. `recall` (float): fraction (out of 1.0) of ground truth covered by the system response
-6. `precision` (float): fraction (out of 1.0) of system response covered by the ground truth
-
-All interactions will be structured in the following way, with the appropriate values filled in.
-
-[[ ## question ## ]]
-{question}
-
-[[ ## ground_truth ## ]]
-{ground_truth}
-
-[[ ## system_response ## ]]
-{system_response}
-
-[[ ## reasoning ## ]]
-{reasoning}
-
-[[ ## ground_truth_key_ideas ## ]]
-{ground_truth_key_ideas}
-
-[[ ## system_response_key_ideas ## ]]
-{system_response_key_ideas}
-
-[[ ## discussion ## ]]
-{discussion}
-
-[[ ## recall ## ]]
-{recall}        # note: the value you produce must be a single float value
-
-[[ ## precision ## ]]
-{precision}        # note: the value you produce must be a single float value
-
-[[ ## completed ## ]]
-
-In adhering to this structure, your objective is: 
-        Compare a system's response to the ground truth to compute recall and precision of key ideas.
-        You will first enumerate key ideas in each response, discuss their overlap, and then report recall and precision.
-
-
-[31mUser message:[0m
-
-[[ ## question ## ]]
-why are my text messages coming up as maybe?
-
-[[ ## ground_truth ## ]]
-This is part of the Proactivity features new with iOS 9: It looks at info in emails to see if anyone with this number sent you an email and if it finds the phone number associated with a contact from your email, it will show you "Maybe".
-
-However, it has been suggested there is a bug in iOS 11.2 that can result in "Maybe" being displayed even when "Find Contacts in Other Apps" is disabled.
-
-[[ ## system_response ## ]]
-Your text messages are showing up as "maybe" because your messaging app is uncertain about the sender's identity. This typically occurs when the sender's number is not saved in your contacts or if the message is from an unknown number. To resolve this, you can save the contact in your address book or check the message settings in your app.
-
-Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## ground_truth_key_ideas ## ]]`, then `[[ ## system_response_key_ideas ## ]]`, then `[[ ## discussion ## ]]`, then `[[ ## recall ## ]]` (must be formatted as a valid Python float), then `[[ ## precision ## ]]` (must be formatted as a valid Python float), and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mResponse:[0m
-
-[32m[[ ## reasoning ## ]]
-The system response provides a general explanation for why text messages may show up as "maybe," focusing on the uncertainty of the sender's identity. However, it does not mention the specific iOS features or the potential bug in iOS 11.2 that are highlighted in the ground truth. The ground truth explains that this feature is part of iOS 9's Proactivity features and mentions a specific bug in iOS 11.2, which is not addressed in the system response.
-
-[[ ## ground_truth_key_ideas ## ]]
-1. Proactivity features introduced in iOS 9.
-2. The system checks emails to associate phone numbers with contacts.
-3. "Maybe" is displayed if the number is not saved in contacts.
-4. Mention of a bug in iOS 11.2 causing "Maybe" to appear incorrectly.
-
-[[ ## system_response_key_ideas ## ]]
-1. Text messages show up as "maybe" due to uncertainty about the sender's identity.
-2. Occurs when the sender's number is not saved in contacts or is from an unknown number.
-3. Suggests saving the contact or checking message settings.
-
-[[ ## discussion ## ]]
-There is some overlap between the ground truth and the system response regarding the uncertainty of the sender's identity and the suggestion to save the contact. However, the system response lacks specific details about the iOS features and the bug mentioned in the ground truth. The ground truth provides a more comprehensive explanation of the "maybe" feature, while the system response is more general and does not address the iOS version specifics.
-
-[[ ## recall ## ]]
-0.25
-
-[[ ## precision ## ]]
-0.5
-
-[[ ## completed ## ]][0m
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-38-1 name=__codelineno-38-1 href=#__codelineno-38-1></a>[34m[2024-11-23T23:16:36.149518][0m
+<a id=__codelineno-38-2 name=__codelineno-38-2 href=#__codelineno-38-2></a>
+<a id=__codelineno-38-3 name=__codelineno-38-3 href=#__codelineno-38-3></a>[31mSystem message:[0m
+<a id=__codelineno-38-4 name=__codelineno-38-4 href=#__codelineno-38-4></a>
+<a id=__codelineno-38-5 name=__codelineno-38-5 href=#__codelineno-38-5></a>Your input fields are:
+<a id=__codelineno-38-6 name=__codelineno-38-6 href=#__codelineno-38-6></a>1. `question` (str)
+<a id=__codelineno-38-7 name=__codelineno-38-7 href=#__codelineno-38-7></a>2. `ground_truth` (str)
+<a id=__codelineno-38-8 name=__codelineno-38-8 href=#__codelineno-38-8></a>3. `system_response` (str)
+<a id=__codelineno-38-9 name=__codelineno-38-9 href=#__codelineno-38-9></a>
+<a id=__codelineno-38-10 name=__codelineno-38-10 href=#__codelineno-38-10></a>Your output fields are:
+<a id=__codelineno-38-11 name=__codelineno-38-11 href=#__codelineno-38-11></a>1. `reasoning` (str)
+<a id=__codelineno-38-12 name=__codelineno-38-12 href=#__codelineno-38-12></a>2. `ground_truth_key_ideas` (str): enumeration of key ideas in the ground truth
+<a id=__codelineno-38-13 name=__codelineno-38-13 href=#__codelineno-38-13></a>3. `system_response_key_ideas` (str): enumeration of key ideas in the system response
+<a id=__codelineno-38-14 name=__codelineno-38-14 href=#__codelineno-38-14></a>4. `discussion` (str): discussion of the overlap between ground truth and system response
+<a id=__codelineno-38-15 name=__codelineno-38-15 href=#__codelineno-38-15></a>5. `recall` (float): fraction (out of 1.0) of ground truth covered by the system response
+<a id=__codelineno-38-16 name=__codelineno-38-16 href=#__codelineno-38-16></a>6. `precision` (float): fraction (out of 1.0) of system response covered by the ground truth
+<a id=__codelineno-38-17 name=__codelineno-38-17 href=#__codelineno-38-17></a>
+<a id=__codelineno-38-18 name=__codelineno-38-18 href=#__codelineno-38-18></a>All interactions will be structured in the following way, with the appropriate values filled in.
+<a id=__codelineno-38-19 name=__codelineno-38-19 href=#__codelineno-38-19></a>
+<a id=__codelineno-38-20 name=__codelineno-38-20 href=#__codelineno-38-20></a>[[ ## question ## ]]
+<a id=__codelineno-38-21 name=__codelineno-38-21 href=#__codelineno-38-21></a>{question}
+<a id=__codelineno-38-22 name=__codelineno-38-22 href=#__codelineno-38-22></a>
+<a id=__codelineno-38-23 name=__codelineno-38-23 href=#__codelineno-38-23></a>[[ ## ground_truth ## ]]
+<a id=__codelineno-38-24 name=__codelineno-38-24 href=#__codelineno-38-24></a>{ground_truth}
+<a id=__codelineno-38-25 name=__codelineno-38-25 href=#__codelineno-38-25></a>
+<a id=__codelineno-38-26 name=__codelineno-38-26 href=#__codelineno-38-26></a>[[ ## system_response ## ]]
+<a id=__codelineno-38-27 name=__codelineno-38-27 href=#__codelineno-38-27></a>{system_response}
+<a id=__codelineno-38-28 name=__codelineno-38-28 href=#__codelineno-38-28></a>
+<a id=__codelineno-38-29 name=__codelineno-38-29 href=#__codelineno-38-29></a>[[ ## reasoning ## ]]
+<a id=__codelineno-38-30 name=__codelineno-38-30 href=#__codelineno-38-30></a>{reasoning}
+<a id=__codelineno-38-31 name=__codelineno-38-31 href=#__codelineno-38-31></a>
+<a id=__codelineno-38-32 name=__codelineno-38-32 href=#__codelineno-38-32></a>[[ ## ground_truth_key_ideas ## ]]
+<a id=__codelineno-38-33 name=__codelineno-38-33 href=#__codelineno-38-33></a>{ground_truth_key_ideas}
+<a id=__codelineno-38-34 name=__codelineno-38-34 href=#__codelineno-38-34></a>
+<a id=__codelineno-38-35 name=__codelineno-38-35 href=#__codelineno-38-35></a>[[ ## system_response_key_ideas ## ]]
+<a id=__codelineno-38-36 name=__codelineno-38-36 href=#__codelineno-38-36></a>{system_response_key_ideas}
+<a id=__codelineno-38-37 name=__codelineno-38-37 href=#__codelineno-38-37></a>
+<a id=__codelineno-38-38 name=__codelineno-38-38 href=#__codelineno-38-38></a>[[ ## discussion ## ]]
+<a id=__codelineno-38-39 name=__codelineno-38-39 href=#__codelineno-38-39></a>{discussion}
+<a id=__codelineno-38-40 name=__codelineno-38-40 href=#__codelineno-38-40></a>
+<a id=__codelineno-38-41 name=__codelineno-38-41 href=#__codelineno-38-41></a>[[ ## recall ## ]]
+<a id=__codelineno-38-42 name=__codelineno-38-42 href=#__codelineno-38-42></a>{recall}        # note: the value you produce must be a single float value
+<a id=__codelineno-38-43 name=__codelineno-38-43 href=#__codelineno-38-43></a>
+<a id=__codelineno-38-44 name=__codelineno-38-44 href=#__codelineno-38-44></a>[[ ## precision ## ]]
+<a id=__codelineno-38-45 name=__codelineno-38-45 href=#__codelineno-38-45></a>{precision}        # note: the value you produce must be a single float value
+<a id=__codelineno-38-46 name=__codelineno-38-46 href=#__codelineno-38-46></a>
+<a id=__codelineno-38-47 name=__codelineno-38-47 href=#__codelineno-38-47></a>[[ ## completed ## ]]
+<a id=__codelineno-38-48 name=__codelineno-38-48 href=#__codelineno-38-48></a>
+<a id=__codelineno-38-49 name=__codelineno-38-49 href=#__codelineno-38-49></a>In adhering to this structure, your objective is: 
+<a id=__codelineno-38-50 name=__codelineno-38-50 href=#__codelineno-38-50></a>        Compare a system's response to the ground truth to compute recall and precision of key ideas.
+<a id=__codelineno-38-51 name=__codelineno-38-51 href=#__codelineno-38-51></a>        You will first enumerate key ideas in each response, discuss their overlap, and then report recall and precision.
+<a id=__codelineno-38-52 name=__codelineno-38-52 href=#__codelineno-38-52></a>
+<a id=__codelineno-38-53 name=__codelineno-38-53 href=#__codelineno-38-53></a>
+<a id=__codelineno-38-54 name=__codelineno-38-54 href=#__codelineno-38-54></a>[31mUser message:[0m
+<a id=__codelineno-38-55 name=__codelineno-38-55 href=#__codelineno-38-55></a>
+<a id=__codelineno-38-56 name=__codelineno-38-56 href=#__codelineno-38-56></a>[[ ## question ## ]]
+<a id=__codelineno-38-57 name=__codelineno-38-57 href=#__codelineno-38-57></a>why are my text messages coming up as maybe?
+<a id=__codelineno-38-58 name=__codelineno-38-58 href=#__codelineno-38-58></a>
+<a id=__codelineno-38-59 name=__codelineno-38-59 href=#__codelineno-38-59></a>[[ ## ground_truth ## ]]
+<a id=__codelineno-38-60 name=__codelineno-38-60 href=#__codelineno-38-60></a>This is part of the Proactivity features new with iOS 9: It looks at info in emails to see if anyone with this number sent you an email and if it finds the phone number associated with a contact from your email, it will show you "Maybe".
+<a id=__codelineno-38-61 name=__codelineno-38-61 href=#__codelineno-38-61></a>
+<a id=__codelineno-38-62 name=__codelineno-38-62 href=#__codelineno-38-62></a>However, it has been suggested there is a bug in iOS 11.2 that can result in "Maybe" being displayed even when "Find Contacts in Other Apps" is disabled.
+<a id=__codelineno-38-63 name=__codelineno-38-63 href=#__codelineno-38-63></a>
+<a id=__codelineno-38-64 name=__codelineno-38-64 href=#__codelineno-38-64></a>[[ ## system_response ## ]]
+<a id=__codelineno-38-65 name=__codelineno-38-65 href=#__codelineno-38-65></a>Your text messages are showing up as "maybe" because your messaging app is uncertain about the sender's identity. This typically occurs when the sender's number is not saved in your contacts or if the message is from an unknown number. To resolve this, you can save the contact in your address book or check the message settings in your app.
+<a id=__codelineno-38-66 name=__codelineno-38-66 href=#__codelineno-38-66></a>
+<a id=__codelineno-38-67 name=__codelineno-38-67 href=#__codelineno-38-67></a>Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## ground_truth_key_ideas ## ]]`, then `[[ ## system_response_key_ideas ## ]]`, then `[[ ## discussion ## ]]`, then `[[ ## recall ## ]]` (must be formatted as a valid Python float), then `[[ ## precision ## ]]` (must be formatted as a valid Python float), and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-38-68 name=__codelineno-38-68 href=#__codelineno-38-68></a>
+<a id=__codelineno-38-69 name=__codelineno-38-69 href=#__codelineno-38-69></a>
+<a id=__codelineno-38-70 name=__codelineno-38-70 href=#__codelineno-38-70></a>[31mResponse:[0m
+<a id=__codelineno-38-71 name=__codelineno-38-71 href=#__codelineno-38-71></a>
+<a id=__codelineno-38-72 name=__codelineno-38-72 href=#__codelineno-38-72></a>[32m[[ ## reasoning ## ]]
+<a id=__codelineno-38-73 name=__codelineno-38-73 href=#__codelineno-38-73></a>The system response provides a general explanation for why text messages may show up as "maybe," focusing on the uncertainty of the sender's identity. However, it does not mention the specific iOS features or the potential bug in iOS 11.2 that are highlighted in the ground truth. The ground truth explains that this feature is part of iOS 9's Proactivity features and mentions a specific bug in iOS 11.2, which is not addressed in the system response.
+<a id=__codelineno-38-74 name=__codelineno-38-74 href=#__codelineno-38-74></a>
+<a id=__codelineno-38-75 name=__codelineno-38-75 href=#__codelineno-38-75></a>[[ ## ground_truth_key_ideas ## ]]
+<a id=__codelineno-38-76 name=__codelineno-38-76 href=#__codelineno-38-76></a>1. Proactivity features introduced in iOS 9.
+<a id=__codelineno-38-77 name=__codelineno-38-77 href=#__codelineno-38-77></a>2. The system checks emails to associate phone numbers with contacts.
+<a id=__codelineno-38-78 name=__codelineno-38-78 href=#__codelineno-38-78></a>3. "Maybe" is displayed if the number is not saved in contacts.
+<a id=__codelineno-38-79 name=__codelineno-38-79 href=#__codelineno-38-79></a>4. Mention of a bug in iOS 11.2 causing "Maybe" to appear incorrectly.
+<a id=__codelineno-38-80 name=__codelineno-38-80 href=#__codelineno-38-80></a>
+<a id=__codelineno-38-81 name=__codelineno-38-81 href=#__codelineno-38-81></a>[[ ## system_response_key_ideas ## ]]
+<a id=__codelineno-38-82 name=__codelineno-38-82 href=#__codelineno-38-82></a>1. Text messages show up as "maybe" due to uncertainty about the sender's identity.
+<a id=__codelineno-38-83 name=__codelineno-38-83 href=#__codelineno-38-83></a>2. Occurs when the sender's number is not saved in contacts or is from an unknown number.
+<a id=__codelineno-38-84 name=__codelineno-38-84 href=#__codelineno-38-84></a>3. Suggests saving the contact or checking message settings.
+<a id=__codelineno-38-85 name=__codelineno-38-85 href=#__codelineno-38-85></a>
+<a id=__codelineno-38-86 name=__codelineno-38-86 href=#__codelineno-38-86></a>[[ ## discussion ## ]]
+<a id=__codelineno-38-87 name=__codelineno-38-87 href=#__codelineno-38-87></a>There is some overlap between the ground truth and the system response regarding the uncertainty of the sender's identity and the suggestion to save the contact. However, the system response lacks specific details about the iOS features and the bug mentioned in the ground truth. The ground truth provides a more comprehensive explanation of the "maybe" feature, while the system response is more general and does not address the iOS version specifics.
+<a id=__codelineno-38-88 name=__codelineno-38-88 href=#__codelineno-38-88></a>
+<a id=__codelineno-38-89 name=__codelineno-38-89 href=#__codelineno-38-89></a>[[ ## recall ## ]]
+<a id=__codelineno-38-90 name=__codelineno-38-90 href=#__codelineno-38-90></a>0.25
+<a id=__codelineno-38-91 name=__codelineno-38-91 href=#__codelineno-38-91></a>
+<a id=__codelineno-38-92 name=__codelineno-38-92 href=#__codelineno-38-92></a>[[ ## precision ## ]]
+<a id=__codelineno-38-93 name=__codelineno-38-93 href=#__codelineno-38-93></a>0.5
+<a id=__codelineno-38-94 name=__codelineno-38-94 href=#__codelineno-38-94></a>
+<a id=__codelineno-38-95 name=__codelineno-38-95 href=#__codelineno-38-95></a>[[ ## completed ## ]][0m
 </code></pre></div> <p>For evaluation, you could use the metric above in a simple loop and just average the score. But for nice parallelism and utilities, we can rely on <code>dspy.Evaluate</code>.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-14-1 name=__codelineno-14-1 href=#__codelineno-14-1></a><span class=c1># Define an evaluator that we can re-use.</span>
 <a id=__codelineno-14-2 name=__codelineno-14-2 href=#__codelineno-14-2></a><span class=n>evaluate</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>Evaluate</span><span class=p>(</span><span class=n>devset</span><span class=o>=</span><span class=n>devset</span><span class=p>,</span> <span class=n>metric</span><span class=o>=</span><span class=n>metric</span><span class=p>,</span> <span class=n>num_threads</span><span class=o>=</span><span class=mi>24</span><span class=p>,</span>
 <a id=__codelineno-14-3 name=__codelineno-14-3 href=#__codelineno-14-3></a>                         <span class=n>display_progress</span><span class=o>=</span><span class=kc>True</span><span class=p>,</span> <span class=n>display_table</span><span class=o>=</span><span class=mi>2</span><span class=p>)</span>
 <a id=__codelineno-14-4 name=__codelineno-14-4 href=#__codelineno-14-4></a>
 <a id=__codelineno-14-5 name=__codelineno-14-5 href=#__codelineno-14-5></a><span class=c1># Evaluate the Chain-of-Thought program.</span>
 <a id=__codelineno-14-6 name=__codelineno-14-6 href=#__codelineno-14-6></a><span class=n>evaluate</span><span class=p>(</span><span class=n>cot</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Average Metric: 125.68 / 300 (41.9%): 100%|██████████| 300/300 [00:00&lt;00:00, 666.96it/s]
-
-2024/11/23 23:16:36 INFO dspy.evaluate.evaluate: Average Metric: 125.68228336477591 / 300 (41.9%)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-39-1 name=__codelineno-39-1 href=#__codelineno-39-1></a>Average Metric: 125.68 / 300 (41.9%): 100%|██████████| 300/300 [00:00&lt;00:00, 666.96it/s]
+<a id=__codelineno-39-2 name=__codelineno-39-2 href=#__codelineno-39-2></a>
+<a id=__codelineno-39-3 name=__codelineno-39-3 href=#__codelineno-39-3></a>2024/11/23 23:16:36 INFO dspy.evaluate.evaluate: Average Metric: 125.68228336477591 / 300 (41.9%)
 </code></pre></div> <div> <style scoped>
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
@@ -317,7 +317,7 @@ There is some overlap between the ground truth and the system response regarding
     font-size: 16px;
     font-weight: bold;
     color: #555;
-    margin: 10px 0;"> ... 298 more rows not displayed ... </div> <div class=highlight><pre><span></span><code>41.89
+    margin: 10px 0;"> ... 298 more rows not displayed ... </div> <div class=highlight><pre><span></span><code><a id=__codelineno-40-1 name=__codelineno-40-1 href=#__codelineno-40-1></a>41.89
 </code></pre></div> <details> <summary>Tracking Evaluation Results in MLflow Experiment</summary> <p><br></p> <p>To track and visualize the evaluation results over time, you can record the results in MLflow Experiment.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-15-1 name=__codelineno-15-1 href=#__codelineno-15-1></a><span class=kn>import</span><span class=w> </span><span class=nn>mlflow</span>
 <a id=__codelineno-15-2 name=__codelineno-15-2 href=#__codelineno-15-2></a>
 <a id=__codelineno-15-3 name=__codelineno-15-3 href=#__codelineno-15-3></a><span class=k>with</span> <span class=n>mlflow</span><span class=o>.</span><span class=n>start_run</span><span class=p>(</span><span class=n>run_name</span><span class=o>=</span><span class=s2>"rag_evaluation"</span><span class=p>):</span>
@@ -355,8 +355,8 @@ There is some overlap between the ground truth and the system response regarding
 <a id=__codelineno-18-7 name=__codelineno-18-7 href=#__codelineno-18-7></a>
 <a id=__codelineno-18-8 name=__codelineno-18-8 href=#__codelineno-18-8></a><span class=n>embedder</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>Embedder</span><span class=p>(</span><span class=s1>'openai/text-embedding-3-small'</span><span class=p>,</span> <span class=n>dimensions</span><span class=o>=</span><span class=mi>512</span><span class=p>)</span>
 <a id=__codelineno-18-9 name=__codelineno-18-9 href=#__codelineno-18-9></a><span class=n>search</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>retrievers</span><span class=o>.</span><span class=n>Embeddings</span><span class=p>(</span><span class=n>embedder</span><span class=o>=</span><span class=n>embedder</span><span class=p>,</span> <span class=n>corpus</span><span class=o>=</span><span class=n>corpus</span><span class=p>,</span> <span class=n>k</span><span class=o>=</span><span class=n>topk_docs_to_retrieve</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Loaded 28436 documents. Will encode them below.
-Training a 32-byte FAISS index with 337 partitions, based on 28436 x 512-dim embeddings
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-41-1 name=__codelineno-41-1 href=#__codelineno-41-1></a>Loaded 28436 documents. Will encode them below.
+<a id=__codelineno-41-2 name=__codelineno-41-2 href=#__codelineno-41-2></a>Training a 32-byte FAISS index with 337 partitions, based on 28436 x 512-dim embeddings
 </code></pre></div> <h2 id=build-your-first-rag-module>Build your first RAG Module.<a class=headerlink href=#build-your-first-rag-module title="Permanent link">¶</a></h2> <p>In the previous guide, we looked at individual DSPy modules in isolation, e.g. <code>dspy.Predict("question -> answer")</code>.</p> <p>What if we want to build a DSPy <em>program</em> that has multiple steps? The syntax below with <code>dspy.Module</code> allows you to connect a few pieces together, in this case, our retriever and a generation module, so the whole system can be optimized.</p> <p>Concretely, in the <code>__init__</code> method, you declare any sub-module you’ll need, which in this case is just a <code>dspy.ChainOfThought('context, question -> response')</code> module that takes retrieved context, a question, and produces a response. In the <code>forward</code> method, you simply express any Python control flow you like, possibly using your modules. In this case, we first invoke the <code>search</code> function defined earlier and then invoke the <code>self.respond</code> ChainOfThought module.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-19-1 name=__codelineno-19-1 href=#__codelineno-19-1></a><span class=k>class</span><span class=w> </span><span class=nc>RAG</span><span class=p>(</span><span class=n>dspy</span><span class=o>.</span><span class=n>Module</span><span class=p>):</span>
 <a id=__codelineno-19-2 name=__codelineno-19-2 href=#__codelineno-19-2></a>    <span class=k>def</span><span class=w> </span><span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
 <a id=__codelineno-19-3 name=__codelineno-19-3 href=#__codelineno-19-3></a>        <span class=bp>self</span><span class=o>.</span><span class=n>respond</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>ChainOfThought</span><span class=p>(</span><span class=s1>'context, question -&gt; response'</span><span class=p>)</span>
@@ -366,71 +366,71 @@ Training a 32-byte FAISS index with 337 partitions, based on 28436 x 512-dim emb
 <a id=__codelineno-19-7 name=__codelineno-19-7 href=#__codelineno-19-7></a>        <span class=k>return</span> <span class=bp>self</span><span class=o>.</span><span class=n>respond</span><span class=p>(</span><span class=n>context</span><span class=o>=</span><span class=n>context</span><span class=p>,</span> <span class=n>question</span><span class=o>=</span><span class=n>question</span><span class=p>)</span>
 </code></pre></div> <p>Let’s use the RAG module.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-20-1 name=__codelineno-20-1 href=#__codelineno-20-1></a><span class=n>rag</span> <span class=o>=</span> <span class=n>RAG</span><span class=p>()</span>
 <a id=__codelineno-20-2 name=__codelineno-20-2 href=#__codelineno-20-2></a><span class=n>rag</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"what are high memory and low memory on linux?"</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Prediction(
-    reasoning="High Memory and Low Memory in Linux refer to two segments of the kernel's memory space. Low Memory is the portion of memory that the kernel can access directly and is statically mapped at boot time. This area is typically used for kernel data structures and is always accessible to the kernel. High Memory, on the other hand, is not permanently mapped in the kernel's address space, meaning that the kernel cannot access it directly without first mapping it into its address space. High Memory is used for user-space applications and temporary data buffers. The distinction allows for better memory management and security, as user-space applications cannot directly access kernel-space memory.",
-    response="In Linux, High Memory refers to the segment of memory that is not permanently mapped in the kernel's address space, which means the kernel must map it temporarily to access it. This area is typically used for user-space applications and temporary data buffers. Low Memory, in contrast, is the portion of memory that the kernel can access directly and is statically mapped at boot time. It is used for kernel data structures and is always accessible to the kernel. This separation enhances security by preventing user-space applications from accessing kernel-space memory directly."
-)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-42-1 name=__codelineno-42-1 href=#__codelineno-42-1></a>Prediction(
+<a id=__codelineno-42-2 name=__codelineno-42-2 href=#__codelineno-42-2></a>    reasoning="High Memory and Low Memory in Linux refer to two segments of the kernel's memory space. Low Memory is the portion of memory that the kernel can access directly and is statically mapped at boot time. This area is typically used for kernel data structures and is always accessible to the kernel. High Memory, on the other hand, is not permanently mapped in the kernel's address space, meaning that the kernel cannot access it directly without first mapping it into its address space. High Memory is used for user-space applications and temporary data buffers. The distinction allows for better memory management and security, as user-space applications cannot directly access kernel-space memory.",
+<a id=__codelineno-42-3 name=__codelineno-42-3 href=#__codelineno-42-3></a>    response="In Linux, High Memory refers to the segment of memory that is not permanently mapped in the kernel's address space, which means the kernel must map it temporarily to access it. This area is typically used for user-space applications and temporary data buffers. Low Memory, in contrast, is the portion of memory that the kernel can access directly and is statically mapped at boot time. It is used for kernel data structures and is always accessible to the kernel. This separation enhances security by preventing user-space applications from accessing kernel-space memory directly."
+<a id=__codelineno-42-4 name=__codelineno-42-4 href=#__codelineno-42-4></a>)
 </code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-21-1 name=__codelineno-21-1 href=#__codelineno-21-1></a><span class=n>dspy</span><span class=o>.</span><span class=n>inspect_history</span><span class=p>()</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>[34m[2024-11-23T23:16:49.175612][0m
-
-[31mSystem message:[0m
-
-Your input fields are:
-1. `context` (str)
-2. `question` (str)
-
-Your output fields are:
-1. `reasoning` (str)
-2. `response` (str)
-
-All interactions will be structured in the following way, with the appropriate values filled in.
-
-[[ ## context ## ]]
-{context}
-
-[[ ## question ## ]]
-{question}
-
-[[ ## reasoning ## ]]
-{reasoning}
-
-[[ ## response ## ]]
-{response}
-
-[[ ## completed ## ]]
-
-In adhering to this structure, your objective is: 
-        Given the fields `context`, `question`, produce the fields `response`.
-
-
-[31mUser message:[0m
-
-[[ ## context ## ]]
-[1] «As far as I remember, High Memory is used for application space and Low Memory for the kernel. Advantage is that (user-space) applications cant access kernel-space memory.»
-[2] «HIGHMEM is a range of kernels memory space, but it is NOT memory you access but its a place where you put what you want to access. A typical 32bit Linux virtual memory map is like: 0x00000000-0xbfffffff: user process (3GB) 0xc0000000-0xffffffff: kernel space (1GB) (CPU-specific vector and whatsoever are ignored here). Linux splits the 1GB kernel space into 2 pieces, LOWMEM and HIGHMEM. The split varies from installation to installation. If an installation chooses, say, 512MB-512MB for LOW and HIGH mems, the 512MB LOWMEM (0xc0000000-0xdfffffff) is statically mapped at the kernel boot time; usually the first so many bytes of the physical memory is used for this so that virtual and physical addresses in this range have a constant offset of, say, 0xc0000000. On the other hand, the latter 512MB (HIGHMEM) has no static mapping (although you could leave pages semi-permanently mapped there, but you must do so explicitly in your driver code). Instead, pages are temporarily mapped and unmapped here so that virtual and physical addresses in this range have no consistent mapping. Typical uses of HIGHMEM include single-time data buffers.»
-[3] «This is relevant to the Linux kernel; Im not sure how any Unix kernel handles this. The High Memory is the segment of memory that user-space programs can address. It cannot touch Low Memory. Low Memory is the segment of memory that the Linux kernel can address directly. If the kernel must access High Memory, it has to map it into its own address space first. There was a patch introduced recently that lets you control where the segment is. The tradeoff is that you can take addressable memory away from user space so that the kernel can have more memory that it does not have to map before using. Additional resources: http://tldp.org/HOWTO/KernelAnalysis-HOWTO-7.html http://linux-mm.org/HighMemory»
-[4] «The first reference to turn to is Linux Device Drivers (available both online and in book form), particularly chapter 15 which has a section on the topic. In an ideal world, every system component would be able to map all the memory it ever needs to access. And this is the case for processes on Linux and most operating systems: a 32-bit process can only access a little less than 2^32 bytes of virtual memory (in fact about 3GB on a typical Linux 32-bit architecture). It gets difficult for the kernel, which needs to be able to map the full memory of the process whose system call its executing, plus the whole physical memory, plus any other memory-mapped hardware device. So when a 32-bit kernel needs to map more than 4GB of memory, it must be compiled with high memory support. High memory is memory which is not permanently mapped in the kernels address space. (Low memory is the opposite: it is always mapped, so you can access it in the kernel simply by dereferencing a pointer.) When you access high memory from kernel code, you need to call kmap first, to obtain a pointer from a page data structure (struct page). Calling kmap works whether the page is in high or low memory. There is also kmap_atomic which has added constraints but is more efficient on multiprocessor machines because it uses finer-grained locking. The pointer obtained through kmap is a resource: it uses up address space. Once youve finished with it, you must call kunmap (or kunmap_atomic) to free that resource; then the pointer is no longer valid, and the contents of the page cant be accessed until you call kmap again.»
-[5] «/proc/meminfo will tell you how free works, but /proc/kcore can tell you what the kernel uses. From the same page: /proc/kcore This file represents the physical memory of the system and is stored in the ELF core file format. With this pseudo-file, and an unstripped kernel (/usr/src/linux/vmlinux) binary, GDB can be used to examine the current state of any kernel data structures. The total length of the file is the size of physical memory (RAM) plus 4KB. /proc/meminfo This file reports statistics about memory usage on the system. It is used by free(1) to report the amount of free and used memory (both physical and swap) on the system as well as the shared memory and buffers used by the kernel. Each line of the file consists of a parameter name, followed by a colon, the value of the parameter, and an option unit of measurement (e.g., kB). The list below describes the parameter names and the format specifier required to read the field value. Except as noted below, all of the fields have been present since at least Linux 2.6.0. Some fields are displayed only if the kernel was configured with various options; those dependencies are noted in the list. MemTotal %lu Total usable RAM (i.e., physical RAM minus a few reserved bits and the kernel binary code). MemFree %lu The sum of LowFree+HighFree. Buffers %lu Relatively temporary storage for raw disk blocks that shouldnt get tremendously large (20MB or so). Cached %lu In-memory cache for files read from the disk (the page cache). Doesnt include SwapCached. SwapCached %lu Memory that once was swapped out, is swapped back in but still also is in the swap file. (If memory pressure is high, these pages dont need to be swapped out again because they are already in the swap file. This saves I/O.) Active %lu Memory that has been used more recently and usually not reclaimed unless absolutely necessary. Inactive %lu Memory which has been less recently used. It is more eligible to be reclaimed for other purposes. Active(anon) %lu (since Linux 2.6.28) [To be documented.] Inactive(anon) %lu (since Linux 2.6.28) [To be documented.] Active(file) %lu (since Linux 2.6.28) [To be documented.] Inactive(file) %lu (since Linux 2.6.28) [To be documented.] Unevictable %lu (since Linux 2.6.28) (From Linux 2.6.28 to 2.6.30, CONFIG_UNEVICTABLE_LRU was required.) [To be documented.] Mlocked %lu (since Linux 2.6.28) (From Linux 2.6.28 to 2.6.30, CONFIG_UNEVICTABLE_LRU was required.) [To be documented.] HighTotal %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Total amount of highmem. Highmem is all memory above ~860MB of physical memory. Highmem areas are for use by user-space programs, or for the page cache. The kernel must use tricks to access this memory, making it slower to access than lowmem. HighFree %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Amount of free highmem. LowTotal %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Total amount of lowmem. Lowmem is memory which can be used for everything that highmem can be used for, but it is also available for the kernels use for its own data structures. Among many other things, it is where everything from Slab is allocated. Bad things happen when you're out of lowmem. LowFree %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Amount of free lowmem. MmapCopy %lu (since Linux 2.6.29) (CONFIG_MMU is required.) [To be documented.] SwapTotal %lu Total amount of swap space available. SwapFree %lu Amount of swap space that is currently unused. Dirty %lu Memory which is waiting to get written back to the disk. Writeback %lu Memory which is actively being written back to the disk. AnonPages %lu (since Linux 2.6.18) Non-file backed pages mapped into user-space page tables. Mapped %lu Files which have been mapped, such as libraries. Shmem %lu (since Linux 2.6.32) [To be documented.] Slab %lu In-kernel data structures cache. SReclaimable %lu (since Linux 2.6.19) Part of Slab, that might be reclaimed, such as caches. SUnreclaim %lu (since Linux 2.6.19) Part of Slab, that cannot be reclaimed on memory pressure. KernelStack %lu (since Linux 2.6.32) Amount of memory allocated to kernel stacks. PageTables %lu (since Linux 2.6.18) Amount of memory dedicated to the lowest level of page tables. Quicklists %lu (since Linux 2.6.27) (CONFIG_QUICKLIST is required.) [To be documented.] NFS_Unstable %lu (since Linux 2.6.18) NFS pages sent to the server, but not yet committed to stable storage. Bounce %lu (since Linux 2.6.18) Memory used for block device bounce buffers. WritebackTmp %lu (since Linux 2.6.26) Memory used by FUSE for temporary writeback buffers. CommitLimit %lu (since Linux 2.6.10) Based on the overcommit ratio (vm.overcommit_ratio), this is the total amount of memory currently available to be allocated on the system. This limit is adhered to only if strict overcommit accounting is enabled (mode 2 in /proc/sys/vm/overcommit_ratio). The CommitLimit is calculated using the following formula: CommitLimit = ([total RAM pages] - [total huge TLB pages]) * overcommit_ratio / 100 + [total swap pages] For example, on a system with 1GB of physical RAM and 7GB of swap with a overcommit_ratio of 30, this formula yields a CommitLimit of 7.3GB. For more details, see the memory overcommit documentation in the kernel source file Documentation/vm/overcommit-accounting. Committed_AS %lu The amount of memory presently allocated on the system. The committed memory is a sum of all of the memory which has been allocated by processes, even if it has not been used by them as of yet. A process which allocates 1GB of memory (using malloc(3) or similar), but touches only 300MB of that memory will show up as using only 300MB of memory even if it has the address space allocated for the entire 1GB. This 1GB is memory which has been committed to by the VM and can be used at any time by the allocating application. With strict overcommit enabled on the system (mode 2 /proc/sys/vm/overcommit_memory), allocations w»
-
-[[ ## question ## ]]
-what are high memory and low memory on linux?
-
-Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## response ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
-
-
-[31mResponse:[0m
-
-[32m[[ ## reasoning ## ]]
-High Memory and Low Memory in Linux refer to two segments of the kernel's memory space. Low Memory is the portion of memory that the kernel can access directly and is statically mapped at boot time. This area is typically used for kernel data structures and is always accessible to the kernel. High Memory, on the other hand, is not permanently mapped in the kernel's address space, meaning that the kernel cannot access it directly without first mapping it into its address space. High Memory is used for user-space applications and temporary data buffers. The distinction allows for better memory management and security, as user-space applications cannot directly access kernel-space memory.
-
-[[ ## response ## ]]
-In Linux, High Memory refers to the segment of memory that is not permanently mapped in the kernel's address space, which means the kernel must map it temporarily to access it. This area is typically used for user-space applications and temporary data buffers. Low Memory, in contrast, is the portion of memory that the kernel can access directly and is statically mapped at boot time. It is used for kernel data structures and is always accessible to the kernel. This separation enhances security by preventing user-space applications from accessing kernel-space memory directly.
-
-[[ ## completed ## ]][0m
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-43-1 name=__codelineno-43-1 href=#__codelineno-43-1></a>[34m[2024-11-23T23:16:49.175612][0m
+<a id=__codelineno-43-2 name=__codelineno-43-2 href=#__codelineno-43-2></a>
+<a id=__codelineno-43-3 name=__codelineno-43-3 href=#__codelineno-43-3></a>[31mSystem message:[0m
+<a id=__codelineno-43-4 name=__codelineno-43-4 href=#__codelineno-43-4></a>
+<a id=__codelineno-43-5 name=__codelineno-43-5 href=#__codelineno-43-5></a>Your input fields are:
+<a id=__codelineno-43-6 name=__codelineno-43-6 href=#__codelineno-43-6></a>1. `context` (str)
+<a id=__codelineno-43-7 name=__codelineno-43-7 href=#__codelineno-43-7></a>2. `question` (str)
+<a id=__codelineno-43-8 name=__codelineno-43-8 href=#__codelineno-43-8></a>
+<a id=__codelineno-43-9 name=__codelineno-43-9 href=#__codelineno-43-9></a>Your output fields are:
+<a id=__codelineno-43-10 name=__codelineno-43-10 href=#__codelineno-43-10></a>1. `reasoning` (str)
+<a id=__codelineno-43-11 name=__codelineno-43-11 href=#__codelineno-43-11></a>2. `response` (str)
+<a id=__codelineno-43-12 name=__codelineno-43-12 href=#__codelineno-43-12></a>
+<a id=__codelineno-43-13 name=__codelineno-43-13 href=#__codelineno-43-13></a>All interactions will be structured in the following way, with the appropriate values filled in.
+<a id=__codelineno-43-14 name=__codelineno-43-14 href=#__codelineno-43-14></a>
+<a id=__codelineno-43-15 name=__codelineno-43-15 href=#__codelineno-43-15></a>[[ ## context ## ]]
+<a id=__codelineno-43-16 name=__codelineno-43-16 href=#__codelineno-43-16></a>{context}
+<a id=__codelineno-43-17 name=__codelineno-43-17 href=#__codelineno-43-17></a>
+<a id=__codelineno-43-18 name=__codelineno-43-18 href=#__codelineno-43-18></a>[[ ## question ## ]]
+<a id=__codelineno-43-19 name=__codelineno-43-19 href=#__codelineno-43-19></a>{question}
+<a id=__codelineno-43-20 name=__codelineno-43-20 href=#__codelineno-43-20></a>
+<a id=__codelineno-43-21 name=__codelineno-43-21 href=#__codelineno-43-21></a>[[ ## reasoning ## ]]
+<a id=__codelineno-43-22 name=__codelineno-43-22 href=#__codelineno-43-22></a>{reasoning}
+<a id=__codelineno-43-23 name=__codelineno-43-23 href=#__codelineno-43-23></a>
+<a id=__codelineno-43-24 name=__codelineno-43-24 href=#__codelineno-43-24></a>[[ ## response ## ]]
+<a id=__codelineno-43-25 name=__codelineno-43-25 href=#__codelineno-43-25></a>{response}
+<a id=__codelineno-43-26 name=__codelineno-43-26 href=#__codelineno-43-26></a>
+<a id=__codelineno-43-27 name=__codelineno-43-27 href=#__codelineno-43-27></a>[[ ## completed ## ]]
+<a id=__codelineno-43-28 name=__codelineno-43-28 href=#__codelineno-43-28></a>
+<a id=__codelineno-43-29 name=__codelineno-43-29 href=#__codelineno-43-29></a>In adhering to this structure, your objective is: 
+<a id=__codelineno-43-30 name=__codelineno-43-30 href=#__codelineno-43-30></a>        Given the fields `context`, `question`, produce the fields `response`.
+<a id=__codelineno-43-31 name=__codelineno-43-31 href=#__codelineno-43-31></a>
+<a id=__codelineno-43-32 name=__codelineno-43-32 href=#__codelineno-43-32></a>
+<a id=__codelineno-43-33 name=__codelineno-43-33 href=#__codelineno-43-33></a>[31mUser message:[0m
+<a id=__codelineno-43-34 name=__codelineno-43-34 href=#__codelineno-43-34></a>
+<a id=__codelineno-43-35 name=__codelineno-43-35 href=#__codelineno-43-35></a>[[ ## context ## ]]
+<a id=__codelineno-43-36 name=__codelineno-43-36 href=#__codelineno-43-36></a>[1] «As far as I remember, High Memory is used for application space and Low Memory for the kernel. Advantage is that (user-space) applications cant access kernel-space memory.»
+<a id=__codelineno-43-37 name=__codelineno-43-37 href=#__codelineno-43-37></a>[2] «HIGHMEM is a range of kernels memory space, but it is NOT memory you access but its a place where you put what you want to access. A typical 32bit Linux virtual memory map is like: 0x00000000-0xbfffffff: user process (3GB) 0xc0000000-0xffffffff: kernel space (1GB) (CPU-specific vector and whatsoever are ignored here). Linux splits the 1GB kernel space into 2 pieces, LOWMEM and HIGHMEM. The split varies from installation to installation. If an installation chooses, say, 512MB-512MB for LOW and HIGH mems, the 512MB LOWMEM (0xc0000000-0xdfffffff) is statically mapped at the kernel boot time; usually the first so many bytes of the physical memory is used for this so that virtual and physical addresses in this range have a constant offset of, say, 0xc0000000. On the other hand, the latter 512MB (HIGHMEM) has no static mapping (although you could leave pages semi-permanently mapped there, but you must do so explicitly in your driver code). Instead, pages are temporarily mapped and unmapped here so that virtual and physical addresses in this range have no consistent mapping. Typical uses of HIGHMEM include single-time data buffers.»
+<a id=__codelineno-43-38 name=__codelineno-43-38 href=#__codelineno-43-38></a>[3] «This is relevant to the Linux kernel; Im not sure how any Unix kernel handles this. The High Memory is the segment of memory that user-space programs can address. It cannot touch Low Memory. Low Memory is the segment of memory that the Linux kernel can address directly. If the kernel must access High Memory, it has to map it into its own address space first. There was a patch introduced recently that lets you control where the segment is. The tradeoff is that you can take addressable memory away from user space so that the kernel can have more memory that it does not have to map before using. Additional resources: http://tldp.org/HOWTO/KernelAnalysis-HOWTO-7.html http://linux-mm.org/HighMemory»
+<a id=__codelineno-43-39 name=__codelineno-43-39 href=#__codelineno-43-39></a>[4] «The first reference to turn to is Linux Device Drivers (available both online and in book form), particularly chapter 15 which has a section on the topic. In an ideal world, every system component would be able to map all the memory it ever needs to access. And this is the case for processes on Linux and most operating systems: a 32-bit process can only access a little less than 2^32 bytes of virtual memory (in fact about 3GB on a typical Linux 32-bit architecture). It gets difficult for the kernel, which needs to be able to map the full memory of the process whose system call its executing, plus the whole physical memory, plus any other memory-mapped hardware device. So when a 32-bit kernel needs to map more than 4GB of memory, it must be compiled with high memory support. High memory is memory which is not permanently mapped in the kernels address space. (Low memory is the opposite: it is always mapped, so you can access it in the kernel simply by dereferencing a pointer.) When you access high memory from kernel code, you need to call kmap first, to obtain a pointer from a page data structure (struct page). Calling kmap works whether the page is in high or low memory. There is also kmap_atomic which has added constraints but is more efficient on multiprocessor machines because it uses finer-grained locking. The pointer obtained through kmap is a resource: it uses up address space. Once youve finished with it, you must call kunmap (or kunmap_atomic) to free that resource; then the pointer is no longer valid, and the contents of the page cant be accessed until you call kmap again.»
+<a id=__codelineno-43-40 name=__codelineno-43-40 href=#__codelineno-43-40></a>[5] «/proc/meminfo will tell you how free works, but /proc/kcore can tell you what the kernel uses. From the same page: /proc/kcore This file represents the physical memory of the system and is stored in the ELF core file format. With this pseudo-file, and an unstripped kernel (/usr/src/linux/vmlinux) binary, GDB can be used to examine the current state of any kernel data structures. The total length of the file is the size of physical memory (RAM) plus 4KB. /proc/meminfo This file reports statistics about memory usage on the system. It is used by free(1) to report the amount of free and used memory (both physical and swap) on the system as well as the shared memory and buffers used by the kernel. Each line of the file consists of a parameter name, followed by a colon, the value of the parameter, and an option unit of measurement (e.g., kB). The list below describes the parameter names and the format specifier required to read the field value. Except as noted below, all of the fields have been present since at least Linux 2.6.0. Some fields are displayed only if the kernel was configured with various options; those dependencies are noted in the list. MemTotal %lu Total usable RAM (i.e., physical RAM minus a few reserved bits and the kernel binary code). MemFree %lu The sum of LowFree+HighFree. Buffers %lu Relatively temporary storage for raw disk blocks that shouldnt get tremendously large (20MB or so). Cached %lu In-memory cache for files read from the disk (the page cache). Doesnt include SwapCached. SwapCached %lu Memory that once was swapped out, is swapped back in but still also is in the swap file. (If memory pressure is high, these pages dont need to be swapped out again because they are already in the swap file. This saves I/O.) Active %lu Memory that has been used more recently and usually not reclaimed unless absolutely necessary. Inactive %lu Memory which has been less recently used. It is more eligible to be reclaimed for other purposes. Active(anon) %lu (since Linux 2.6.28) [To be documented.] Inactive(anon) %lu (since Linux 2.6.28) [To be documented.] Active(file) %lu (since Linux 2.6.28) [To be documented.] Inactive(file) %lu (since Linux 2.6.28) [To be documented.] Unevictable %lu (since Linux 2.6.28) (From Linux 2.6.28 to 2.6.30, CONFIG_UNEVICTABLE_LRU was required.) [To be documented.] Mlocked %lu (since Linux 2.6.28) (From Linux 2.6.28 to 2.6.30, CONFIG_UNEVICTABLE_LRU was required.) [To be documented.] HighTotal %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Total amount of highmem. Highmem is all memory above ~860MB of physical memory. Highmem areas are for use by user-space programs, or for the page cache. The kernel must use tricks to access this memory, making it slower to access than lowmem. HighFree %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Amount of free highmem. LowTotal %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Total amount of lowmem. Lowmem is memory which can be used for everything that highmem can be used for, but it is also available for the kernels use for its own data structures. Among many other things, it is where everything from Slab is allocated. Bad things happen when you're out of lowmem. LowFree %lu (Starting with Linux 2.6.19, CONFIG_HIGHMEM is required.) Amount of free lowmem. MmapCopy %lu (since Linux 2.6.29) (CONFIG_MMU is required.) [To be documented.] SwapTotal %lu Total amount of swap space available. SwapFree %lu Amount of swap space that is currently unused. Dirty %lu Memory which is waiting to get written back to the disk. Writeback %lu Memory which is actively being written back to the disk. AnonPages %lu (since Linux 2.6.18) Non-file backed pages mapped into user-space page tables. Mapped %lu Files which have been mapped, such as libraries. Shmem %lu (since Linux 2.6.32) [To be documented.] Slab %lu In-kernel data structures cache. SReclaimable %lu (since Linux 2.6.19) Part of Slab, that might be reclaimed, such as caches. SUnreclaim %lu (since Linux 2.6.19) Part of Slab, that cannot be reclaimed on memory pressure. KernelStack %lu (since Linux 2.6.32) Amount of memory allocated to kernel stacks. PageTables %lu (since Linux 2.6.18) Amount of memory dedicated to the lowest level of page tables. Quicklists %lu (since Linux 2.6.27) (CONFIG_QUICKLIST is required.) [To be documented.] NFS_Unstable %lu (since Linux 2.6.18) NFS pages sent to the server, but not yet committed to stable storage. Bounce %lu (since Linux 2.6.18) Memory used for block device bounce buffers. WritebackTmp %lu (since Linux 2.6.26) Memory used by FUSE for temporary writeback buffers. CommitLimit %lu (since Linux 2.6.10) Based on the overcommit ratio (vm.overcommit_ratio), this is the total amount of memory currently available to be allocated on the system. This limit is adhered to only if strict overcommit accounting is enabled (mode 2 in /proc/sys/vm/overcommit_ratio). The CommitLimit is calculated using the following formula: CommitLimit = ([total RAM pages] - [total huge TLB pages]) * overcommit_ratio / 100 + [total swap pages] For example, on a system with 1GB of physical RAM and 7GB of swap with a overcommit_ratio of 30, this formula yields a CommitLimit of 7.3GB. For more details, see the memory overcommit documentation in the kernel source file Documentation/vm/overcommit-accounting. Committed_AS %lu The amount of memory presently allocated on the system. The committed memory is a sum of all of the memory which has been allocated by processes, even if it has not been used by them as of yet. A process which allocates 1GB of memory (using malloc(3) or similar), but touches only 300MB of that memory will show up as using only 300MB of memory even if it has the address space allocated for the entire 1GB. This 1GB is memory which has been committed to by the VM and can be used at any time by the allocating application. With strict overcommit enabled on the system (mode 2 /proc/sys/vm/overcommit_memory), allocations w»
+<a id=__codelineno-43-41 name=__codelineno-43-41 href=#__codelineno-43-41></a>
+<a id=__codelineno-43-42 name=__codelineno-43-42 href=#__codelineno-43-42></a>[[ ## question ## ]]
+<a id=__codelineno-43-43 name=__codelineno-43-43 href=#__codelineno-43-43></a>what are high memory and low memory on linux?
+<a id=__codelineno-43-44 name=__codelineno-43-44 href=#__codelineno-43-44></a>
+<a id=__codelineno-43-45 name=__codelineno-43-45 href=#__codelineno-43-45></a>Respond with the corresponding output fields, starting with the field `[[ ## reasoning ## ]]`, then `[[ ## response ## ]]`, and then ending with the marker for `[[ ## completed ## ]]`.
+<a id=__codelineno-43-46 name=__codelineno-43-46 href=#__codelineno-43-46></a>
+<a id=__codelineno-43-47 name=__codelineno-43-47 href=#__codelineno-43-47></a>
+<a id=__codelineno-43-48 name=__codelineno-43-48 href=#__codelineno-43-48></a>[31mResponse:[0m
+<a id=__codelineno-43-49 name=__codelineno-43-49 href=#__codelineno-43-49></a>
+<a id=__codelineno-43-50 name=__codelineno-43-50 href=#__codelineno-43-50></a>[32m[[ ## reasoning ## ]]
+<a id=__codelineno-43-51 name=__codelineno-43-51 href=#__codelineno-43-51></a>High Memory and Low Memory in Linux refer to two segments of the kernel's memory space. Low Memory is the portion of memory that the kernel can access directly and is statically mapped at boot time. This area is typically used for kernel data structures and is always accessible to the kernel. High Memory, on the other hand, is not permanently mapped in the kernel's address space, meaning that the kernel cannot access it directly without first mapping it into its address space. High Memory is used for user-space applications and temporary data buffers. The distinction allows for better memory management and security, as user-space applications cannot directly access kernel-space memory.
+<a id=__codelineno-43-52 name=__codelineno-43-52 href=#__codelineno-43-52></a>
+<a id=__codelineno-43-53 name=__codelineno-43-53 href=#__codelineno-43-53></a>[[ ## response ## ]]
+<a id=__codelineno-43-54 name=__codelineno-43-54 href=#__codelineno-43-54></a>In Linux, High Memory refers to the segment of memory that is not permanently mapped in the kernel's address space, which means the kernel must map it temporarily to access it. This area is typically used for user-space applications and temporary data buffers. Low Memory, in contrast, is the portion of memory that the kernel can access directly and is statically mapped at boot time. It is used for kernel data structures and is always accessible to the kernel. This separation enhances security by preventing user-space applications from accessing kernel-space memory directly.
+<a id=__codelineno-43-55 name=__codelineno-43-55 href=#__codelineno-43-55></a>
+<a id=__codelineno-43-56 name=__codelineno-43-56 href=#__codelineno-43-56></a>[[ ## completed ## ]][0m
 </code></pre></div> <p>Earlier with a CoT module, we got around 40% in terms of semantic F1 on our <code>devset</code>. Would this <code>RAG</code> module score better?</p> <div class=highlight><pre><span></span><code><a id=__codelineno-22-1 name=__codelineno-22-1 href=#__codelineno-22-1></a><span class=n>evaluate</span><span class=p>(</span><span class=n>RAG</span><span class=p>())</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Average Metric: 166.54 / 300 (55.5%): 100%|██████████| 300/300 [00:04&lt;00:00, 61.40it/s]
-
-2024/11/23 23:16:54 INFO dspy.evaluate.evaluate: Average Metric: 166.53601368289284 / 300 (55.5%)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-44-1 name=__codelineno-44-1 href=#__codelineno-44-1></a>Average Metric: 166.54 / 300 (55.5%): 100%|██████████| 300/300 [00:04&lt;00:00, 61.40it/s]
+<a id=__codelineno-44-2 name=__codelineno-44-2 href=#__codelineno-44-2></a>
+<a id=__codelineno-44-3 name=__codelineno-44-3 href=#__codelineno-44-3></a>2024/11/23 23:16:54 INFO dspy.evaluate.evaluate: Average Metric: 166.53601368289284 / 300 (55.5%)
 </code></pre></div> <div> <style scoped>
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
@@ -448,22 +448,22 @@ In Linux, High Memory refers to the segment of memory that is not permanently ma
     font-size: 16px;
     font-weight: bold;
     color: #555;
-    margin: 10px 0;"> ... 298 more rows not displayed ... </div> <div class=highlight><pre><span></span><code>55.51
+    margin: 10px 0;"> ... 298 more rows not displayed ... </div> <div class=highlight><pre><span></span><code><a id=__codelineno-45-1 name=__codelineno-45-1 href=#__codelineno-45-1></a>55.51
 </code></pre></div> <h2 id=using-a-dspy-optimizer-to-improve-your-rag-prompt>Using a DSPy Optimizer to improve your RAG prompt.<a class=headerlink href=#using-a-dspy-optimizer-to-improve-your-rag-prompt title="Permanent link">¶</a></h2> <p>Off the shelf, our <code>RAG</code> module scores 55%. What are our options to make it stronger? One of the various choices DSPy offers is optimizing the prompts in our pipeline.</p> <p>If there are many sub-modules in your program, all of them will be optimized together. In this case, there’s only one: <code>self.respond = dspy.ChainOfThought('context, question -> response')</code></p> <p>Let’s set up and use DSPy’s MIPRO (v2) optimizer. The run below has a cost around $1.5 (for the <code>medium</code> auto setting) and may take some 20-30 minutes depending on your number of threads.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-23-1 name=__codelineno-23-1 href=#__codelineno-23-1></a><span class=n>tp</span> <span class=o>=</span> <span class=n>dspy</span><span class=o>.</span><span class=n>MIPROv2</span><span class=p>(</span><span class=n>metric</span><span class=o>=</span><span class=n>metric</span><span class=p>,</span> <span class=n>auto</span><span class=o>=</span><span class=s2>"medium"</span><span class=p>,</span> <span class=n>num_threads</span><span class=o>=</span><span class=mi>24</span><span class=p>)</span>  <span class=c1># use fewer threads if your rate limit is small</span>
 <a id=__codelineno-23-2 name=__codelineno-23-2 href=#__codelineno-23-2></a>
 <a id=__codelineno-23-3 name=__codelineno-23-3 href=#__codelineno-23-3></a><span class=n>optimized_rag</span> <span class=o>=</span> <span class=n>tp</span><span class=o>.</span><span class=n>compile</span><span class=p>(</span><span class=n>RAG</span><span class=p>(),</span> <span class=n>trainset</span><span class=o>=</span><span class=n>trainset</span><span class=p>,</span>
 <a id=__codelineno-23-4 name=__codelineno-23-4 href=#__codelineno-23-4></a>                           <span class=n>max_bootstrapped_demos</span><span class=o>=</span><span class=mi>2</span><span class=p>,</span> <span class=n>max_labeled_demos</span><span class=o>=</span><span class=mi>2</span><span class=p>)</span>
 </code></pre></div> <p>The prompt optimization process here is pretty systematic, you can learn about it for example in <a href=https://arxiv.org/abs/2406.11695>this paper</a>. Importantly, it’s not a magic button. It’s very possible that it can overfit your training set for instance and not generalize well to a held-out set, making it essential that we iteratively validate our programs.</p> <p>Let’s check on an example here, asking the same question to the baseline <code>rag = RAG()</code> program, which was not optimized, and to the <code>optimized_rag = MIPROv2(..)(..)</code> program, after prompt optimization.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-24-1 name=__codelineno-24-1 href=#__codelineno-24-1></a><span class=n>baseline</span> <span class=o>=</span> <span class=n>rag</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"cmd+tab does not work on hidden or minimized windows"</span><span class=p>)</span>
 <a id=__codelineno-24-2 name=__codelineno-24-2 href=#__codelineno-24-2></a><span class=nb>print</span><span class=p>(</span><span class=n>baseline</span><span class=o>.</span><span class=n>response</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>You are correct that cmd+tab does not work on hidden or minimized windows. To switch back to a minimized app, you must first switch to another application and let it take focus before returning to the minimized one.
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-46-1 name=__codelineno-46-1 href=#__codelineno-46-1></a>You are correct that cmd+tab does not work on hidden or minimized windows. To switch back to a minimized app, you must first switch to another application and let it take focus before returning to the minimized one.
 </code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-25-1 name=__codelineno-25-1 href=#__codelineno-25-1></a><span class=n>pred</span> <span class=o>=</span> <span class=n>optimized_rag</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"cmd+tab does not work on hidden or minimized windows"</span><span class=p>)</span>
 <a id=__codelineno-25-2 name=__codelineno-25-2 href=#__codelineno-25-2></a><span class=nb>print</span><span class=p>(</span><span class=n>pred</span><span class=o>.</span><span class=n>response</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>The Command + Tab shortcut on macOS is designed to switch between currently open applications, but it does not directly restore minimized or hidden windows. When you use Command + Tab, it cycles through the applications that are actively running, and minimized windows do not count as active. To manage minimized windows, you can use other shortcuts or methods. For example, you can use Command + Option + H + M to hide all other applications and minimize the most recently used one. Alternatively, you can navigate to the application you want to restore using Command + Tab and then manually click on the minimized window in the Dock to bring it back to focus.
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-47-1 name=__codelineno-47-1 href=#__codelineno-47-1></a>The Command + Tab shortcut on macOS is designed to switch between currently open applications, but it does not directly restore minimized or hidden windows. When you use Command + Tab, it cycles through the applications that are actively running, and minimized windows do not count as active. To manage minimized windows, you can use other shortcuts or methods. For example, you can use Command + Option + H + M to hide all other applications and minimize the most recently used one. Alternatively, you can navigate to the application you want to restore using Command + Tab and then manually click on the minimized window in the Dock to bring it back to focus.
 </code></pre></div> <p>You can use <code>dspy.inspect_history(n=2)</code> to view the RAG prompt <a href=https://gist.github.com/okhat/5d04648f2226e72e66e26a8cb1456ee4>before optimization</a> and <a href=https://gist.github.com/okhat/79405b8889b4b07da577ee19f1a3479a>after optimization</a>.</p> <p>Concretely, in one of the runs of this notebook, the optimized prompt does the following (note that it may be different on a later rerun).</p> <ol> <li> <p>Constructs the following instruction, <div class=highlight><pre><span></span><code><a id=__codelineno-26-1 name=__codelineno-26-1 href=#__codelineno-26-1></a>Using the provided `context` and `question`, analyze the information step by step to generate a comprehensive and informative `response`. Ensure that the response clearly explains the concepts involved, highlights key distinctions, and addresses any complexities noted in the context.
 </code></pre></div></p> </li> <li> <p>And includes two fully worked out RAG examples with synthetic reasoning and answers, e.g. <code>how to transfer whatsapp voice message to computer?</code>.</p> </li> </ol> <p>Let’s now evaluate on the overall devset.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-27-1 name=__codelineno-27-1 href=#__codelineno-27-1></a><span class=n>evaluate</span><span class=p>(</span><span class=n>optimized_rag</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Average Metric: 183.32 / 300 (61.1%): 100%|██████████| 300/300 [00:02&lt;00:00, 104.48it/s]
-
-2024/11/23 23:17:21 INFO dspy.evaluate.evaluate: Average Metric: 183.3194433591069 / 300 (61.1%)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-48-1 name=__codelineno-48-1 href=#__codelineno-48-1></a>Average Metric: 183.32 / 300 (61.1%): 100%|██████████| 300/300 [00:02&lt;00:00, 104.48it/s]
+<a id=__codelineno-48-2 name=__codelineno-48-2 href=#__codelineno-48-2></a>
+<a id=__codelineno-48-3 name=__codelineno-48-3 href=#__codelineno-48-3></a>2024/11/23 23:17:21 INFO dspy.evaluate.evaluate: Average Metric: 183.3194433591069 / 300 (61.1%)
 </code></pre></div> <div> <style scoped>
     .dataframe tbody tr th:only-of-type {
         vertical-align: middle;
@@ -481,7 +481,7 @@ In Linux, High Memory refers to the segment of memory that is not permanently ma
     font-size: 16px;
     font-weight: bold;
     color: #555;
-    margin: 10px 0;"> ... 298 more rows not displayed ... </div> <div class=highlight><pre><span></span><code>61.11
+    margin: 10px 0;"> ... 298 more rows not displayed ... </div> <div class=highlight><pre><span></span><code><a id=__codelineno-49-1 name=__codelineno-49-1 href=#__codelineno-49-1></a>61.11
 </code></pre></div> <h2 id=keeping-an-eye-on-cost>Keeping an eye on cost.<a class=headerlink href=#keeping-an-eye-on-cost title="Permanent link">¶</a></h2> <p>DSPy allows you to track the cost of your programs, which can be used to monitor the cost of your calls. Here, we’ll show you how to track the cost of your programs with DSPy.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-28-1 name=__codelineno-28-1 href=#__codelineno-28-1></a><span class=n>cost</span> <span class=o>=</span> <span class=nb>sum</span><span class=p>([</span><span class=n>x</span><span class=p>[</span><span class=s1>'cost'</span><span class=p>]</span> <span class=k>for</span> <span class=n>x</span> <span class=ow>in</span> <span class=n>lm</span><span class=o>.</span><span class=n>history</span> <span class=k>if</span> <span class=n>x</span><span class=p>[</span><span class=s1>'cost'</span><span class=p>]</span> <span class=ow>is</span> <span class=ow>not</span> <span class=kc>None</span><span class=p>])</span>  <span class=c1># known USD estimates from DSPy's bundled pricing metadata; unknown costs are excluded</span>
 </code></pre></div> <h2 id=saving-and-loading>Saving and loading.<a class=headerlink href=#saving-and-loading title="Permanent link">¶</a></h2> <p>The optimized program has a pretty simple structure on the inside. Feel free to explore it.</p> <p>Here, we’ll save <code>optimized_rag</code> so we can load it again later without having to optimize from scratch.</p> <div class=highlight><pre><span></span><code><a id=__codelineno-29-1 name=__codelineno-29-1 href=#__codelineno-29-1></a><span class=n>optimized_rag</span><span class=o>.</span><span class=n>save</span><span class=p>(</span><span class=s2>"optimized_rag.json"</span><span class=p>)</span>
 <a id=__codelineno-29-2 name=__codelineno-29-2 href=#__codelineno-29-2></a>
@@ -489,10 +489,10 @@ In Linux, High Memory refers to the segment of memory that is not permanently ma
 <a id=__codelineno-29-4 name=__codelineno-29-4 href=#__codelineno-29-4></a><span class=n>loaded_rag</span><span class=o>.</span><span class=n>load</span><span class=p>(</span><span class=s2>"optimized_rag.json"</span><span class=p>)</span>
 <a id=__codelineno-29-5 name=__codelineno-29-5 href=#__codelineno-29-5></a>
 <a id=__codelineno-29-6 name=__codelineno-29-6 href=#__codelineno-29-6></a><span class=n>loaded_rag</span><span class=p>(</span><span class=n>question</span><span class=o>=</span><span class=s2>"cmd+tab does not work on hidden or minimized windows"</span><span class=p>)</span>
-</code></pre></div> <div class=highlight><pre><span></span><code>Prediction(
-    reasoning='The context explains how the Command + Tab shortcut functions on macOS, particularly in relation to switching between applications. It notes that this shortcut does not bring back minimized or hidden windows directly. Instead, it cycles through applications that are currently open and visible. The information also suggests alternative methods for managing minimized windows and provides insights into how to navigate between applications effectively.',
-    response='The Command + Tab shortcut on macOS is designed to switch between currently open applications, but it does not directly restore minimized or hidden windows. When you use Command + Tab, it cycles through the applications that are actively running, and minimized windows do not count as active. To manage minimized windows, you can use other shortcuts or methods. For example, you can use Command + Option + H + M to hide all other applications and minimize the most recently used one. Alternatively, you can navigate to the application you want to restore using Command + Tab and then manually click on the minimized window in the Dock to bring it back to focus.'
-)
+</code></pre></div> <div class=highlight><pre><span></span><code><a id=__codelineno-50-1 name=__codelineno-50-1 href=#__codelineno-50-1></a>Prediction(
+<a id=__codelineno-50-2 name=__codelineno-50-2 href=#__codelineno-50-2></a>    reasoning='The context explains how the Command + Tab shortcut functions on macOS, particularly in relation to switching between applications. It notes that this shortcut does not bring back minimized or hidden windows directly. Instead, it cycles through applications that are currently open and visible. The information also suggests alternative methods for managing minimized windows and provides insights into how to navigate between applications effectively.',
+<a id=__codelineno-50-3 name=__codelineno-50-3 href=#__codelineno-50-3></a>    response='The Command + Tab shortcut on macOS is designed to switch between currently open applications, but it does not directly restore minimized or hidden windows. When you use Command + Tab, it cycles through the applications that are actively running, and minimized windows do not count as active. To manage minimized windows, you can use other shortcuts or methods. For example, you can use Command + Option + H + M to hide all other applications and minimize the most recently used one. Alternatively, you can navigate to the application you want to restore using Command + Tab and then manually click on the minimized window in the Dock to bring it back to focus.'
+<a id=__codelineno-50-4 name=__codelineno-50-4 href=#__codelineno-50-4></a>)
 </code></pre></div> <details> <summary>Saving programs in MLflow Experiment</summary> <p><br></p> <p>Instead of saving the program to a local file, you can track it in MLflow for better reproducibility and collaboration.</p> <ol> <li><strong>Dependency Management</strong>: MLflow automatically save the frozen environment metadata along with the program to ensure reproducibility.</li> <li><strong>Experiment Tracking</strong>: With MLflow, you can track the program’s performance and cost along with the program itself.</li> <li><strong>Collaboration</strong>: You can share the program and results with your team members by sharing the MLflow experiment.</li> </ol> <p>To save the program in MLflow, run the following code:</p> <div class=highlight><pre><span></span><code><a id=__codelineno-30-1 name=__codelineno-30-1 href=#__codelineno-30-1></a><span class=kn>import</span><span class=w> </span><span class=nn>mlflow</span>
 <a id=__codelineno-30-2 name=__codelineno-30-2 href=#__codelineno-30-2></a>
 <a id=__codelineno-30-3 name=__codelineno-30-3 href=#__codelineno-30-3></a><span class=c1># Start an MLflow Run and save the program</span>
