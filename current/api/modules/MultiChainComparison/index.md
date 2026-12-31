@@ -1,13 +1,13 @@
 # dspy.MultiChainComparison
 
-## `dspy.MultiChainComparison(signature, M=3, temperature=0.7, **config)`
+## `dspy.MultiChainComparison(signature, M=3, temperature=None, **config)`
 
 Bases: `Module`
 
 Source code in `dspy/predict/multi_chain_comparison.py`
 
 ```
-def __init__(self, signature, M=3, temperature=0.7, **config):  # noqa: N803
+def __init__(self, signature, M=3, temperature=None, **config):  # noqa: N803
     super().__init__()
 
     self.M = M
@@ -21,11 +21,15 @@ def __init__(self, signature, M=3, temperature=0.7, **config):  # noqa: N803
         attempt.json_schema_extra["prefix"] = f"Student Attempt #{idx + 1}:"
         signature = signature.append(f"reasoning_attempt_{idx + 1}", attempt)
 
-    rationale = OutputField(desc="${corrected reasoning}")
+    # Like ChainOfThought: native reasoning, or a short plan. Some models refuse to write out their reasoning.
+    rationale = OutputField(desc="A short plan for the corrected answer.")
     rationale.json_schema_extra["prefix"] = "Accurate Reasoning: Thank you everyone. Let's now holistically"
-    signature = signature.prepend("rationale", rationale)
+    rationale.json_schema_extra["__dspy_reasoning_fallback"] = "plan"
+    signature = signature.prepend("rationale", rationale, type_=Reasoning)
 
-    self.predict = Predict(signature, temperature=temperature, **config)
+    if temperature is not None:
+        config["temperature"] = temperature
+    self.predict = Predict(signature, **config)
 ```
 
 ### Methods:

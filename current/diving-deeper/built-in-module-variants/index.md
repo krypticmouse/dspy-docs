@@ -64,7 +64,7 @@ For when one LM call has too much variance. Sample several, then pick or combine
 
 ### Comparing pre-generated drafts
 
-**`dspy.MultiChainComparison(signature, M=3, temperature=0.7, **config)`** The constructor mutates the input signature: it prepends one output field (a synthesized `rationale`) and appends M input fields named `reasoning_attempt_1` through `reasoning_attempt_M`. It then builds an internal `Predict` over the modified signature. At call time, `forward(completions, **kwargs)` reads each completion’s `rationale` (or `reasoning`) and the last output field, formats them as one-line attempt strings, and supplies them as the new inputs. The LM is asked to reason holistically across attempts and produce one synthesized answer in the original output field. The number of supplied completions must equal `M`; an assertion enforces this.
+**`dspy.MultiChainComparison(signature, M=3, temperature=None, **config)`** The constructor mutates the input signature: it prepends one output field (a synthesized `rationale`) and appends M input fields named `reasoning_attempt_1` through `reasoning_attempt_M`. It then builds an internal `Predict` over the modified signature. At call time, `forward(completions, **kwargs)` reads each completion’s `rationale` (or `reasoning`) and the last output field, formats them as one-line attempt strings, and supplies them as the new inputs. The LM is asked to produce one synthesized answer in the original output field. As in `ChainOfThought`, `rationale` holds the model’s native reasoning, or a short plan if it has none. It can be `None` if the provider returns no reasoning. The number of supplied completions must equal `M`; an assertion enforces this.
 
 ### Generating and running code
 
@@ -98,4 +98,4 @@ For tasks where the answer is best computed, not narrated.
 
 - [Settings and `context()`](https://dspy.ai/current/diving-deeper/settings-and-context/index.md) — how `Parallel` and `Module.batch` snapshot the active overrides into each worker.
 
-  November 9, 2026
+  December 31, 2026
